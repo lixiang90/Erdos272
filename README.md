@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge19227$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge19016$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge19227$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge19016$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 19227` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 19227` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 19227` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 19016` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 19016` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 19016` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. They develop the explicit large-order argument and describe the mixed-source finite-window certificates and symbolic recovery. On the dev branch the Lean electronic supplement formally verifies the result for `N ≥ 19227`.
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The Lean proof on the dev branch now covers 211 additional ground sizes. It keeps the population charge affine in the actual ground size, so two endpoint inequalities cover each certified interval. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 19227`.
+The remaining finite range is `1 ≤ N < 19016`.
 
 ## Dated formalization milestones
 
@@ -50,6 +50,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-11-08 | `N ≥ 233811` | Research development, Lean 4.32.2 |
 | 2026-11-09 | `N ≥ 200000` | Mixed-source proof and public migration to Lean and mathlib 4.35.0 |
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
+| 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 
 ## Check the proofs
 
@@ -84,7 +85,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N19227/                 Final assembly and finite certificates below 20258
+    */N19016/                 Affine window certificates and the current public proof
+    */N19227/                 Previous assembly and finite certificates below 20258
     */N20258/                 First-cut certificates and common-root recovery
     */N200000/                Mixed-source certificates for the prior bound
     */N233811/, */N243614/     Intermediate source and recovery windows

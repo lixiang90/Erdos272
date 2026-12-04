@@ -1,8 +1,16 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 19227`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 19016`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
+
+[Global19016.lean](Erdos272/Global/N19016/Global19016.lean) proves the upper bound on the original family. Its short initial window covers `19016 ≤ N ≤ 19042`. The [main assembly](Erdos272/Global/N19016/CompressedResult.lean) covers `N ≥ 19043` and invokes the established large-order theorem from `N = 40000` onward.
+
+For a first sparse cut of size 43 through 75, the population bound keeps the factor `N − 2` at the actual ground size. After subtracting this affine charge, the cubic allowance has the same difference from its chord. Two endpoint checks therefore suffice for each interval. The main window uses 84 previously certified tariffs. The short initial window uses a subset of the same tariffs. [Affine bound and interpolation](Erdos272/Counting/N19016/AffineWindow.lean) · [Certificate soundness](Erdos272/Certificates/N19016/WindowCertificate.lean) · [Initial intervals](Erdos272/Arithmetic/N19016/EarlierSchedules.lean)
+
+In the common-root case, the bounds on the left endpoint and the width imply that every deleted member avoiding the root has size greater than `5N/8`. This gives one recovery argument for both windows. [Density from the two geometric bounds](Erdos272/Retention/N19016/RootFromAxes.lean)
+
+## The previous 19227 assembly
 
 [Global/N19227/Global19227.lean](Erdos272/Global/N19227/Global19227.lean) proves the upper bound on the original family for every `N ≥ 19227`. The matching construction yields the exact value and an optimal family.
 
@@ -62,3 +70,5 @@ lake env python check_public.py --memory 4096
 ```
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
+
+After `lake build`, run `lake env lean tests/N19016.lean` to check the public theorem types at the new threshold, the earlier statements, and two deliberately invalid certificate rows.
