@@ -24,13 +24,13 @@ theorem optimizer (N : ℕ) (h : 19043≤N) : ∃ F : Finset (Finset ℤ),
 example : WindowCertificate.populationOK 43 19043 19547 1807 0 [⟨1806,80,Tariffs.t0⟩]=false := by decide +kernel
 example : WindowCertificate.populationOK 43 19043 19547 1807 0 [⟨1807,0,Tariffs.t0⟩]=false := by decide +kernel
 
-theorem exact19016 (N : ℕ) (h : 19016≤N) : PublicResults.Value N=PublicResults.B N := PublicResults.exact_value N h
+theorem exact19016 (N : ℕ) (h : 19016≤N) : PublicResults.Value N=PublicResults.B N := PublicResults.exact_value N (by omega)
 example {N : ℕ} {F : Finset (Finset ℤ)} (h : 19016≤N) (legal : PublicResults.Legal (PublicResults.Ground N) F) :
-    F.card≤PublicResults.B N := PublicResults.upper_bound h legal
+    F.card≤PublicResults.B N := PublicResults.upper_bound (by omega) legal
 example (N : ℕ) (h : 19016≤N) : ∃ F : Finset (Finset ℤ),
     PublicResults.Legal (PublicResults.Ground N) F ∧ F.card=PublicResults.B N ∧
     ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card :=
-  PublicResults.optimal_family N h
+  PublicResults.optimal_family N (by omega)
 
 #print axioms exact19016
 #print axioms exact19043

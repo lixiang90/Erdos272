@@ -1,14 +1,16 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 19016`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 18979`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-[Global19016.lean](Erdos272/Global/N19016/Global19016.lean) proves the upper bound on the original family. Its short initial window covers `19016 ≤ N ≤ 19042`. The [main assembly](Erdos272/Global/N19016/CompressedResult.lean) covers `N ≥ 19043` and invokes the established large-order theorem from `N = 40000` onward.
+The current assembly proves the upper bound on the original family throughout `18979 ≤ N ≤ 19042`. From `N = 19043` it uses the affine window proof, which in turn invokes the large-order theorem from `N = 40000`. [Current assembly](Erdos272/Global/N18979/Global18979.lean) · [Proof from 19043 onward](Erdos272/Global/N19016/CompressedResult.lean)
 
-For a first sparse cut of size 43 through 75, the population bound keeps the factor `N − 2` at the actual ground size. After subtracting this affine charge, the cubic allowance has the same difference from its chord. Two endpoint checks therefore suffice for each interval. The main window uses 84 previously certified tariffs. The short initial window uses a subset of the same tariffs. [Affine bound and interpolation](Erdos272/Counting/N19016/AffineWindow.lean) · [Certificate soundness](Erdos272/Certificates/N19016/WindowCertificate.lean) · [Initial intervals](Erdos272/Arithmetic/N19016/EarlierSchedules.lean)
+Fix a common point of a family of short nonprogression members and remove it from each member. When the total number of nonprogression members exceeds the two endpoint bounds of a convex quadratic, two transversals rule out intermediate intersection sizes. Two remaining sets that meet then overlap in more than half the maximum remaining size, so meeting is transitive. Each class has at most twice as many members as sites in its union, by the two-point capacity bound. The classes use disjoint sites, giving at most `2N` members in total. [Packing proof](Erdos272/Counting/N18979/PetalPacking.lean) · [Intersection bounds](Erdos272/Counting/N18979/RootedLayer.lean)
 
-In the common-root case, the bounds on the left endpoint and the width imply that every deleted member avoiding the root has size greater than `5N/8`. This gives one recovery argument for both windows. [Density from the two geometric bounds](Erdos272/Retention/N19016/RootFromAxes.lean)
+At a first cut of size `m`, all crooked members of size less than `s ≤ m` have a common point. When `s > m`, the points of one actual member of size `m` give at most `m` rooted covers. For cut sizes 43 through 65, the new window reuses existing tariffs over 37 ground intervals and 167 population intervals, 41 of which use packing. Three more cut-size ranges cover the larger cuts. Lean checks the endpoint inequalities, and affine interpolation supplies the interior. [Certificate soundness](Erdos272/Certificates/N18979/ClusterWindow.lean) · [Initial certificates](Erdos272/Arithmetic/N18979/Cuts43.lean) · [Affine interpolation](Erdos272/Counting/N19016/AffineWindow.lean)
+
+In the common-root case, the bounds on the left endpoint and the width imply that every deleted member avoiding the root has size greater than `5N/8`. This gives one recovery argument for both windows. The earlier [19016 assembly](Erdos272/Global/N19016/Global19016.lean) records the preceding initial window. [Density from the two geometric bounds](Erdos272/Retention/N19016/RootFromAxes.lean)
 
 ## The previous 19227 assembly
 
@@ -71,4 +73,4 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-After `lake build`, run `lake env lean tests/N19016.lean` to check the public theorem types at the new threshold, the earlier statements, and two deliberately invalid certificate rows.
+After `lake build`, run `lake env lean tests/N18979.lean` to check the public statements, the boundary value `Value 18979 = 180096476`, and both sides of an intersection threshold. Run `lake env lean tests/N19016.lean` for the earlier ranges and the two invalid certificate rows.
