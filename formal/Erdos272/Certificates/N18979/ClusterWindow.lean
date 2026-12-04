@@ -105,7 +105,8 @@ def covered (m a b stop : ℕ) : ℕ → List Row → Bool
   | l, [] => decide (l=stop)
   | l, r::rs => decide (r.OK m a b l) && covered m a b stop r.upper rs
 
-private theorem sound {m a b stop : ℕ} (space : m+1≤a) (rs : List Row) (l : ℕ)
+/-- A checked chain pays for every population between its specified endpoints. -/
+theorem covered_segment {m a b stop : ℕ} (space : m+1≤a) (rs : List Row) (l : ℕ)
     (ok : covered m a b stop l rs=true) : Segment m a b l stop := by
   induction rs generalizing l with
   | nil =>
@@ -119,6 +120,6 @@ private theorem sound {m a b stop : ℕ} (space : m+1≤a) (rs : List Row) (l : 
 
 theorem strip {m a b : ℕ} (two : 2≤m) (space : m+1≤a) (rs : List Row)
     (ok : covered m a b ((m-1)*m+1) 0 rs=true) : Win m a b :=
-  complete two (by omega) (sound space rs 0 ok)
+  complete two (by omega) (covered_segment space rs 0 ok)
 
 end JSP233.ClusterWindow

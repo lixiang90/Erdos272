@@ -7,14 +7,14 @@ public import Mathlib.Data.Int.Basic
 public import Mathlib.Algebra.Divisibility.Basic
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Data.Nat.Choose.Basic
-public import Erdos272.Global.N18863.Global18863
+public import Erdos272.Global.N18818.Global18818
 
 @[expose] public section
 
 /-! # JSP-000233 / Erdos #272: the formalized large-N result
 
 All objects in the statements are defined below using only Lean/Mathlib.
-Proofs reuse the project modules. For every N >= 18863,
+Proofs reuse the project modules. For every N >= 18818,
 `exact_value` proves `Value N = N.choose 2 + 1 + (N - 1) / 4`.
 The universal upper bound and an attaining optimal family are also proved;
 the lower bound holds for every positive N.
@@ -62,20 +62,20 @@ theorem lower_bound (N : ℕ) (hN : 1≤N) : B N≤Value N :=
   ExtremalValue45.actual_lower_bound N hN
 
 theorem upper_bound {N : ℕ} {F : Finset (Finset ℤ)}
-    (hN : 18863≤N) (hF : Legal (Ground N) F) : F.card≤B N :=
-  OverlapResult.upper_bound hN hF
+    (hN : 18818≤N) (hF : Legal (Ground N) F) : F.card≤B N :=
+  ShortLayer.upper_bound hN hF
 
-theorem exact_value (N : ℕ) (hN : 18863≤N) : Value N=B N :=
-  OverlapResult.exact_value N hN
+theorem exact_value (N : ℕ) (hN : 18818≤N) : Value N=B N :=
+  ShortLayer.exact_value N hN
 
-theorem optimal_family (N : ℕ) (hN : 18863≤N) :
+theorem optimal_family (N : ℕ) (hN : 18818≤N) :
     ∃F:Finset (Finset ℤ),Legal (Ground N) F ∧ F.card=B N ∧
       ∀G:Finset (Finset ℤ),Legal (Ground N) G→G.card≤F.card :=
-  OverlapResult.optimal_family N hN
+  ShortLayer.optimal_family N hN
 
 /-- The exact-value statement in the form used by the accompanying paper. -/
-theorem paper_exact_value (N : ℕ) (hN : 18863≤N) : Value N=B N :=
-  OverlapResult.exact_value N hN
+theorem paper_exact_value (N : ℕ) (hN : 18818≤N) : Value N=B N :=
+  ShortLayer.exact_value N hN
 
 #check @lower_bound
 #check @upper_bound

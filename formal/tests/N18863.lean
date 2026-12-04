@@ -1,6 +1,7 @@
 module
 
 import PublicResults
+import Erdos272.Arithmetic.N18863.LowerCutRows
 
 namespace JSP233.N18863Tests
 set_option maxRecDepth 32000
@@ -12,13 +13,13 @@ example : PopulationRanges20258.Segment 47 18863 18978 2001 2002 :=
 
 example {N : ℕ} {F : Finset (Finset ℤ)} (h : 18863≤N)
     (legal : PublicResults.Legal (PublicResults.Ground N) F) : F.card≤PublicResults.B N :=
-  PublicResults.upper_bound h legal
+  PublicResults.upper_bound (by omega) legal
 
-example (N : ℕ) (h : 18863≤N) : PublicResults.Value N=PublicResults.B N := PublicResults.exact_value N h
+example (N : ℕ) (h : 18863≤N) : PublicResults.Value N=PublicResults.B N := PublicResults.exact_value N (by omega)
 
 example (N : ℕ) (h : 18863≤N) : ∃ F : Finset (Finset ℤ),
     PublicResults.Legal (PublicResults.Ground N) F ∧ F.card=PublicResults.B N ∧
-    ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card := PublicResults.optimal_family N h
+    ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card := PublicResults.optimal_family N (by omega)
 
 example : PublicResults.Value 18863=177901669 := by
   calc

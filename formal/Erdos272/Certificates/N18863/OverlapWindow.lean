@@ -57,7 +57,8 @@ def steps (f : ℕ → Row → Bool) (done : ℕ → Bool) : ℕ → List Row �
   | L, [] => done L
   | L, r::rs => f L r && steps f done r.upper rs
 
-private theorem combine {m a b stop : ℕ} (rs : List Row) (L : ℕ)
+/-- Combine the ground-independent tests with the prices up to any chosen population bound. -/
+theorem covered_of_steps {m a b stop : ℕ} (rs : List Row) (L : ℕ)
     (same : steps (fun l r => decide (shared m l r)) (fun _ => true) L rs=true)
     (localPrice : steps (fun l r => decide (price m a b l r)) (fun l => decide (l=stop)) L rs=true) :
     covered m a b stop L rs=true := by
@@ -85,6 +86,6 @@ theorem certify {m a b : ℕ} (two : 2≤m) (rs : List Row) (hs : List ℕ)
     omega
   | cons h hs ih =>
     simp only [prices,Bool.and_eq_true,decide_eq_true_eq] at ok
-    exact join_ground (strip two ok.1.1 rs (combine rs 0 common ok.1.2)) (ih ok.2)
+    exact join_ground (strip two ok.1.1 rs (covered_of_steps rs 0 common ok.1.2)) (ih ok.2)
 
 end JSP233.OverlapWindow
