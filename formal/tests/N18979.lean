@@ -6,13 +6,13 @@ namespace JSP233.N18979Tests
 
 example {N : ℕ} {F : Finset (Finset ℤ)} (h : 18979≤N)
     (legal : PublicResults.Legal (PublicResults.Ground N) F) : F.card≤PublicResults.B N :=
-  PublicResults.upper_bound h legal
+  PublicResults.upper_bound (by omega) legal
 
-example (N : ℕ) (h : 18979≤N) : PublicResults.Value N=PublicResults.B N := PublicResults.exact_value N h
+example (N : ℕ) (h : 18979≤N) : PublicResults.Value N=PublicResults.B N := PublicResults.exact_value N (by omega)
 
 example (N : ℕ) (h : 18979≤N) : ∃ F : Finset (Finset ℤ),
     PublicResults.Legal (PublicResults.Ground N) F ∧ F.card=PublicResults.B N ∧
-    ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card := PublicResults.optimal_family N h
+    ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card := PublicResults.optimal_family N (by omega)
 
 example : PublicResults.Value 18979=180096476 := by
   calc

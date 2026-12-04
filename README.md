@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge18979$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge18863$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge18979$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge18863$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 18979` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 18979` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 18979` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 18863` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 18863` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 18863` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 248 additional ground sizes. The new step groups short nonprogression members around a common point and bounds their total number by counting on the sites each group uses. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 364 additional ground sizes. The latest step extends the preceding range by 116. It retains the two-transversal saving for each point in an intersection and reuses 23 population schedules across the new window. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 18979`.
+The remaining finite range is `1 ≤ N < 18863`.
 
 ## Dated formalization milestones
 
@@ -52,6 +52,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
 | 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 | 2026-12-04 | `N ≥ 18979` | Rooted packing for short members and endpoint certificates for the first sparse cut, checked on Lean and mathlib 4.35.0 |
+| 2026-12-04 | `N ≥ 18863` | Two-transversal intersection savings and revised population certificates, checked on Lean and mathlib 4.35.0 |
 
 ## Check the proofs
 
@@ -86,7 +87,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N18979/                 Rooted packing, initial certificates, and the current assembly
+    */N18863/                 Intersection savings, revised certificates, and the current assembly
+    */N18979/                 Rooted packing and the preceding assembly
     */N19016/                 Affine window certificates and common-root recovery
     */N19227/                 Previous assembly and finite certificates below 20258
     */N20258/                 First-cut certificates and common-root recovery
