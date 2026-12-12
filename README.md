@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge12000$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge11000$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge12000$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge11000$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 12000` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 12000` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 12000` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 11000` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 11000` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 11000` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 7,227 additional ground sizes. The latest proof adds the 1,000 integers from 12000 through 12999. Grouping denominators by prime powers gives a smaller set of possible shared points. Counting progressions from both ends sharpens the common-root estimate. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 8,227 additional ground sizes. The latest proof adds the 1,000 integers from 11000 through 11999. A uniform lower bound for private triples covers all members with a short arithmetic core. A sharper estimate on the size of root avoiders makes the endpoint recovery possible. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 12000`.
+The remaining finite range is `1 ≤ N < 11000`.
 
 ## Dated formalization milestones
 
@@ -61,6 +61,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-12 | `N ≥ 13906` | A stronger dense family lemma and a shorter bound on the combined width, checked on Lean and mathlib 4.35.0 |
 | 2026-12-12 | `N ≥ 13000` | Divisor bounds for two fixed points and a refined density estimate, checked on Lean and mathlib 4.35.0 |
 | 2026-12-12 | `N ≥ 12000` | Prime power bounds for two fixed points and counting from both endpoints, checked on Lean and mathlib 4.35.0 |
+| 2026-12-12 | `N ≥ 11000` | Short arithmetic cores, step classes and a sharper root recovery, checked on Lean and mathlib 4.35.0 |
 
 ## Check the proofs
 
@@ -95,7 +96,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N12000/                 Prime power bounds and the current assembly
+    */N11000/                 Short core estimates and the current assembly
+    */N12000/                 Prime power bounds
     */N13000/                 Divisor bounds
     */N13906/                 Fringe estimates
     */N15853/                 Dense families

@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 12000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 11000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `12000 ≤ N ≤ 12999` and invokes the [previous result](Erdos272/Global/N13000/Global13000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N12000/Global12000.lean)
+The current proof covers `11000 ≤ N ≤ 11999` and invokes the [previous result](Erdos272/Global/N12000/Global12000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N11000/Global11000.lean)
+
+Let `s` be the size of a member and `a` its longest progression length. When `s ≥ l` and `a ≤ b`, the denominator interval from `b` to `l − 1` is contained in the interval from `a` to `s − 1`. For each denominator the number of translates increases with size. The resulting lower bound on private triples holds throughout each interval. At `l = 55` and `b = 25` it gives 10040 triples. Eleven sets of weights cover cuts 32 through 67 in 63 intervals of ground sizes. [Triple estimate](Erdos272/Certificates/N11000/SourceBands.lean) · [Cuts 32 to 44](Erdos272/Arithmetic/N11000/StartCuts.lean) · [Cuts 45 to 67](Erdos272/Arithmetic/N11000/EndCuts.lean)
+
+When all retained members have a common root, a dyadic harmonic estimate reduces the minimum extent required for a surplus from 900 to 500. This reduces the fixed deduction per step class to 250000. [Extent](Erdos272/Counting/N11000/SourceExtent.lean) · [Step classes](Erdos272/Counting/N11000/SourcePayment.lean)
+
+Otherwise, if all retained nonprogressions share a root, a first projection makes every avoider larger than half the ground. Private triples then bound the omitted count by `2.7N`. A second projection raises the avoider density above `127/200`, enough for the half-trace estimate at width `27N/100`. Substituting the new count gives width at most `N/4`. The totient inequality `77φ(u) ≥ 16u` for `u < 30030` completes the long-step supply. [Density](Erdos272/Retention/N11000/SourceDensity.lean) · [Projections](Erdos272/Retention/N11000/SourceAxes.lean) · [Supply](Erdos272/Retention/N11000/SourceSupply.lean) · [Recovery](Erdos272/Retention/N11000/SourceCommon.lean)
+
+## The window from 12000 to 12999
+
+This proof covers `12000 ≤ N ≤ 12999` and invokes the [previous result](Erdos272/Global/N13000/Global13000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N12000/Global12000.lean)
 
 Fix two points `x < y` with distance `d`. Group each denominator `q ≥ 2` by its largest prime power `p^j`. A group contributes only if `p^j` divides `d`. Give it weight `floor(log₂(p⁴))`. The product of the primes over all available levels is `d`, so `d⁴ < 2⁵⁵` bounds the total weight by 54. For any nonnegative integer price `t`, pay `54t` plus each group's excess over its weight times `t`, and count `q = 1` separately. At 60 terms, `t = 22` reduces the bound from 2198 sites to 1755. [Weight bound](Erdos272/Counting/N12000/PowerCap.lean) · [Grouping](Erdos272/Counting/N12000/PowerBudget.lean) · [Two-point bound](Erdos272/Counting/N12000/PowerMass.lean)
 
@@ -137,7 +147,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N12000.lean` to check the public statements, the 1755-site bound, `Value 12000 = 71997000` and `Value 12999 = 84483751`.
+Run `lake env lean tests/N11000.lean` to check the public statements, the 10040-triple estimate, `Value 11000 = 60497250` and `Value 11999 = 71985001`.
+
+Run `lake env lean tests/N12000.lean` to check the previous range, the 1755-site bound, `Value 12000 = 71997000` and `Value 12999 = 84483751`.
 
 Run `lake env lean tests/N13000.lean` to check the previous range, the 2198-site bound, `Value 13000 = 84496750` and `Value 13905 = 96671037`.
 
