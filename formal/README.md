@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 6000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 5600`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `6000 ≤ N ≤ 6499` and invokes the [previous result](Erdos272/Global/N6500/Global6500.lean) for all larger grounds. [Current assembly](Erdos272/Global/N6000/Global6000.lean)
+The current proof covers `5600 ≤ N ≤ 5999` and invokes the [previous result](Erdos272/Global/N6000/Global6000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N5600/Global5600.lean)
+
+Fix anchors `x < y` and write `D = y − x`. A third point shared by two members is of the form `x + Di/q` with `q ∣ D` and `q < a`, where `a` bounds the core length. If `g ∣ D`, the possible numerators for `q` span at most `w = 1 + floor(5999q/g)` consecutive integers. For `q > 1` and a chosen divisor `p > 1` of `q`, at least `floor(w/p)` of those integers are inadmissible. [Numerator bound](Erdos272/Counting/N5600/GridSpacing.lean)
+
+The proof maintains a common period `g`. If `q` does not divide the separation, no multiple of `q` can occur. Otherwise replace `g` by `lcm(q,g)` and discard each `m` with `lcm(m,g) > 5999`. A branch ends when all remaining charges fit. This yields a bound of 712 sites at core length 60. [Induction](Erdos272/Counting/N5600/GridTree.lean) · [Width](Erdos272/Counting/N5600/GridWidth.lean) · [Transversal estimate](Erdos272/Counting/N5600/GridMass.lean)
+
+For a common root, two density bounds of 35% and 44% first restrict the step and then confine the endpoints of progressions of step two to strips of width at most `floor(3N/25) + 2`. The count of such progressions is at most `N²/250`. After the remaining progressions are shown to be intervals, the density exceeds 66.3%. The joint inequality `8L + (N − R) ≤ N + 7c` provides enough rows for the final matching. [Strips](Erdos272/Counting/N5600/GridTight.lean) · [Projections](Erdos272/Retention/N5600/GridAxes.lean) · [Matching](Erdos272/Retention/N5600/GridMatching.lean)
+
+## The window from 6000 to 6499
+
+This proof covers `6000 ≤ N ≤ 6499` and invokes the [previous result](Erdos272/Global/N6500/Global6500.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N6000/Global6000.lean)
 
 Suppose the cut size is in `[l,r]`. Choose the smallest crooked member `V` and let `d = max(0,l − |V|)`. The first transversal has at most `v = r − d` points. If it meets a second transversal in `j` points with `1 ≤ j < v`, then `jr + (v − j)(r − j) ≤ v(r − 1) + 1`. This saves `d(r − 1)p` when each anchor pair costs `p`. All crooked members shorter than `l` contain the root. There are at most `rn` of them on a ground of size at most `n`. Grant a member of size `u < l` the credit `x + (l − u)y` with `rny ≤ (r − 1)p`. After the saving, the extra cost is at most `rnx`. A short member also qualifies for a mark of level `k` when its actual core has at least `l − k` points and its defect is at most `k`. [Transversals](Erdos272/Counting/N6000/SlideMass.lean) · [Marks](Erdos272/Counting/N6000/SlideMarks.lean) · [Member estimates](Erdos272/Certificates/N6000/SlidePoint.lean) · [Total cost](Erdos272/Certificates/N6000/SlideBands.lean)
 
@@ -215,7 +225,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N6000.lean` to check the public statements, the eligibility of short members for marks, `Value 6000 = 17998500` and `Value 6499 = 21116876`.
+Run `lake env lean tests/N5600.lean` to check the public statements, the bound at core length 60, `Value 5600 = 15678600` and `Value 5999 = 17992501`.
+
+Run `lake env lean tests/N6000.lean` to check the previous range, the eligibility of short members for marks, `Value 6000 = 17998500` and `Value 6499 = 21116876`.
 
 Run `lake env lean tests/N6500.lean` to check the previous range, the parity sieve and the new row matching, `Value 6500 = 21123375` and `Value 6999 = 24491251`.
 

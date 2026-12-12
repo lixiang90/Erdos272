@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge6000$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge5600$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge6000$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge5600$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 6000` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 6000` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 6000` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 5600` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 5600` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 5600` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 13,227 additional ground sizes. The latest proof adds the 500 integers from 6000 through 6499. The smallest crooked member serves as a transversal. Its size controls how much extra credit the short members need. The common-root branch keeps the root position through the density estimate. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 13,627 additional ground sizes. The latest proof adds the 400 integers from 5600 through 5999. All reduced denominators associated with two anchors divide their separation. The proof uses this constraint to bound their combined cost. On the common-root branch a long progression of step two has both endpoints in narrow strips. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 6000`.
+The remaining finite range is `1 ≤ N < 5600`.
 
 ## Dated formalization milestones
 
@@ -70,6 +70,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-12 | `N ≥ 7000` | Three-core overlap at steps d and 2d, and an improved totient bound when a small prime is missing, checked on Lean and mathlib 4.35.0 |
 | 2026-12-12 | `N ≥ 6500` | Parity-corrected core counts, intersecting transversals and matched endpoint rows, checked on Lean and mathlib 4.35.0 |
 | 2026-12-12 | `N ≥ 6000` | Short transversals pay for deficits and the mark estimates use the actual core length, checked on Lean and mathlib 4.35.0 |
+| 2026-12-12 | `N ≥ 5600` | Joint divisibility restricts the anchor grids and narrow endpoint strips control step two, checked on Lean and mathlib 4.35.0 |
 
 ## Check the proofs
 
@@ -104,7 +105,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N6000/                  Short transversals and the current assembly
+    */N5600/                  Compatible denominators and the current assembly
+    */N6000/                  Short transversals
     */N6500/                  Parity sieve and row matching
     */N7000/                  Three-core overlap
     */N7500/                  Cancellation and root savings
