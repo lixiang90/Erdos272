@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 3400`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 3000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `3400 ≤ N ≤ 3999` and invokes the [previous result](Erdos272/Global/N4000/Global4000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N3400/Global3400.lean)
+The current proof covers `3000 ≤ N ≤ 3399` and invokes the [previous result](Erdos272/Global/N3400/Global3400.lean) for all larger grounds. [Current assembly](Erdos272/Global/N3000/Global3000.lean)
+
+The first empty-kernel cut uses the interval coverage estimate with weight 3060. Eight bands cover the intermediate cut sizes from 17 to 113. The common-root proof uses a single divisor moment bound at 3400. The hyperbola identity reduces the outer sum to 58 terms, and pairs with both central factors even can be discarded. [Weighted count](Erdos272/Certificates/N3000/LatticeUpper.lean) · [Divisor moment](Erdos272/Retention/N3000/LatticeStart.lean)
+
+An even-step progression through the root forces all progressions of step two to have the parity of the root. If there is no such rooted progression, the first estimate omits steps 12, 14, 16, 18 and 20 from the tail. The later estimates use smaller even steps. Two passes when the maximum step is two raise the minimum size of a member avoiding the root above `0.501 N`. This leaves only intervals among the progressions avoiding the root. [Parity](Erdos272/Retention/N3000/LatticeExterior.lean) · [Quadratic bounds](Erdos272/Arithmetic/N3000/LatticeSquare.lean) · [Iteration](Erdos272/Retention/N3000/LatticeAxes.lean)
+
+For a subfamily of normalized windows of left extent `h` and right extent `M`, every discarded pair has one coordinate below `A` and the other above `B`. At most `(A + h)(M − B)` distinct pairs are lost when `M > B`. For `h ≥ 2` and `M ≥ 162` the staircase bound covers this loss by completing a square. The shorter windows use blocks of at most six rows. [Rectangle estimate](Erdos272/Counting/N3000/LatticeRoom.lean) · [Small rows](Erdos272/Arithmetic/N3000/LatticeRows.lean) · [Matching](Erdos272/Retention/N3000/LatticeHall.lean)
+
+## The window from 3400 to 3999
+
+This proof covers `3400 ≤ N ≤ 3999` and invokes the [previous result](Erdos272/Global/N4000/Global4000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N3400/Global3400.lean)
 
 Write `K` for the number of members of step one and `W(x)` for the union of all such intervals through `x`, with `x` itself included. The sum of the sizes of these unions is at least `4K − 4N`. Indeed, discard at most `N` intervals whose right endpoint equals a common point. The remaining left and right endpoint sets are disjoint. Each endpoint set contributes its squared size, and each remaining interval contributes both orientations of its endpoint pair. [Coverage](Erdos272/Counting/N3400/CoverArea.lean) · [Sites](Erdos272/Counting/N3400/CoverSites.lean)
 
@@ -265,7 +275,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N3400.lean` to check the public statements, the coverage bound and coprime rows, `Value 3400 = 5779150` and `Value 3999 = 7995001`.
+Run `lake env lean tests/N3000.lean` to check the public statements, the even-step saving and the small rows, `Value 3000 = 4499250` and `Value 3399 = 5775751`.
+
+Run `lake env lean tests/N3400.lean` to check the previous range, the coverage bound and coprime rows, `Value 3400 = 5779150` and `Value 3999 = 7995001`.
 
 Run `lake env lean tests/N4000.lean` to check the previous range, the row bound and the interval discount, `Value 4000 = 7999000` and `Value 4499 = 10119376`.
 
