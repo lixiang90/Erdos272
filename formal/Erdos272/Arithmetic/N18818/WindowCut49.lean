@@ -21,7 +21,7 @@ private def rows49 : List Row :=
    ⟨2348,14531,t20,false⟩]
 theorem cut49 : Win 49 18818 19042 :=
   CappedWindow.chain49 rows49 [18832,18850,18872,18898,18924,18956,18990,19032,19042] (by decide +kernel) (by
-    simp only [CappedWindow.checks49,steps,rows49,Bool.and_eq_true]
+    simp only [CappedWindow.checks49,CappedWindow.checks49From,steps,rows49,Bool.and_eq_true]
     repeat' apply And.intro
     all_goals decide +kernel)
 
