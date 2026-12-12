@@ -20,13 +20,13 @@ example {g : ℕ} (pos : 0<g) (cap : g≤4999) : PrimitiveWindow.total g Primiti
 
 example {N : ℕ} {F : Finset (Finset ℤ)} (lo : 4500 ≤ N)
     (legal : PublicResults.Legal (PublicResults.Ground N) F) : F.card ≤ PublicResults.B N :=
-  PublicResults.upper_bound lo legal
+  PublicResults.upper_bound (by omega) legal
 
-example (N : ℕ) (lo : 4500 ≤ N) : PublicResults.Value N = PublicResults.B N := PublicResults.exact_value N lo
+example (N : ℕ) (lo : 4500 ≤ N) : PublicResults.Value N = PublicResults.B N := PublicResults.exact_value N (by omega)
 
 example (N : ℕ) (lo : 4500 ≤ N) : ∃ F : Finset (Finset ℤ),
     PublicResults.Legal (PublicResults.Ground N) F ∧ F.card=PublicResults.B N ∧
-    ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card := PublicResults.optimal_family N lo
+    ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card := PublicResults.optimal_family N (by omega)
 
 example : PublicResults.Value 4500 = 10123875 := by
   calc

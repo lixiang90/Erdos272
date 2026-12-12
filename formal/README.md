@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 4500`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 4000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `4500 ≤ N ≤ 4999` and invokes the [previous result](Erdos272/Global/N5000/Global5000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N4500/Global4500.lean)
+The current proof covers `4000 ≤ N ≤ 4499` and invokes the [previous result](Erdos272/Global/N4500/Global4500.lean) for all larger grounds. [Current assembly](Erdos272/Global/N4000/Global4000.lean)
+
+Suppose a member is an interval of length at least 2200. When a point in this interval lies outside the chosen progression of a marked member, at most `k + 1` sites of that progression can lie in the interval. Counting the remaining sites bounds both the first and second occurrences of this point for each step. If no such interval occurs, the unit-step class has at most 2,421,100 members. Lowering the price from 3280 to 2624 then saves 470,000,000 in the weighted count. [Outside sites](Erdos272/Counting/N4000/IntervalSites.lean) · [Marks](Erdos272/Counting/N4000/IntervalMarks.lean) · [Price](Erdos272/Certificates/N4000/IntervalUpper.lean)
+
+In the common-root case every member avoiding the root has size greater than `0.62 N`. Among omitted members, at most `N/30` have no progression of size `3N/5` or more. The others share two central consecutive points, which suffice to recover their private points. [Density](Erdos272/Retention/N4000/IntervalAxes.lean) · [Exceptions](Erdos272/Counting/N4000/IntervalKernel.lean) · [Restoration](Erdos272/Retention/N4000/IntervalCommon.lean)
+
+For each subfamily in Hall's condition, choose a window reaching furthest to the right. It supplies all positive rows above a cut chosen for that subfamily. Summing Euler's totient over blocks of up to four consecutive rows compensates for the smaller values at multiples of six. The short windows use disjoint witnesses below the cut. [Totient sums](Erdos272/Arithmetic/N4000/IntervalRows.lean) · [Hall's condition](Erdos272/Retention/N4000/IntervalHall.lean)
+
+## The window from 4500 to 4999
+
+This proof covers `4500 ≤ N ≤ 4999` and invokes the [previous result](Erdos272/Global/N5000/Global5000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N4500/Global4500.lean)
 
 Fix two anchors and let `g` be their distance. Write `W` for the shared sites and `C` for the number of traces on `W` that are not progressions. When the step `g/q` occurs between the anchors, the sites with reduced denominator `q` contribute `φ(q)` distinct points. Different denominators have disjoint contributions. At most `2ω(q)` changes of step can use this denominator, one for each prime factor and side. There is also at most one missing gcd for each divisor. [Sites](Erdos272/Counting/N4500/PrimitiveSites.lean) · [Trace count](Erdos272/Counting/N4500/PrimitivePair.lean)
 
@@ -245,7 +255,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N4500.lean` to check the public statements, the weighted divisor bound, `Value 4500 = 10123875` and `Value 4999 = 12493751`.
+Run `lake env lean tests/N4000.lean` to check the public statements, the row bound and the interval discount, `Value 4000 = 7999000` and `Value 4499 = 10119376`.
+
+Run `lake env lean tests/N4500.lean` to check the previous range, the weighted divisor bound, `Value 4500 = 10123875` and `Value 4999 = 12493751`.
 
 Run `lake env lean tests/N5000.lean` to check the previous range, the uniform divisor sum, `Value 5000 = 12498750` and `Value 5599 = 15673001`.
 
