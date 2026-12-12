@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 8000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 7500`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `8000 ≤ N ≤ 8499` and invokes the [previous result](Erdos272/Global/N8500/Global8500.lean) for all larger grounds. [Current assembly](Erdos272/Global/N8000/Global8000.lean)
+The current proof covers `7500 ≤ N ≤ 7999` and invokes the [previous result](Erdos272/Global/N8000/Global8000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N7500/Global7500.lean)
+
+For anchors `x < y` write a shared site as `x + (y − x)i/q` with `q` dividing `y − x`. With a progression length cap `a` put `b = a − 1`. Inside `q − b ≤ i ≤ b`, a factor `p` divides exactly `M(p) = ⌊b/p⌋ + ⌊(b − q)/p⌋ + 1` numerators. For `q > 1` cancel either of two factors `p,r > 1` and add back `M(lcm(p,r))` in the count. For `a = 60` the spacing and prime power bounds leave at most 1143 possible sites. Eighteen weight lists cover cuts 26 through 67 on 116 ground intervals. [Cancellation](Erdos272/Counting/N7500/WeightSites.lean) · [Spacing](Erdos272/Counting/N7500/WeightSpacing.lean) · [Bounds](Erdos272/Counting/N7500/WeightWidth.lean) · [Cuts 30 through 33](Erdos272/Arithmetic/N7500/MiddleWeight.lean)
+
+For a common root `c`, compare `5/3` times the size of each low-step class to its primitive pairs. Convexity reduces the density bound to two endpoint tests. Write `w = L + N − R`. The final projections give `5000L ≤ 767N` and `1000w ≤ 259N`. For the family `G` before restoration, accounting for the boundary codes gives `2|G| + c ≤ 2 binom(N,2) + 3`. Combining the middle prefix bound with the width estimate gives `4w ≤ N + 2c`. This suffices to restore at most `w − 1` omitted members. [Low steps](Erdos272/Counting/N7500/WeightHeight.lean) · [Projections](Erdos272/Retention/N7500/WeightAxes.lean) · [Supply](Erdos272/Retention/N7500/WeightSupply.lean) · [Restoration](Erdos272/Retention/N7500/WeightRestore.lean)
+
+## The window from 8000 to 8499
+
+This proof covers `8000 ≤ N ≤ 8499` and invokes the [previous result](Erdos272/Global/N8500/Global8500.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N8000/Global8000.lean)
 
 Let `a + 1` be a lower bound on core length, `k` the defect limit and `s` the upper bound on member size. Pair `d` with `2d` when `2da < N ≤ 2d(a + ⌊(a + 1)/2⌋ − k − 1)`. If the two pivot points are congruent modulo `d`, restrict the finer core to the residue of the coarser one. A shared exterior point would leave at most `k + 1` common sites, forcing the union to exceed the available space on that line. If the residues differ, every cross-class meeting uses an exterior point on at least one side, so the smaller class has at most `4s` members. The saving is at least `max(0, N − 4sk)` per pair. The eligible interval is disjoint from its double. [Overlap](Erdos272/Counting/N8000/DoubleSites.lean) · [Pivot counts](Erdos272/Counting/N8000/DoublePivot.lean) · [Summation](Erdos272/Counting/N8000/DoubleSum.lean) · [Joint bound](Erdos272/Counting/N8000/DoubleBudget.lean)
 
@@ -181,7 +189,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N8000.lean` to check the public statements, the paired-step bound, `Value 8000 = 31998000` and `Value 8499 = 36114376`.
+Run `lake env lean tests/N7500.lean` to check the public statements, the two-factor count and the 1143-site bound, `Value 7500 = 28123125` and `Value 7999 = 31990001`.
+
+Run `lake env lean tests/N8000.lean` to check the previous range, the paired-step bound, `Value 8000 = 31998000` and `Value 8499 = 36114376`.
 
 Run `lake env lean tests/N8500.lean` to check the previous range, the fixed-step endpoint count, `Value 8500 = 36122875` and `Value 8999 = 40488751`.
 
