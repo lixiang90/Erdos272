@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 5600`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 5000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `5600 ≤ N ≤ 5999` and invokes the [previous result](Erdos272/Global/N6000/Global6000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N5600/Global5600.lean)
+The current proof covers `5000 ≤ N ≤ 5599` and invokes the [previous result](Erdos272/Global/N5600/Global5600.lean) for all larger grounds. [Current assembly](Erdos272/Global/N5000/Global5000.lean)
+
+Fix two anchors `x < y`, write `g = y − x`, and take `W` to be the sites shared by at least two members of this class. On a trace in `W`, a shared point comes with an entire progression through the anchors. If the trace fails to be an arithmetic progression, either two available steps have a missing gcd between the anchors, or the progression changes step by a prime factor on one side. Two distinct traces cannot witness the same obstruction because their intersection is a progression. [Geometry](Erdos272/Counting/N5000/EdgeGeometry.lean) · [Existence](Erdos272/Counting/N5000/EdgeFailure.lean)
+
+The number of such traces is at most `∑_{t ∣ g} (1 + 2ω(t)) ≤ 356` for `g ≤ 5599`. Here `ω` counts distinct prime factors. Grouping the divisors by their prime exponents proves the uniform bound. Outside `W` the sites are disjoint, so the sum of defects truncated at `k ≥ 1` is at most `N + 356(k − 1)` for the whole class. [Arithmetic](Erdos272/Counting/N5000/EdgeWeight.lean) · [Pair bound](Erdos272/Counting/N5000/EdgePair.lean) · [Cut estimate](Erdos272/Counting/N5000/EdgeMass.lean)
+
+For a common root, the two endpoint estimates distinguish steps up to `m` from the remaining progressions through the root. Combining the quadratic estimates and checking the two endpoints of the root coordinate gives successive density bounds of 42%, 51%, 62% and 68%. The final matching uses `8L + N − R ≤ N + 7c` and `17L ≤ 5(R − c − d)` for `d ≤ L − c`. [Quadratics](Erdos272/Arithmetic/N5000/EdgeSquare.lean) · [Density](Erdos272/Retention/N5000/EdgeAxes.lean) · [Row supply](Erdos272/Retention/N5000/EdgeRatio.lean)
+
+## The window from 5600 to 5999
+
+This proof covers `5600 ≤ N ≤ 5999` and invokes the [previous result](Erdos272/Global/N6000/Global6000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N5600/Global5600.lean)
 
 Fix anchors `x < y` and write `D = y − x`. A third point shared by two members is of the form `x + Di/q` with `q ∣ D` and `q < a`, where `a` bounds the core length. If `g ∣ D`, the possible numerators for `q` span at most `w = 1 + floor(5999q/g)` consecutive integers. For `q > 1` and a chosen divisor `p > 1` of `q`, at least `floor(w/p)` of those integers are inadmissible. [Numerator bound](Erdos272/Counting/N5600/GridSpacing.lean)
 
@@ -225,7 +235,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N5600.lean` to check the public statements, the bound at core length 60, `Value 5600 = 15678600` and `Value 5999 = 17992501`.
+Run `lake env lean tests/N5000.lean` to check the public statements, the uniform divisor sum, `Value 5000 = 12498750` and `Value 5599 = 15673001`.
+
+Run `lake env lean tests/N5600.lean` to check the previous range, the bound at core length 60, `Value 5600 = 15678600` and `Value 5999 = 17992501`.
 
 Run `lake env lean tests/N6000.lean` to check the previous range, the eligibility of short members for marks, `Value 6000 = 17998500` and `Value 6499 = 21116876`.
 
