@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 13906`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 13000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `13906 ≤ N ≤ 15852` and invokes the [previous result](Erdos272/Global/N15853/Global15853.lean) for all larger grounds. [Current assembly](Erdos272/Global/N13906/Global13906.lean)
+The current proof covers `13000 ≤ N ≤ 13905` and invokes the [previous result](Erdos272/Global/N13906/Global13906.lean) for all larger grounds. [Current assembly](Erdos272/Global/N13000/Global13000.lean)
+
+Fix two points `x < y` and put `d = y − x`. When no progression in a member has more than `a` points, any third point shared by two members containing the pair has the form `x + di/q` with `1 ≤ q < a`, `q` dividing `d` and `q − a + 1 ≤ i ≤ a − 1`. Cancelling common factors keeps both endpoint constraints. For `d < 25410` at most five distinct primes divide `d`. Assigning denominators to prime factors bounds the number of possible sites without testing each distance. At `a = 60` the bound falls from 3257 to 2198. [Coordinates](Erdos272/Counting/N13000/DivisorSites.lean) · [Prime factors](Erdos272/Counting/N13000/PrimeCap.lean) · [Counting the sites](Erdos272/Counting/N13000/DivisorBudget.lean) · [Two-point bound](Erdos272/Counting/N13000/DivisorMass.lean)
+
+For cuts 35 through 70, ten sets of weights cover 55 intervals of ground sizes. [Certificates](Erdos272/Certificates/N13000/DivisorBands.lean) · [Cuts 35 to 52](Erdos272/Arithmetic/N13000/LowerCuts.lean) · [Cuts 53 to 70](Erdos272/Arithmetic/N13000/HigherCuts.lean)
+
+When all retained members share a root, more than `3N` avoiders force one with at most `N/2` points. Its complement supplies the extra pairs needed in the star estimate. In the remaining common-root case the cost is convex in the root position. Applying the endpoint estimate twice raises the lower bound on avoider size from `61N/100` to `5N/8`. [Complement pairs](Erdos272/Retention/N13000/DivisorStar.lean) · [Density](Erdos272/Retention/N13000/DivisorDensity.lean) · [Width](Erdos272/Retention/N13000/DivisorAxes.lean)
+
+## The window from 13906 to 15852
+
+This proof covers `13906 ≤ N ≤ 15852` and invokes the [previous result](Erdos272/Global/N15853/Global15853.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N13906/Global13906.lean)
 
 Each deleted member has more than `N/12` points, so it contributes at least `N²/576` private triples. This limits the number deleted to `96N`. For a family of members that are not progressions and all have more than `61N/100` points, split by the length of a longest progression. The central interval controls lengths at least `3N/5`. For shorter lengths, splitting again at `2N/5` gives at least `5N²` private triples per member, so the total family has at most `5N/6` members. [Deletion](Erdos272/Retention/N13906/FringeStart.lean) · [Dense family](Erdos272/Counting/N13906/FringeKernel.lean)
 
@@ -117,7 +127,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N13906.lean` to check the public statements, the stronger density estimate, `Value 13906 = 96684942` and `Value 15852 = 125638989`.
+Run `lake env lean tests/N13000.lean` to check the public statements, the 2198-site bound, `Value 13000 = 84496750` and `Value 13905 = 96671037`.
+
+Run `lake env lean tests/N13906.lean` to check the previous range, the stronger density estimate, `Value 13906 = 96684942` and `Value 15852 = 125638989`.
 
 Run `lake env lean tests/N15853.lean` to check the previous range, the dense family estimate, `Value 15853 = 125654842` and `Value 17999 = 161977501`.
 
