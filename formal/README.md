@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 7500`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 7000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `7500 ≤ N ≤ 7999` and invokes the [previous result](Erdos272/Global/N8000/Global8000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N7500/Global7500.lean)
+The current proof covers `7000 ≤ N ≤ 7499` and invokes the [previous result](Erdos272/Global/N7500/Global7500.lean) for all larger grounds. [Current assembly](Erdos272/Global/N7000/Global7000.lean)
+
+Let `a + 1` bound core lengths from below and `k` bound defects from above. Pair `d` and `2d` for `2da < N ≤ 2d(a + 2⌊(a + 1)/2⌋ − 3(k + 1))`. Suppose a single exterior point is marked twice at step `d` and once at step `2d` in aligned pivot classes. Restrict both finer cores to the residue of the coarser one. The three pairwise overlaps each cost at most `k + 1` sites. The resulting union would be larger than the available residue class. Two occurrences at step `2d` alone already require too much space. At `N = 7000`, `a = 30` and `k = 1` this increases the number of eligible pairs from 35 to 52. [Overlap](Erdos272/Counting/N7000/TripleSites.lean) · [Pivot classes](Erdos272/Counting/N7000/TriplePivot.lean) · [Sum](Erdos272/Counting/N7000/TripleSum.lean) · [Pairing](Erdos272/Counting/N7000/TripleBudget.lean)
+
+On the rooted branch a first density bound forces all avoiding progressions to have step at most two. Repeating the estimate forces unit step. The final bounds include `25L ≤ 4N`, `L ≤ 1150`, `100w ≤ 27N` and `12(L − c) ≤ N`. If `u < 30030` misses any prime among 2, 3, 5 and 7, adjoining it to the prime factors gives `32u ≤ 143φ(u)`. In the remaining critical range the only possible multiples of 210 are 5250 and 5460. [Density](Erdos272/Retention/N7000/TripleDensity.lean) · [Projections](Erdos272/Retention/N7000/TripleAxes.lean) · [Ratio](Erdos272/Retention/N7000/TripleRatio.lean) · [Supply](Erdos272/Retention/N7000/TripleSupply.lean)
+
+## The window from 7500 to 7999
+
+This proof covers `7500 ≤ N ≤ 7999` and invokes the [previous result](Erdos272/Global/N8000/Global8000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N7500/Global7500.lean)
 
 For anchors `x < y` write a shared site as `x + (y − x)i/q` with `q` dividing `y − x`. With a progression length cap `a` put `b = a − 1`. Inside `q − b ≤ i ≤ b`, a factor `p` divides exactly `M(p) = ⌊b/p⌋ + ⌊(b − q)/p⌋ + 1` numerators. For `q > 1` cancel either of two factors `p,r > 1` and add back `M(lcm(p,r))` in the count. For `a = 60` the spacing and prime power bounds leave at most 1143 possible sites. Eighteen weight lists cover cuts 26 through 67 on 116 ground intervals. [Cancellation](Erdos272/Counting/N7500/WeightSites.lean) · [Spacing](Erdos272/Counting/N7500/WeightSpacing.lean) · [Bounds](Erdos272/Counting/N7500/WeightWidth.lean) · [Cuts 30 through 33](Erdos272/Arithmetic/N7500/MiddleWeight.lean)
 
@@ -189,7 +197,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N7500.lean` to check the public statements, the two-factor count and the 1143-site bound, `Value 7500 = 28123125` and `Value 7999 = 31990001`.
+Run `lake env lean tests/N7000.lean` to check the public statements, the joint bound for three cores, `Value 7000 = 24498250` and `Value 7499 = 28115626`.
+
+Run `lake env lean tests/N7500.lean` to check the previous range, the two-factor count and the 1143-site bound, `Value 7500 = 28123125` and `Value 7999 = 31990001`.
 
 Run `lake env lean tests/N8000.lean` to check the previous range, the paired-step bound, `Value 8000 = 31998000` and `Value 8499 = 36114376`.
 
