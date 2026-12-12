@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 10000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 9000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `10000 ≤ N ≤ 10999` and invokes the [previous result](Erdos272/Global/N11000/Global11000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N10000/Global10000.lean)
+The current proof covers `9000 ≤ N ≤ 9999` and invokes the [previous result](Erdos272/Global/N10000/Global10000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N9000/Global9000.lean)
+
+Fix a common root `c` of the retained nonprogressions. The first two projections force unit steps among the progressions avoiding the root. At density above `61/100` a common central interval reduces the omitted count to `5N/6`. At width at most `133N/500` the density exceeds `633/1000`, so the half-trace estimate applies. [Central interval](Erdos272/Counting/N9000/EndpointKernel.lean) · [Density](Erdos272/Retention/N9000/EndpointDensity.lean) · [Projections](Erdos272/Retention/N9000/EndpointAxes.lean)
+
+Every progression counted at the upper endpoint `L` must contain `c`, since otherwise it would reach `R > L`. The step therefore divides `g = L − c`. The number of choices is at most `L H_g ≤ L(13/12 + g/4)`. If the right fringe has length at least `2L/5 + 10`, the saving from using the root as the left endpoint bound absorbs `Lg/4`. Otherwise the width is less than `7L/5 + 10`. Both cases give width at most `N/4`. [Harmonic estimate](Erdos272/Counting/N9000/EndpointGap.lean) · [Quadratic inequality](Erdos272/Retention/N9000/EndpointProfile.lean) · [Recovery](Erdos272/Retention/N9000/EndpointCommon.lean)
+
+In a marking estimate for members of core length at most `a` and defect at most `k`, each member has size at most `a + k`. This reduces the cost of counting exterior points at fixed step. Nine sets of weights cover cuts 29 through 67 in 85 intervals of ground sizes. [Marking estimate](Erdos272/Certificates/N9000/EndpointCharge.lean) · [Cuts 29 to 34](Erdos272/Arithmetic/N9000/LowerEndpoint.lean) · [Cuts 35 to 41](Erdos272/Arithmetic/N9000/MiddleEndpoint.lean) · [Cuts 42 to 67](Erdos272/Arithmetic/N9000/UpperEndpoint.lean)
+
+## The window from 10000 to 10999
+
+This proof covers `10000 ≤ N ≤ 10999` and invokes the [previous result](Erdos272/Global/N11000/Global11000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N10000/Global10000.lean)
 
 Write `d` for the distance between two fixed points. For each reduced denominator `q` dividing `d`, the possible sites are spaced at least `d/q` apart. If `d ≥ l` this gives at most `1 + ⌊10999q/l⌋` sites for that denominator. Combine this with the bound on coprime numerators and group the denominators by their largest prime power. Five ranges of distances suffice. For progressions of length at most 60 the total falls to 1330. Eight sets of weights cover cuts from 30 to 67 in 67 intervals of ground sizes. [Spacing](Erdos272/Counting/N10000/SpacingSites.lean) · [Five ranges](Erdos272/Counting/N10000/SpacingWidth.lean) · [Cuts 30 to 41](Erdos272/Arithmetic/N10000/EarlyCuts.lean) · [Cuts 42 to 67](Erdos272/Arithmetic/N10000/LateCuts.lean)
 
@@ -155,7 +165,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N10000.lean` to check the public statements, the bound of 1330 sites, `Value 10000 = 49997500` and `Value 10999 = 60486251`.
+Run `lake env lean tests/N9000.lean` to check the public statements, the endpoint and harmonic estimates, `Value 9000 = 40497750` and `Value 9999 = 49987501`.
+
+Run `lake env lean tests/N10000.lean` to check the previous range, the bound of 1330 sites, `Value 10000 = 49997500` and `Value 10999 = 60486251`.
 
 Run `lake env lean tests/N11000.lean` to check the previous range, the 10040-triple estimate, `Value 11000 = 60497250` and `Value 11999 = 71985001`.
 
