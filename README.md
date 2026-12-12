@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge5000$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge4500$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge5000$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge4500$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 5000` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 5000` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 5000` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 4500` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 4500` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 4500` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 14,227 additional ground sizes. The latest proof adds the 600 integers from 5000 through 5599. For each pair of anchors, nonprogressions among the shared traces can be counted by missing divisors and changes of step. The common-root proof uses a quadratic estimate for the first three steps. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 14,727 additional ground sizes. The latest proof adds the 500 integers from 4500 through 4999. The proof charges changes of step against the primitive sites already used by their progressions. When the retained family has a root, omitted members get distinct representatives outside the union of avoiding intervals. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 5000`.
+The remaining finite range is `1 ≤ N < 4500`.
 
 ## Dated formalization milestones
 
@@ -72,6 +72,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-12 | `N ≥ 6000` | Short transversals pay for deficits and the mark estimates use the actual core length, checked on Lean and mathlib 4.35.0 |
 | 2026-12-12 | `N ≥ 5600` | Joint divisibility restricts the anchor grids and narrow endpoint strips control step two, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 5000` | Missing grid points bound the number of nonprogression traces, and joint endpoint estimates give density above 68%, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 4500` | Primitive sites reduce the cost of each pair of anchors, and private points restore the omitted members, checked on Lean and mathlib 4.35.0 |
 
 ## Check the proofs
 
@@ -106,7 +107,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N5000/                  Gaps in shared progressions and the current assembly
+    */N4500/                  Primitive sites and interval boundaries and the current assembly
+    */N5000/                  Gaps in shared progressions
     */N5600/                  Compatible denominators
     */N6000/                  Short transversals
     */N6500/                  Parity sieve and row matching
