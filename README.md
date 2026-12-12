@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge7000$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge6500$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge7000$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge6500$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 7000` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 7000` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 7000` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 6500` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 6500` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 6500` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 12,227 additional ground sizes. The latest proof adds the 500 integers from 7000 through 7499. A common exterior point can occur at most twice across two aligned pivot classes of steps d and 2d in a larger range of steps. A separate estimate supplies coprime indices on the common-root branch. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 12,727 additional ground sizes. The latest proof adds the 500 integers from 6500 through 6999. The proof counts shared exclusions in a prime sieve, splits the two-anchor estimate at the intersection of two small members and matches endpoint rows in pairs when an index is divisible by six. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 7000`.
+The remaining finite range is `1 ≤ N < 6500`.
 
 ## Dated formalization milestones
 
@@ -68,6 +68,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-12 | `N ≥ 8000` | Joint exterior counts at steps d and 2d, and orientation after restoring rooted members, checked on Lean and mathlib 4.35.0 |
 | 2026-12-12 | `N ≥ 7500` | Two-factor cancellation in anchor coordinates and a root-dependent bound during restoration, checked on Lean and mathlib 4.35.0 |
 | 2026-12-12 | `N ≥ 7000` | Three-core overlap at steps d and 2d, and an improved totient bound when a small prime is missing, checked on Lean and mathlib 4.35.0 |
+| 2026-12-12 | `N ≥ 6500` | Parity-corrected core counts, intersecting transversals and matched endpoint rows, checked on Lean and mathlib 4.35.0 |
 
 ## Check the proofs
 
@@ -102,7 +103,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N7000/                  Three-core overlap and the current assembly
+    */N6500/                  Parity sieve and row matching and the current assembly
+    */N7000/                  Three-core overlap
     */N7500/                  Cancellation and root savings
     */N8000/                  Pairing arithmetic steps
     */N8500/                  Rooted endpoint counts

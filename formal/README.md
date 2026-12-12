@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 7000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 6500`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `7000 ≤ N ≤ 7499` and invokes the [previous result](Erdos272/Global/N7500/Global7500.lean) for all larger grounds. [Current assembly](Erdos272/Global/N7000/Global7000.lean)
+The current proof covers `6500 ≤ N ≤ 6999` and invokes the [previous result](Erdos272/Global/N7000/Global7000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N6500/Global6500.lean)
+
+For a core of size `a` charge the prime 2 first. The excluded pairs for an active odd prime `q` include at least `choose(⌊a/(2q)⌋,2)` pairs already excluded by 2. For even denominator the exceptional interval can be extended to half the core, giving the same saving. The resulting lower bound at `a = 60` is 1061. Its monotone minorant uses 1059 because the next value drops. [Parity](Erdos272/Core/N6500/RowParity.lean) · [Exceptional interval](Erdos272/Core/N6500/RowSieve.lean) · [Minorant](Erdos272/Core/N6500/RowUnit.lean)
+
+Two small members of sizes at most `r` intersect in `j` points with `1 ≤ j < r`. Members meeting this intersection cost at most `jr` anchor pairs. The rest meet both disjoint differences, so the total is at most `jr + (r − j)² ≤ r² − r + 1`. For incongruent pivots of steps `d` and `2d`, the coarser mark has multiplicity at most one. Together with both actual span bounds this increases the saving per eligible pair from 5600 to 6281 when `N = 6500`, `a = 30`, `k = 1` and the size cap is 225. [Transversals](Erdos272/Counting/N6500/RowMass.lean) · [Pivots](Erdos272/Counting/N6500/RowPivot.lean) · [Charges](Erdos272/Certificates/N6500/RowCharge.lean)
+
+Once all avoiding progressions are intervals, a factor of `6/5` in the active-class estimate removes the quadratic cost in the root position. A second density bound exceeds `65%`. For a long endpoint row `u` divisible by six, use row `u − 1` for its primitive pairs. Only keys coprime to six can carry two rows, and the totient bound for those keys covers both. The matching also shifts the short-row cutoff to avoid collisions. [Density](Erdos272/Retention/N6500/RowDensity.lean) · [Supply](Erdos272/Retention/N6500/RowRatio.lean) · [Hall's condition](Erdos272/Retention/N6500/RowHall.lean) · [Matching](Erdos272/Retention/N6500/RowMatching.lean)
+
+## The window from 7000 to 7499
+
+This proof covers `7000 ≤ N ≤ 7499` and invokes the [previous result](Erdos272/Global/N7500/Global7500.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N7000/Global7000.lean)
 
 Let `a + 1` bound core lengths from below and `k` bound defects from above. Pair `d` and `2d` for `2da < N ≤ 2d(a + 2⌊(a + 1)/2⌋ − 3(k + 1))`. Suppose a single exterior point is marked twice at step `d` and once at step `2d` in aligned pivot classes. Restrict both finer cores to the residue of the coarser one. The three pairwise overlaps each cost at most `k + 1` sites. The resulting union would be larger than the available residue class. Two occurrences at step `2d` alone already require too much space. At `N = 7000`, `a = 30` and `k = 1` this increases the number of eligible pairs from 35 to 52. [Overlap](Erdos272/Counting/N7000/TripleSites.lean) · [Pivot classes](Erdos272/Counting/N7000/TriplePivot.lean) · [Sum](Erdos272/Counting/N7000/TripleSum.lean) · [Pairing](Erdos272/Counting/N7000/TripleBudget.lean)
 
@@ -197,7 +207,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N7000.lean` to check the public statements, the joint bound for three cores, `Value 7000 = 24498250` and `Value 7499 = 28115626`.
+Run `lake env lean tests/N6500.lean` to check the public statements, the parity sieve and the new row matching, `Value 6500 = 21123375` and `Value 6999 = 24491251`.
+
+Run `lake env lean tests/N7000.lean` to check the previous range, the joint bound for three cores, `Value 7000 = 24498250` and `Value 7499 = 28115626`.
 
 Run `lake env lean tests/N7500.lean` to check the previous range, the two-factor count and the 1143-site bound, `Value 7500 = 28123125` and `Value 7999 = 31990001`.
 
