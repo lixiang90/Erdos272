@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1800`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1700`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1800 ≤ N ≤ 1899` and invokes the [previous result](Erdos272/Global/N1900/Global1900.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1800/Global1800.lean)
+The current proof covers `1700 ≤ N ≤ 1799` and invokes the [previous result](Erdos272/Global/N1800/Global1800.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1700/Global1700.lean)
+
+Fix a step and choose a large subfamily whose cores share a point and whose union ends as early as possible. Remove the members whose cores contain that last point. Every remaining member meets the union, but a point of the union lies in few remaining cores. This lowers the charge for either a core endpoint or an exterior point of each member. [Choice of endpoint](Erdos272/Counting/N1700/FocalPivot.lean) · [Ordered pairs](Erdos272/Counting/N1700/FocalSparse.lean) · [Sum over steps](Erdos272/Counting/N1700/FocalMarks.lean)
+
+If all retained sets contain the root and the common kernel has at most one point, the first 26 steps suffice for the counting estimate. In the other case, the density argument raises the size of every set avoiding the root above `0.594 N`. When `L < R`, progressions counted at the upper endpoint `L` contain the root `c`, so their step divides `L-c`. [Step budget](Erdos272/Retention/N1700/FocalBudget.lean) · [Density](Erdos272/Retention/N1700/FocalAxes.lean) · [Endpoint estimate](Erdos272/Retention/N1700/FocalHigh.lean)
+
+## The window from 1800 to 1899
+
+This proof covers `1800 ≤ N ≤ 1899` and invokes the [previous result](Erdos272/Global/N1900/Global1900.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1800/Global1800.lean)
 
 For a fixed step, when a residue class has at most `2a` points, its cores of length at least `a+1` share a point. If the class has more members than the maximum member size, removing the sets whose cores contain that point forces every remaining set to use an exterior point in the class. Count the remaining ordered pairs in both directions, charging an intersection of two cores only once. [Pivot](Erdos272/Counting/N1800/CosetPivot.lean) · [Sum over steps](Erdos272/Counting/N1800/CosetMarks.lean)
 
@@ -327,7 +335,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1800.lean` to check the public statements, the two divisor error bounds and the endpoint cut bands, `Value 1800 = 1619550` and `Value 1899 = 1802626`.
+Run `lake env lean tests/N1700.lean` to check the public statements, the two divisor error bounds and the endpoint cut bands, `Value 1700 = 1444575` and `Value 1799 = 1617751`.
+
+Run `lake env lean tests/N1800.lean` to check the previous range, the two divisor error bounds and the endpoint cut bands, `Value 1800 = 1619550` and `Value 1899 = 1802626`.
 
 Run `lake env lean tests/N1900.lean` to check the previous range, the row error bounds and the two endpoint cut bands, `Value 1900 = 1804525` and `Value 1999 = 1997501`.
 
