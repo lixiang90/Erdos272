@@ -1,0 +1,54 @@
+module
+
+public import Erdos272.Global.N4000.Global4000
+public import Erdos272.Retention.N3400.CoverCommon
+public import Erdos272.Arithmetic.N3400.LowCover
+public import Erdos272.Arithmetic.N3400.NearCover
+public import Erdos272.Arithmetic.N3400.LongCover
+public import Erdos272.Arithmetic.N3400.OutsideCover
+
+@[expose] public section
+namespace JSP233.CoverWindow
+open StarCompletion DenseDeletion40 FirstSparseCut20258 PopulationRanges20258
+set_option autoImplicit false
+
+/-- The common-root recovery and all first empty-kernel cuts on the original ground. -/
+theorem upper_bound {N : ℕ} {F : Finset (Finset ℤ)} (lo : 3400 ≤ N)
+    (legal : Legal (Ground N) F) : F.card ≤ B N := by
+  by_cases known : 4000 ≤ N
+  · exact IntervalWindow.upper_bound known legal
+  by_cases commonRoot : ∃ c ∈ Ground N, ∀ S ∈ Retained N 12 F, ¬IsAP S → c ∈ S
+  · exact common_upper lo (by omega) legal commonRoot
+  by_contra! counter
+  obtain ⟨m,c,T,cut⟩ := FiniteCuts19227.first (by omega) legal counter commonRoot
+  apply (not_le_of_gt counter)
+  by_cases small : m ≤ 17
+  · exact tiny small lo (by omega) legal cut
+  by_cases to21 : m ≤ 21
+  · exact band18 m (by omega) to21 lo (by omega) legal cut
+  by_cases to25 : m ≤ 25
+  · exact band22 m (by omega) to25 lo (by omega) legal cut
+  by_cases to29 : m ≤ 29
+  · exact band26 m (by omega) to29 lo (by omega) legal cut
+  by_cases to34 : m ≤ 34
+  · exact band30 m (by omega) to34 lo (by omega) legal cut
+  by_cases to41 : m ≤ 41
+  · exact band35 m (by omega) to41 lo (by omega) legal cut
+  by_cases to50 : m ≤ 50
+  · exact band42 m (by omega) to50 lo (by omega) legal cut
+  by_cases to113 : m ≤ 113
+  · exact band51 m (by omega) to113 lo (by omega) legal cut
+  exact bandC lo (by omega) legal cut (by omega)
+
+theorem exact_value (N : ℕ) (lo : 3400 ≤ N) : ExtremalValue45.Value N = B N :=
+  (ExtremalValue45.exact_value_iff_actual_upper N (by omega)).mpr (fun _ legal => upper_bound lo legal)
+
+theorem optimal_family (N : ℕ) (lo : 3400 ≤ N) : ∃ F : Finset (Finset ℤ),
+    Legal (Ground N) F ∧ F.card=B N ∧ ∀ G, Legal (Ground N) G → G.card≤F.card := by
+  obtain ⟨F,legal,card⟩ := Construction45.szabo_lower_construction N (by omega)
+  exact ⟨F,legal,card,fun G h => (upper_bound lo h).trans card.ge⟩
+
+#print axioms upper_bound
+#print axioms exact_value
+#print axioms optimal_family
+end JSP233.CoverWindow

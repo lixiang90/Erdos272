@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 4000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 3400`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `4000 ≤ N ≤ 4499` and invokes the [previous result](Erdos272/Global/N4500/Global4500.lean) for all larger grounds. [Current assembly](Erdos272/Global/N4000/Global4000.lean)
+The current proof covers `3400 ≤ N ≤ 3999` and invokes the [previous result](Erdos272/Global/N4000/Global4000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N3400/Global3400.lean)
+
+Write `K` for the number of members of step one and `W(x)` for the union of all such intervals through `x`, with `x` itself included. The sum of the sizes of these unions is at least `4K − 4N`. Indeed, discard at most `N` intervals whose right endpoint equals a common point. The remaining left and right endpoint sets are disjoint. Each endpoint set contributes its squared size, and each remaining interval contributes both orientations of its endpoint pair. [Coverage](Erdos272/Counting/N3400/CoverArea.lean) · [Sites](Erdos272/Counting/N3400/CoverSites.lean)
+
+Each nontrivial union is covered by two intervals through the marked point. This limits how often that point can occur outside a largest progression. The resulting two bounds both give a term proportional to `K`. A change in the weight of the progression count cancels this term, so every interval length contributes in a single estimate. [Weights](Erdos272/Certificates/N3400/CoverCredit.lean) · [Cancellation](Erdos272/Certificates/N3400/CoverUpper.lean)
+
+If a progression of step four contains the root, every progression of step two avoiding it has the same parity as the root. Otherwise the rooted count omits step four. This dichotomy strengthens the density estimate. In the final matching, row `r ≥ 2` loses at most `A − 1` coprime residues below `A` since zero is already excluded. Blocks of up to six consecutive rows supply the remaining pairs. [Parity](Erdos272/Counting/N3400/CoverParity.lean) · [Density](Erdos272/Retention/N3400/CoverAxes.lean) · [Rows](Erdos272/Arithmetic/N3400/CoverRows.lean) · [Matching](Erdos272/Retention/N3400/CoverHall.lean)
+
+## The window from 4000 to 4499
+
+This proof covers `4000 ≤ N ≤ 4499` and invokes the [previous result](Erdos272/Global/N4500/Global4500.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N4000/Global4000.lean)
 
 Suppose a member is an interval of length at least 2200. When a point in this interval lies outside the chosen progression of a marked member, at most `k + 1` sites of that progression can lie in the interval. Counting the remaining sites bounds both the first and second occurrences of this point for each step. If no such interval occurs, the unit-step class has at most 2,421,100 members. Lowering the price from 3280 to 2624 then saves 470,000,000 in the weighted count. [Outside sites](Erdos272/Counting/N4000/IntervalSites.lean) · [Marks](Erdos272/Counting/N4000/IntervalMarks.lean) · [Price](Erdos272/Certificates/N4000/IntervalUpper.lean)
 
@@ -255,7 +265,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N4000.lean` to check the public statements, the row bound and the interval discount, `Value 4000 = 7999000` and `Value 4499 = 10119376`.
+Run `lake env lean tests/N3400.lean` to check the public statements, the coverage bound and coprime rows, `Value 3400 = 5779150` and `Value 3999 = 7995001`.
+
+Run `lake env lean tests/N4000.lean` to check the previous range, the row bound and the interval discount, `Value 4000 = 7999000` and `Value 4499 = 10119376`.
 
 Run `lake env lean tests/N4500.lean` to check the previous range, the weighted divisor bound, `Value 4500 = 10123875` and `Value 4999 = 12493751`.
 
