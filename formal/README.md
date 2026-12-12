@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 6500`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 6000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `6500 ≤ N ≤ 6999` and invokes the [previous result](Erdos272/Global/N7000/Global7000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N6500/Global6500.lean)
+The current proof covers `6000 ≤ N ≤ 6499` and invokes the [previous result](Erdos272/Global/N6500/Global6500.lean) for all larger grounds. [Current assembly](Erdos272/Global/N6000/Global6000.lean)
+
+Suppose the cut size is in `[l,r]`. Choose the smallest crooked member `V` and let `d = max(0,l − |V|)`. The first transversal has at most `v = r − d` points. If it meets a second transversal in `j` points with `1 ≤ j < v`, then `jr + (v − j)(r − j) ≤ v(r − 1) + 1`. This saves `d(r − 1)p` when each anchor pair costs `p`. All crooked members shorter than `l` contain the root. There are at most `rn` of them on a ground of size at most `n`. Grant a member of size `u < l` the credit `x + (l − u)y` with `rny ≤ (r − 1)p`. After the saving, the extra cost is at most `rnx`. A short member also qualifies for a mark of level `k` when its actual core has at least `l − k` points and its defect is at most `k`. [Transversals](Erdos272/Counting/N6000/SlideMass.lean) · [Marks](Erdos272/Counting/N6000/SlideMarks.lean) · [Member estimates](Erdos272/Certificates/N6000/SlidePoint.lean) · [Total cost](Erdos272/Certificates/N6000/SlideBands.lean)
+
+On the common-root branch, successive density estimates of `189/500` and `46/100` reduce the possible progression steps. For `100c ≥ 13N` keep the negative contribution from the root coordinate in the projected inequality. Otherwise use a second active-class estimate and complete the square in the available span. Both cases force all avoiding progressions to be intervals. The final density exceeds `65.6%` and the width is at most `0.311N`. [Budgets](Erdos272/Counting/N6000/SlideObstruction.lean) · [Density](Erdos272/Retention/N6000/SlideDensity.lean) · [Projections](Erdos272/Retention/N6000/SlideAxes.lean)
+
+## The window from 6500 to 6999
+
+This proof covers `6500 ≤ N ≤ 6999` and invokes the [previous result](Erdos272/Global/N7000/Global7000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N6500/Global6500.lean)
 
 For a core of size `a` charge the prime 2 first. The excluded pairs for an active odd prime `q` include at least `choose(⌊a/(2q)⌋,2)` pairs already excluded by 2. For even denominator the exceptional interval can be extended to half the core, giving the same saving. The resulting lower bound at `a = 60` is 1061. Its monotone minorant uses 1059 because the next value drops. [Parity](Erdos272/Core/N6500/RowParity.lean) · [Exceptional interval](Erdos272/Core/N6500/RowSieve.lean) · [Minorant](Erdos272/Core/N6500/RowUnit.lean)
 
@@ -207,7 +215,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N6500.lean` to check the public statements, the parity sieve and the new row matching, `Value 6500 = 21123375` and `Value 6999 = 24491251`.
+Run `lake env lean tests/N6000.lean` to check the public statements, the eligibility of short members for marks, `Value 6000 = 17998500` and `Value 6499 = 21116876`.
+
+Run `lake env lean tests/N6500.lean` to check the previous range, the parity sieve and the new row matching, `Value 6500 = 21123375` and `Value 6999 = 24491251`.
 
 Run `lake env lean tests/N7000.lean` to check the previous range, the joint bound for three cores, `Value 7000 = 24498250` and `Value 7499 = 28115626`.
 
