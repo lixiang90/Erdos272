@@ -18,13 +18,13 @@ example : FrontierHeight.Fits (1/4) (37/1000) (293/50) 18 := by norm_num [Fronti
 
 example {N : ℕ} {F : Finset (Finset ℤ)} (lo : 2600 ≤ N)
     (legal : PublicResults.Legal (PublicResults.Ground N) F) : F.card ≤ PublicResults.B N :=
-  PublicResults.upper_bound lo legal
+  PublicResults.upper_bound (by omega) legal
 
-example (N : ℕ) (lo : 2600 ≤ N) : PublicResults.Value N = PublicResults.B N := PublicResults.exact_value N lo
+example (N : ℕ) (lo : 2600 ≤ N) : PublicResults.Value N = PublicResults.B N := PublicResults.exact_value N (by omega)
 
 example (N : ℕ) (lo : 2600 ≤ N) : ∃ F : Finset (Finset ℤ),
     PublicResults.Legal (PublicResults.Ground N) F ∧ F.card=PublicResults.B N ∧
-    ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card := PublicResults.optimal_family N lo
+    ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card := PublicResults.optimal_family N (by omega)
 
 example : PublicResults.Value 2600 = 3379350 := by
   calc

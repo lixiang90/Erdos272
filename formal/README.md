@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 2600`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 2300`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `2600 ≤ N ≤ 2999` and invokes the [previous result](Erdos272/Global/N3000/Global3000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N2600/Global2600.lean)
+The current proof covers `2300 ≤ N ≤ 2599` and invokes the [previous result](Erdos272/Global/N2600/Global2600.lean) for all larger grounds. [Current assembly](Erdos272/Global/N2300/Global2300.lean)
+
+Fifteen bands cover cuts of sizes 15 through 113 at weight 2400. At the common root the middle estimate retains both the harmonic correction in the row error and a term proportional to `L (L − c)`. With these gains the five lower bounds for the relative size of an avoider are 0.201, 0.265, 0.370, 0.502 and 0.612. [Cut estimates](Erdos272/Certificates/N2300/ClippedBands.lean) · [Row errors](Erdos272/Arithmetic/N2300/ClippedError.lean) · [Middle region](Erdos272/Counting/N2300/ClippedMiddle.lean) · [Endpoints](Erdos272/Retention/N2300/ClippedAxes.lean)
+
+For a subfamily of windows with left extent `h ≥ 2` and right extent `M > B`, clip the windows at `B`. Filling the clipped staircase to its bounding rectangle loses at most one primitive pair per missing cell. The longest window supplies additional positive pairs beyond `B`. Counting them separately leaves a quadratic in `M`. After completing the square only the cases `6 ≤ B ≤ 19` require a check over the admissible heights. For `B ≥ 20` the row estimate suffices. [Rectangle](Erdos272/Counting/N2300/ClippedDemand.lean) · [Inequality](Erdos272/Arithmetic/N2300/ClippedLoss.lean) · [Matching](Erdos272/Retention/N2300/ClippedHall.lean)
+
+## The window from 2600 to 2999
+
+This proof covers `2600 ≤ N ≤ 2999` and invokes the [previous result](Erdos272/Global/N3000/Global3000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N2600/Global2600.lean)
 
 Nine bands cover the intermediate cut sizes from 16 to 113 with weight 2700. For the common-root argument, excluding the central factor pairs divisible by 2 or 3 gives two divisor moment bounds at 2800 and 3000. [Weighted charge](Erdos272/Certificates/N2600/FrontierCharge.lean) · [Divisor moment](Erdos272/Retention/N2600/FrontierStart.lean)
 
@@ -285,7 +293,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N2600.lean` to check the public statements, the staircase price and the short rows, `Value 2600 = 3379350` and `Value 2999 = 4496251`.
+Run `lake env lean tests/N2300.lean` to check the public statements, the clipped rectangle inequality and the extreme cut bands, `Value 2300 = 2644425` and `Value 2599 = 3376751`.
+
+Run `lake env lean tests/N2600.lean` to check the previous range, the staircase price and the short rows, `Value 2600 = 3379350` and `Value 2999 = 4496251`.
 
 Run `lake env lean tests/N3000.lean` to check the previous range, the even-step saving and the small rows, `Value 3000 = 4499250` and `Value 3399 = 5775751`.
 
