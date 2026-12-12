@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge2100$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge2000$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge2100$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge2000$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 2100` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 2100` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 2100` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 2000` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 2000` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 2000` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 17,127 additional ground sizes. The latest proof adds the 200 integers from 2100 through 2299. Mutually exclusive events for each divisor sharpen the bound on traces through two anchors. Counting both orders of an incompatible pair of steps halves the quadratic part of the error for restricted witnesses. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 17,227 additional ground sizes. The latest proof adds the 100 integers from 2000 through 2099. Count the core sites on each side of a mark separately. In the common-root argument the Möbius function vanishes at multiples of four, which reduces the accumulated rounding error. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 2100`.
+The remaining finite range is `1 ≤ N < 2000`.
 
 ## Dated formalization milestones
 
@@ -79,6 +79,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-13 | `N ≥ 2600` | Totient sums improve the surplus of coprime pairs and reduce the short matching check to 65 row indices, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 2300` | Clipping the windows reduces the short matching check to 14 possible right endpoints and eliminates the longest extent by completing a square, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 2100` | Exclusive events at the same divisor improve the cut bound, and a monotone sum of row errors sharpens the common-root estimate, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 2000` | A one-step injection on each side of a mark sharpens the coverage estimate, and vanishing Möbius terms sharpen the common-root estimate, checked on Lean and mathlib 4.35.0 |
 
 ## Check the proofs
 
@@ -113,7 +114,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N2100/                  Incompatible divisor events and the current assembly
+    */N2000/                  Separate counts on the two sides of a mark and the current assembly
+    */N2100/                  Incompatible divisor events
     */N2300/                  Clipped windows
     */N2600/                  Totient sums on staircases
     */N3000/                  Even steps and surplus pairs

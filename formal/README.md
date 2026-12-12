@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 2100`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 2000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `2100 ≤ N ≤ 2299` and invokes the [previous result](Erdos272/Global/N2300/Global2300.lean) for all larger grounds. [Current assembly](Erdos272/Global/N2100/Global2100.lean)
+The current proof covers `2000 ≤ N ≤ 2099` and invokes the [previous result](Erdos272/Global/N2100/Global2100.lean) for all larger grounds. [Current assembly](Erdos272/Global/N2000/Global2000.lean)
+
+An interval through a marked point cuts the member in an arithmetic progression. When it meets the maximum core twice, its step is smaller than the step of the core. Move every core site one step towards the mark. The images lie outside the core and the two sides share at most the mark itself. Thus the two extreme intervals together contain at most `k+1` core sites for defect at most `k`. [Injection](Erdos272/Counting/N2000/SplitSites.lean) · [Occupancy](Erdos272/Counting/N2000/SplitPivot.lean) · [Combining the credits before rounding](Erdos272/Certificates/N2000/SplitCharge.lean)
+
+Multiples of four contribute zero to the Möbius sum. Removing their divisor counts preserves monotonicity of the accumulated error. Two estimates at block endpoints suffice for the successive bounds on the root coordinate. [Modified row estimate](Erdos272/Counting/N2000/SplitRow.lean) · [Endpoint bounds](Erdos272/Arithmetic/N2000/SplitError.lean) · [Projections](Erdos272/Retention/N2000/SplitAxes.lean)
+
+## The window from 2100 to 2299
+
+This proof covers `2100 ≤ N ≤ 2299` and invokes the [previous result](Erdos272/Global/N2300/Global2300.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N2100/Global2100.lean)
 
 Fix two anchors at distance `g`. If a trace omits part of the progression at the gcd of two of its steps, no other trace can contain that entire progression. The intersection would force the missing points back into the first trace. Thus at each divisor `q` one takes the larger of the missing-gcd cost and the cost for changes of step after subtracting `φ(q)` primitive sites. This bounds the total by 324 for `g < 2300`. Nineteen bands cover cut sizes 14 to 113. [Trace bound](Erdos272/Counting/N2100/ExclusivePair.lean) · [Divisor bound](Erdos272/Arithmetic/N2100/ExclusiveWeight.lean) · [Cut estimates](Erdos272/Certificates/N2100/ExclusiveBands.lean)
 
@@ -303,7 +311,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N2100.lean` to check the public statements, the divisor charge and the two endpoint cut bands, `Value 2100 = 2204475` and `Value 2299 = 2642126`.
+Run `lake env lean tests/N2000.lean` to check the public statements, the row error bounds and the two endpoint cut bands, `Value 2000 = 1999500` and `Value 2099 = 2202376`.
+
+Run `lake env lean tests/N2100.lean` to check the previous range, the divisor charge and the two endpoint cut bands, `Value 2100 = 2204475` and `Value 2299 = 2642126`.
 
 Run `lake env lean tests/N2300.lean` to check the previous range, the clipped rectangle inequality and the extreme cut bands, `Value 2300 = 2644425` and `Value 2599 = 3376751`.
 
