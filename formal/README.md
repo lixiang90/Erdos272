@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 2000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1900`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `2000 ≤ N ≤ 2099` and invokes the [previous result](Erdos272/Global/N2100/Global2100.lean) for all larger grounds. [Current assembly](Erdos272/Global/N2000/Global2000.lean)
+The current proof covers `1900 ≤ N ≤ 1999` and invokes the [previous result](Erdos272/Global/N2000/Global2000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1900/Global1900.lean)
+
+For an even row `i` the terms at `d` and `2d` have opposite coefficients whenever `d` is odd. The difference of the two floors counts odd multiples of `d`. Its absolute error is at most one half and the term at `d=1` has no loss. All remaining even terms have zero coefficient. Summing the resulting errors gives bounds of `4c` up to 1120 and `3.5c` up to 700. [Divisor pairing](Erdos272/Counting/N1900/PairedRow.lean) · [Monotone sums](Erdos272/Arithmetic/N1900/PairedError.lean)
+
+For progressions avoiding the root, the first estimate at step two bounds the number of omitted members. The second estimate uses that bound to force their sizes above half the ground. The cut argument uses one cubic inequality with a variable interval price. [Density](Erdos272/Retention/N1900/PairedAxes.lean) · [Variable price](Erdos272/Certificates/N1900/PairedUpper.lean)
+
+## The window from 2000 to 2099
+
+This proof covers `2000 ≤ N ≤ 2099` and invokes the [previous result](Erdos272/Global/N2100/Global2100.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N2000/Global2000.lean)
 
 An interval through a marked point cuts the member in an arithmetic progression. When it meets the maximum core twice, its step is smaller than the step of the core. Move every core site one step towards the mark. The images lie outside the core and the two sides share at most the mark itself. Thus the two extreme intervals together contain at most `k+1` core sites for defect at most `k`. [Injection](Erdos272/Counting/N2000/SplitSites.lean) · [Occupancy](Erdos272/Counting/N2000/SplitPivot.lean) · [Combining the credits before rounding](Erdos272/Certificates/N2000/SplitCharge.lean)
 
@@ -311,7 +319,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N2000.lean` to check the public statements, the row error bounds and the two endpoint cut bands, `Value 2000 = 1999500` and `Value 2099 = 2202376`.
+Run `lake env lean tests/N1900.lean` to check the public statements, the row error bounds and the two endpoint cut bands, `Value 1900 = 1804525` and `Value 1999 = 1997501`.
+
+Run `lake env lean tests/N2000.lean` to check the previous range, the row error bounds and the two endpoint cut bands, `Value 2000 = 1999500` and `Value 2099 = 2202376`.
 
 Run `lake env lean tests/N2100.lean` to check the previous range, the divisor charge and the two endpoint cut bands, `Value 2100 = 2204475` and `Value 2299 = 2642126`.
 
