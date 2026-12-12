@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 8500`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 8000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `8500 ≤ N ≤ 8999` and invokes the [previous result](Erdos272/Global/N9000/Global9000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N8500/Global8500.lean)
+The current proof covers `8000 ≤ N ≤ 8499` and invokes the [previous result](Erdos272/Global/N8500/Global8500.lean) for all larger grounds. [Current assembly](Erdos272/Global/N8000/Global8000.lean)
+
+Let `a + 1` be a lower bound on core length, `k` the defect limit and `s` the upper bound on member size. Pair `d` with `2d` when `2da < N ≤ 2d(a + ⌊(a + 1)/2⌋ − k − 1)`. If the two pivot points are congruent modulo `d`, restrict the finer core to the residue of the coarser one. A shared exterior point would leave at most `k + 1` common sites, forcing the union to exceed the available space on that line. If the residues differ, every cross-class meeting uses an exterior point on at least one side, so the smaller class has at most `4s` members. The saving is at least `max(0, N − 4sk)` per pair. The eligible interval is disjoint from its double. [Overlap](Erdos272/Counting/N8000/DoubleSites.lean) · [Pivot counts](Erdos272/Counting/N8000/DoublePivot.lean) · [Summation](Erdos272/Counting/N8000/DoubleSum.lean) · [Joint bound](Erdos272/Counting/N8000/DoubleBudget.lean)
+
+Sixteen weight lists cover cuts 27 through 67 in 83 ground intervals. For the rooted case, the number of private triples in any nonprogression of size `s ≥ 470` is at least `61s²/240`. Restoring all deleted members containing the root keeps the avoiders unchanged and raises the size lower bound to `N²/2 − 9N` before choosing an orientation. The final projections use `H_N ≤ 9.67` and `L ≤ 1330`. [Cuts 32 through 35](Erdos272/Arithmetic/N8000/MiddleDouble.lean) · [Triples](Erdos272/Retention/N8000/DoubleAvoiders.lean) · [Orientation](Erdos272/Retention/N8000/DoubleStart.lean) · [Projections](Erdos272/Retention/N8000/DoubleAxes.lean) · [Recovery](Erdos272/Retention/N8000/DoubleCommon.lean)
+
+## The window from 8500 to 8999
+
+This proof covers `8500 ≤ N ≤ 8999` and invokes the [previous result](Erdos272/Global/N9000/Global9000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N8500/Global8500.lean)
 
 Write `c` for the root and `b = N − R` for the right fringe. Once all progressions avoiding `c` have step one, each exterior progression of step `d ≥ 2` passes through `c` and starts strictly to its left. Including `c` in the left endpoint choices shows there are at most `⌊c/d⌋` actual choices. Thus the exterior count is at most `0.645 cb + c(H_c − 1)`. With `w = L + b` and `E` omitted members, if `b ≥ 2L/5 + 11` the quadratic has upper bound `10.7N + 30L − w + 882 + E`. Otherwise `w ≤ 7L/5 + 11` controls the mixed term directly. The two bounds imply `4w ≤ N` after the half-trace estimate `E + 1 ≤ w`. [Endpoint count](Erdos272/Counting/N8500/FibreExterior.lean) · [Quadratic](Erdos272/Retention/N8500/FibreProfile.lean) · [Projections](Erdos272/Retention/N8500/FibreAxes.lean) · [Recovery](Erdos272/Retention/N8500/FibreCommon.lean)
 
@@ -173,7 +181,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N8500.lean` to check the public statements, the fixed-step endpoint count, `Value 8500 = 36122875` and `Value 8999 = 40488751`.
+Run `lake env lean tests/N8000.lean` to check the public statements, the paired-step bound, `Value 8000 = 31998000` and `Value 8499 = 36114376`.
+
+Run `lake env lean tests/N8500.lean` to check the previous range, the fixed-step endpoint count, `Value 8500 = 36122875` and `Value 8999 = 40488751`.
 
 Run `lake env lean tests/N9000.lean` to check the previous range, the endpoint and harmonic estimates, `Value 9000 = 40497750` and `Value 9999 = 49987501`.
 
