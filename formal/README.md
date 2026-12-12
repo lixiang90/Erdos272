@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 18000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 15853`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `18000 ≤ N ≤ 18647` and invokes the [previous result](Erdos272/Global/N18648/Global18648.lean) for all larger grounds. [Current assembly](Erdos272/Global/N18000/Global18000.lean)
+The current proof covers `15853 ≤ N ≤ 17999` and invokes the [previous result](Erdos272/Global/N18000/Global18000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N15853/Global15853.lean)
+
+Suppose none of the members is an arithmetic progression and every member has more than `5N/8` points. A progression of length at least `3N/5` contains the central fifth of the ground. At most `4N/5` members can contain that interval. Each remaining member has more than `N/40` points outside its longest progression. Its intersection with another member supplies more than `N/4` progression points. These two estimates force at least `5N²` private triples per remaining member. This adds at most `N/30` members, bringing the bound to `5N/6`. [Dense family lemma](Erdos272/Counting/N15853/DenseKernel.lean)
+
+In the common-root case a preliminary bound of `27N/100` on the combined width forces each avoider to have more than `4N/9` points. Counting private triples reduces the number of omitted avoiders to at most `7N/2`. Applying the width estimate again gives the required `N/4`. [Avoider count](Erdos272/Retention/N15853/OmittedCost.lean) · [Width proof](Erdos272/Retention/N15853/DenseAxes.lean)
+
+For cuts 38 through 76 the proof uses ten sets of weights at price 13000. It checks each pointwise inequality once and uses chord bounds over 47 intervals of ground sizes. [Certificate reuse](Erdos272/Certificates/N15853/DenseBands.lean) · [Cuts 38 to 56](Erdos272/Arithmetic/N15853/FirstBands.lean) · [Cuts 57 to 76](Erdos272/Arithmetic/N15853/LaterBands.lean)
+
+## The window from 18000 to 18647
+
+This proof covers `18000 ≤ N ≤ 18647` and invokes the [previous result](Erdos272/Global/N18648/Global18648.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N18000/Global18000.lean)
 
 Fix two points common to a subfamily in which the largest arithmetic progression in each member has at most `a` terms. Any third point shared by two members is in their intersection, a progression. Write the relative position of the middle of the three ordered points as a reduced fraction `i/q`. Then `2 ≤ q < a`. The fraction and the position of the third point determine it uniquely. Including the two fixed points, there are at most `W(a) = 2 + 3 ∑_{2 ≤ q < a} φ(q)` candidate sites. [Primitive fractions](Erdos272/Counting/N18000/AnchorSites.lean)
 
@@ -97,6 +107,8 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N18000.lean` to check the public statements, the two-point estimate, `Value 18000 = 161995500` and `Value 18647 = 173850643`.
+Run `lake env lean tests/N15853.lean` to check the public statements, the dense family estimate, `Value 15853 = 125654842` and `Value 17999 = 161977501`.
+
+Run `lake env lean tests/N18000.lean` to check the previous range, the two-point estimate, `Value 18000 = 161995500` and `Value 18647 = 173850643`.
 
 Run `lake env lean tests/N18648.lean` to check the previous range, the cut-49 charge and the values `Value 18648 = 173869290` and `Value 18729 = 175383039`. Run `lake lean tests/N18730.lean` to check the earlier range, the cut-50 population step, and the values `Value 18730 = 175401768` and `Value 18817 = 177035041`. Run `lake lean tests/N18818.lean` to check the earlier range, the cut-42 estimate, and the endpoint values `Value 18818 = 177053858` and `Value 18862 = 177882807`. Run `lake lean tests/N18863.lean` to check the public statements, the population step at cut 47, and the exact values `Value 18863 = 177901669` and `Value 18978 = 180077498`. Run `lake env lean tests/N18979.lean` to check the public statements, the boundary value `Value 18979 = 180096476`, and both sides of an intersection threshold. Run `lake env lean tests/N19016.lean` for the earlier ranges and the two invalid certificate rows.
