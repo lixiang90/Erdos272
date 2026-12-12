@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 13000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 12000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `13000 ≤ N ≤ 13905` and invokes the [previous result](Erdos272/Global/N13906/Global13906.lean) for all larger grounds. [Current assembly](Erdos272/Global/N13000/Global13000.lean)
+The current proof covers `12000 ≤ N ≤ 12999` and invokes the [previous result](Erdos272/Global/N13000/Global13000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N12000/Global12000.lean)
+
+Fix two points `x < y` with distance `d`. Group each denominator `q ≥ 2` by its largest prime power `p^j`. A group contributes only if `p^j` divides `d`. Give it weight `floor(log₂(p⁴))`. The product of the primes over all available levels is `d`, so `d⁴ < 2⁵⁵` bounds the total weight by 54. For any nonnegative integer price `t`, pay `54t` plus each group's excess over its weight times `t`, and count `q = 1` separately. At 60 terms, `t = 22` reduces the bound from 2198 sites to 1755. [Weight bound](Erdos272/Counting/N12000/PowerCap.lean) · [Grouping](Erdos272/Counting/N12000/PowerBudget.lean) · [Two-point bound](Erdos272/Counting/N12000/PowerMass.lean)
+
+Ten sets of weights cover cuts 33 through 67 in 67 intervals of ground sizes. [Certificates](Erdos272/Certificates/N12000/PowerBands.lean) · [Cuts 33 to 50](Erdos272/Arithmetic/N12000/FirstCuts.lean) · [Cuts 51 to 67](Erdos272/Arithmetic/N12000/FinalCuts.lean)
+
+For a common root, compare the crossing estimates directly with the retained size. If every retained member contains the root, separate the first six common differences and bound the tail by a harmonic sum and a quadratic term. Otherwise count short progressions from both ends and use the same estimate for crossing progressions twice. The first application uses the left fringe. After ruling out nonunit progressions that miss the root, the second uses the root position itself. [Retained size](Erdos272/Retention/N12000/PowerStart.lean) · [Six differences](Erdos272/Retention/N12000/PowerStar.lean) · [Endpoint counts](Erdos272/Retention/N12000/PowerProfile.lean) · [Recovery](Erdos272/Retention/N12000/PowerCommon.lean)
+
+## The window from 13000 to 13905
+
+This proof covers `13000 ≤ N ≤ 13905` and invokes the [previous result](Erdos272/Global/N13906/Global13906.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N13000/Global13000.lean)
 
 Fix two points `x < y` and put `d = y − x`. When no progression in a member has more than `a` points, any third point shared by two members containing the pair has the form `x + di/q` with `1 ≤ q < a`, `q` dividing `d` and `q − a + 1 ≤ i ≤ a − 1`. Cancelling common factors keeps both endpoint constraints. For `d < 25410` at most five distinct primes divide `d`. Assigning denominators to prime factors bounds the number of possible sites without testing each distance. At `a = 60` the bound falls from 3257 to 2198. [Coordinates](Erdos272/Counting/N13000/DivisorSites.lean) · [Prime factors](Erdos272/Counting/N13000/PrimeCap.lean) · [Counting the sites](Erdos272/Counting/N13000/DivisorBudget.lean) · [Two-point bound](Erdos272/Counting/N13000/DivisorMass.lean)
 
@@ -127,7 +137,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N13000.lean` to check the public statements, the 2198-site bound, `Value 13000 = 84496750` and `Value 13905 = 96671037`.
+Run `lake env lean tests/N12000.lean` to check the public statements, the 1755-site bound, `Value 12000 = 71997000` and `Value 12999 = 84483751`.
+
+Run `lake env lean tests/N13000.lean` to check the previous range, the 2198-site bound, `Value 13000 = 84496750` and `Value 13905 = 96671037`.
 
 Run `lake env lean tests/N13906.lean` to check the previous range, the stronger density estimate, `Value 13906 = 96684942` and `Value 15852 = 125638989`.
 
