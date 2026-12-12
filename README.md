@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge18648$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge18000$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge18648$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge18000$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 18648` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 18648` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 18648` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 18000` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 18000` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 18000` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 579 additional ground sizes. The latest proof adds the 82 integers from 18648 through 18729. It bounds how often one point can occur outside maximum progressions of the same common difference. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 1,227 additional ground sizes. The latest proof adds the 648 integers from 18000 through 18647. It bounds the number of possible shared points when two points of an arithmetic progression are fixed. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 18648`.
+The remaining finite range is `1 ≤ N < 18000`.
 
 ## Dated formalization milestones
 
@@ -56,6 +56,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-05 | `N ≥ 18818` | A fixed-length progression bound and a sharper population bound at cut 49, checked on Lean and mathlib 4.35.0 |
 | 2026-12-12 | `N ≥ 18730` | Revised intersection estimates at cuts 50 and 53 and a first-hit bound for cuts up to 42, checked on Lean and mathlib 4.35.0 |
 | 2026-12-12 | `N ≥ 18648` | Disjoint trimmed cores at a shared exterior point, checked on Lean and mathlib 4.35.0 |
+| 2026-12-12 | `N ≥ 18000` | Weighted two-point bound and a sharper common-root argument, checked on Lean and mathlib 4.35.0 |
 
 ## Check the proofs
 
@@ -90,7 +91,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N18648/                 Shared exterior points and the current assembly
+    */N18000/                 Weighted two-point bound and the current assembly
+    */N18648/                 Shared exterior points at a fixed common difference
     */N18730/                 Revised population bounds at cuts 49, 50 and 53
     */N18818/                 The 41-point progression layer and cut-49 bound
     */N18863/                 Intersection savings and earlier population certificates
