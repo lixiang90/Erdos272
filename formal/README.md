@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 3000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 2600`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `3000 ≤ N ≤ 3399` and invokes the [previous result](Erdos272/Global/N3400/Global3400.lean) for all larger grounds. [Current assembly](Erdos272/Global/N3000/Global3000.lean)
+The current proof covers `2600 ≤ N ≤ 2999` and invokes the [previous result](Erdos272/Global/N3000/Global3000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N2600/Global2600.lean)
+
+Nine bands cover the intermediate cut sizes from 16 to 113 with weight 2700. For the common-root argument, excluding the central factor pairs divisible by 2 or 3 gives two divisor moment bounds at 2800 and 3000. [Weighted charge](Erdos272/Certificates/N2600/FrontierCharge.lean) · [Divisor moment](Erdos272/Retention/N2600/FrontierStart.lean)
+
+On the two axes of a staircase use the finite lower estimate for the summatory totient. For mixed pairs apply partial summation to the decreasing heights against `φ(i)/i`. The diagonal can cost a pair only in the first row. The same surplus estimate works with three different multiples of demand. One applies to rooted families. The other two raise the minimum size among members avoiding the root above `0.62 N`. [Staircase estimate](Erdos272/Counting/N2600/FrontierSurplus.lean) · [Quadratic estimates](Erdos272/Counting/N2600/FrontierHeight.lean) · [Density](Erdos272/Retention/N2600/FrontierAxes.lean)
+
+The inequality `15 L + 8 (L + N − R) ≤ 8 N` leads to `15 (A + H) < 8 B + 15` after division by an active spacing at most `L − c`. For right extents from 7 to 71 a block of at most six rows at a time pays the required number of pairs. For larger extents the staircase surplus covers the full rectangle of excluded pairs. [Rounding](Erdos272/Retention/N2600/FrontierRatio.lean) · [Short rows](Erdos272/Arithmetic/N2600/FrontierRows.lean) · [Rectangle](Erdos272/Counting/N2600/FrontierRoom.lean)
+
+## The window from 3000 to 3399
+
+This proof covers `3000 ≤ N ≤ 3399` and invokes the [previous result](Erdos272/Global/N3400/Global3400.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N3000/Global3000.lean)
 
 The first empty-kernel cut uses the interval coverage estimate with weight 3060. Eight bands cover the intermediate cut sizes from 17 to 113. The common-root proof uses a single divisor moment bound at 3400. The hyperbola identity reduces the outer sum to 58 terms, and pairs with both central factors even can be discarded. [Weighted count](Erdos272/Certificates/N3000/LatticeUpper.lean) · [Divisor moment](Erdos272/Retention/N3000/LatticeStart.lean)
 
@@ -275,7 +285,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N3000.lean` to check the public statements, the even-step saving and the small rows, `Value 3000 = 4499250` and `Value 3399 = 5775751`.
+Run `lake env lean tests/N2600.lean` to check the public statements, the staircase price and the short rows, `Value 2600 = 3379350` and `Value 2999 = 4496251`.
+
+Run `lake env lean tests/N3000.lean` to check the previous range, the even-step saving and the small rows, `Value 3000 = 4499250` and `Value 3399 = 5775751`.
 
 Run `lake env lean tests/N3400.lean` to check the previous range, the coverage bound and coprime rows, `Value 3400 = 5779150` and `Value 3999 = 7995001`.
 
