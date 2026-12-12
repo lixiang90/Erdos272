@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 9000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 8500`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `9000 ≤ N ≤ 9999` and invokes the [previous result](Erdos272/Global/N10000/Global10000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N9000/Global9000.lean)
+The current proof covers `8500 ≤ N ≤ 8999` and invokes the [previous result](Erdos272/Global/N9000/Global9000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N8500/Global8500.lean)
+
+Write `c` for the root and `b = N − R` for the right fringe. Once all progressions avoiding `c` have step one, each exterior progression of step `d ≥ 2` passes through `c` and starts strictly to its left. Including `c` in the left endpoint choices shows there are at most `⌊c/d⌋` actual choices. Thus the exterior count is at most `0.645 cb + c(H_c − 1)`. With `w = L + b` and `E` omitted members, if `b ≥ 2L/5 + 11` the quadratic has upper bound `10.7N + 30L − w + 882 + E`. Otherwise `w ≤ 7L/5 + 11` controls the mixed term directly. The two bounds imply `4w ≤ N` after the half-trace estimate `E + 1 ≤ w`. [Endpoint count](Erdos272/Counting/N8500/FibreExterior.lean) · [Quadratic](Erdos272/Retention/N8500/FibreProfile.lean) · [Projections](Erdos272/Retention/N8500/FibreAxes.lean) · [Recovery](Erdos272/Retention/N8500/FibreCommon.lean)
+
+For the star case, completing a square in the coordinate extent gives the surplus `(|A| − 70000)/21` for each small step class `A`. In the empty-intersection case, 17 sets of weights cover cuts from 28 to 67 using 109 intervals of ground sizes. [Surplus](Erdos272/Counting/N8500/FibreExtent.lean) · [Summation](Erdos272/Counting/N8500/FibrePayment.lean) · [Cuts 32 to 35](Erdos272/Arithmetic/N8500/MiddleFibre.lean) · [Outer cuts](Erdos272/Arithmetic/N8500/OutsideFibre.lean)
+
+## The window from 9000 to 9999
+
+This proof covers `9000 ≤ N ≤ 9999` and invokes the [previous result](Erdos272/Global/N10000/Global10000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N9000/Global9000.lean)
 
 Fix a common root `c` of the retained nonprogressions. The first two projections force unit steps among the progressions avoiding the root. At density above `61/100` a common central interval reduces the omitted count to `5N/6`. At width at most `133N/500` the density exceeds `633/1000`, so the half-trace estimate applies. [Central interval](Erdos272/Counting/N9000/EndpointKernel.lean) · [Density](Erdos272/Retention/N9000/EndpointDensity.lean) · [Projections](Erdos272/Retention/N9000/EndpointAxes.lean)
 
@@ -165,7 +173,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N9000.lean` to check the public statements, the endpoint and harmonic estimates, `Value 9000 = 40497750` and `Value 9999 = 49987501`.
+Run `lake env lean tests/N8500.lean` to check the public statements, the fixed-step endpoint count, `Value 8500 = 36122875` and `Value 8999 = 40488751`.
+
+Run `lake env lean tests/N9000.lean` to check the previous range, the endpoint and harmonic estimates, `Value 9000 = 40497750` and `Value 9999 = 49987501`.
 
 Run `lake env lean tests/N10000.lean` to check the previous range, the bound of 1330 sites, `Value 10000 = 49997500` and `Value 10999 = 60486251`.
 
