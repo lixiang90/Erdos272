@@ -17,13 +17,13 @@ example : FiniteCuts19227.Band 101 121 1440 1459 := bandWide
 
 example {N : ℕ} {F : Finset (Finset ℤ)} (lo : 1420 ≤ N)
     (legal : PublicResults.Legal (PublicResults.Ground N) F) : F.card ≤ PublicResults.B N :=
-  PublicResults.upper_bound lo legal
+  PublicResults.upper_bound (by omega) legal
 
-example (N : ℕ) (lo : 1420 ≤ N) : PublicResults.Value N = PublicResults.B N := PublicResults.exact_value N lo
+example (N : ℕ) (lo : 1420 ≤ N) : PublicResults.Value N = PublicResults.B N := PublicResults.exact_value N (by omega)
 
 example (N : ℕ) (lo : 1420 ≤ N) : ∃ F : Finset (Finset ℤ),
     PublicResults.Legal (PublicResults.Ground N) F ∧ F.card=PublicResults.B N ∧
-    ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card := PublicResults.optimal_family N lo
+    ∀ G, PublicResults.Legal (PublicResults.Ground N) G → G.card≤F.card := PublicResults.optimal_family N (by omega)
 
 example : PublicResults.Value 1420 = 1007845 := by
   calc

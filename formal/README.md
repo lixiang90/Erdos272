@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1420`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1360`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1420 ≤ N ≤ 1459` and invokes the [previous result](Erdos272/Global/N1460/Global1460.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1420/Global1420.lean)
+The current proof covers `1360 ≤ N ≤ 1419` and invokes the [previous result](Erdos272/Global/N1420/Global1420.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1360/Global1360.lean)
+
+For a selected step `d > 1` and upper endpoint `b` of a ground range, put `w = ⌊(b−1)/d⌋`. A cubic inequality bounds the cost of charging `w` to the triples covered by progressions of step `d`. The remaining positive part of `h−w` is paid only for progressions that meet the minimum length. At `m = 22` the proof uses `h = 1570` and splits the minimum size at 14 and 16. [Step estimate](Erdos272/Certificates/N1360/Width1360Price.lean) · [Central cuts](Erdos272/Arithmetic/N1360/CoreWidth1360.lean)
+
+A non-progression of size `s ≥ 114` in this range contributes at least `29s²/100 − 3s` triples. For a common root of the retained non-progressions, at most `39N/5` non-progressions avoid that root in a family of size at least `B N`. A second projection supplies the 900 points needed to apply the exterior estimate. [Triple count](Erdos272/Counting/N1360/Width1360Pool.lean) · [Avoiders](Erdos272/Retention/N1360/Width1360Avoiders.lean) · [Projection](Erdos272/Retention/N1360/Width1360Axes.lean)
+
+## The window from 1420 to 1459
+
+This proof covers `1420 ≤ N ≤ 1459` and invokes the [previous result](Erdos272/Global/N1460/Global1460.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1420/Global1420.lean)
 
 Let `c` be the common root and `L > c` the left endpoint of a member avoiding `c`. Boundary witnesses and progressions of step one with the specified endpoints share at most `N` distinct codes. The other progressions ending at `L` and containing `c` have steps dividing `L−c`. Their contribution is controlled by a reciprocal divisor sum with upper bounds `24/7` and `3/2 + (L−c)/12`. [Joint count](Erdos272/Retention/N1420/FusionBoundary.lean) · [Application](Erdos272/Retention/N1420/FusionPrepare.lean)
 
@@ -367,7 +375,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1420.lean` to check the public statements, the joint boundary count and the cut bands, `Value 1420 = 1007845` and `Value 1459 = 1063976`.
+Run `lake env lean tests/N1360.lean` to check the public statements, the step estimate and the cut bands, `Value 1360 = 924460` and `Value 1419 = 1006426`.
+
+Run `lake env lean tests/N1420.lean` to check the previous range, the joint boundary count and the cut bands, `Value 1420 = 1007845` and `Value 1459 = 1063976`.
 
 Run `lake env lean tests/N1460.lean` to check the previous range, the rectangle estimate and the cut bands, `Value 1460 = 1065435` and `Value 1499 = 1123126`.
 

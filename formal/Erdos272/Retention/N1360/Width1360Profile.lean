@@ -1,0 +1,207 @@
+module
+
+public import Erdos272.Retention.N1360.Width1360Root
+public import Erdos272.Retention.N1360.Width1360Prepare
+public import Erdos272.Counting.N1500.MinimumExterior
+public import Erdos272.Retention.N1700.FocalTailSteps
+public import Erdos272.Arithmetic.N1360.Width1360Square
+
+@[expose] public section
+namespace JSP233.Width1360Profile
+open StarCompletion APGeometry APCount41 APPrepare49 PreparedClasses50
+open HarmonicAbel29 LocalRecovery208 CovarianceFamily214 RootModel291012
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1800000
+
+/-- The unit-step estimate keeps the gain from the distance L-c. -/
+def Gates (N c L R : ℕ) (k w e r : ℝ) : Prop :=
+  ShortSupplyProfile20258.alpha*(L:ℝ)^2+(11/300+r/12)*L*((L:ℝ)-c)-
+    ShortSupplyProfile20258.kappa*c*((N:ℝ)-R)+((N:ℝ)-R)^2/2 ≤
+    (779/100)*N+(1858/100+k+193/100*r)*L-(1304/100-k-w)*c-Width N L R+57+Width1360Prepare.fee L c+e
+
+theorem harmonic {L : ℕ} (lim : L≤1120) : Harmonic L≤763/100 := by
+  have t := RootHeight20258.harmonic_tangent L 1024 (by decide)
+  have h := HarmonicSharp39.actual_harmonic_tight 1023 10 (by decide)
+  norm_num only [Nat.reduceSub,Nat.cast_ofNat] at t h
+  linarith only [h,t,show (L:ℝ)≤1120 by exact_mod_cast lim]
+
+theorem medium {L : ℕ} (lim : L≤810) : Harmonic L≤733/100 := by
+  have t := RootHeight20258.harmonic_tangent L 1024 (by decide)
+  have h := HarmonicSharp39.actual_harmonic_tight 1023 10 (by decide)
+  norm_num only [Nat.reduceSub,Nat.cast_ofNat] at t h
+  linarith only [h,t,show (L:ℝ)≤810 by exact_mod_cast lim]
+
+theorem narrow {L : ℕ} (lim : L≤535) : Harmonic L≤688/100 := by
+  have t := RootHeight20258.harmonic_tangent L 512 (by decide)
+  have h := HarmonicSharp39.actual_harmonic_tight 511 9 (by decide)
+  norm_num only [Nat.reduceSub,Nat.cast_ofNat] at t h
+  linarith only [h,t,show (L:ℝ)≤535 by exact_mod_cast lim]
+
+/-- Charge the first m steps by their two endpoints and all larger
+steps by their common root. The split keeps the sign of the mixed term. -/
+theorem early {N c L R : ℕ} {F : Finset (Finset ℤ)} {P T : Finset ℤ}
+    (lo : 1360≤N) (hi : N<1420) (g : Start N c L R F P T) {m : ℕ} {z p : ℝ}
+    (gap : p=0 ∨ (ExclusiveExterior.Saving m p ∧ ¬ExclusiveExterior.EvenRoot F c))
+    (spec : FocalExterior.Spec m z) (steps : ∀ S∈F, IsAP S → (c:ℤ)∉S → Step S≤m)
+    (small : L≤1120) (coef : Harmonic L≤763/100) :
+    (z≤129/200 → 0≤p → (23359/80000)*(L:ℝ)^2-(129/200)*L*((N:ℝ)-R)+((N:ℝ)-R)^2/2 ≤
+      (884/100)*N+(3042/100)*L+477+(Omitted N c F).card+FocalExterior.extra m (Width N L R)) ∧
+    (L<R → L≤810 → 1000*L<560*N → Width1360Square.Gate N L ((N:ℝ)-R) c z p ((Omitted N c F).card+FocalExterior.extra m (Width N L R))) := by
+  let G := GenericRecovery291012.Readded N 12 F (c:ℤ)
+  have sub : G⊆F := Finset.sdiff_subset
+  have hG := ProfileCount67702.readded_legal g
+  have hs := GenericRecovery291012.actual_retained_subset_readded N 12 F (c:ℤ)
+  have sm := ReaddedShort67702.actual_small_twoend g.root_mem g.root_left g.left_right
+    g.right_ground hG (hs g.right_member) g.right_avoids g.right_lower
+    (hs g.left_member) g.left_avoids g.left_upper (by
+      intro S hS
+      obtain ⟨mem,_,sz⟩ := actual_small_AP_member hS
+      by_contra miss
+      have := Width1360Root.actual_omitter_size lo (by omega) g.legal g.near_card g.root (sub mem) miss
+      omega)
+  have smallR : ((SmallAP G).card:ℝ)≤2*(N:ℝ)+ (-(N:ℝ)/2-(L:ℝ)/2-Width N L R+c+1) := by
+    dsimp only [Width]
+    linarith only [sm]
+  have hm := fun S hS => actual_EX_endpoints hG g.root_left (hs g.right_member) g.right_lower
+    (ProfileCount67702.readded_outside g) (S:=S) hS
+  have legal : Legal (Ground N) (EX (PreparedAP G c L) R) :=
+    ⟨fun S hS => hG.1 S (hm S hS).1,fun S hS T hT => hG.2 S (hm S hS).1 T (hm T hT).1⟩
+  let A := EX (PreparedAP G c L) R
+  let U := A.filter (fun S => Step S≤m)
+  let V := A.filter (fun S => ¬Step S≤m)
+  have su : U⊆A := Finset.filter_subset _ _
+  have sv : V⊆A := Finset.filter_subset _ _
+  have loc {H} (inc : H⊆A) : Legal (Ground N) H :=
+    ⟨fun S hs => legal.1 S (inc hs),fun S hs T ht => legal.2 S (inc hs) T (inc ht)⟩
+  have u := FocalExterior.head m z spec (Nat.zero_le L) (.inl rfl)
+    (fun S hs _ => le_trans (by norm_num : ((0:ℕ):ℤ)≤1)
+      ((mem_ground N _).mp (legal.1 S (su hs) (low_spec (isAP_nonempty (hm S (su hs)).2.1)).1)).1) g.right_ground (loc su)
+    (fun S hs => (hm S (su hs)).2.1)
+    (fun S hs => Finset.mem_Icc.mpr ⟨(hm S (su hs)).2.2.2.1,(Finset.mem_filter.mp hs).2⟩)
+    (fun S hs => (hm S (su hs)).2.2.2.2)
+  have rootV (S) (hs : S∈V) : (c:ℤ)∈S := by
+    obtain ⟨mem,ap,_⟩ := hm S (sv hs)
+    by_contra miss
+    exact (Finset.mem_filter.mp hs).2 (steps S (sub mem) ap miss)
+  have v := FocalExterior.tail m z spec (p:=p) (by
+    rcases gap with e|⟨a,h⟩
+    · exact Or.inl e
+    · exact Or.inr ⟨a,fun S hs hh => h ⟨S,sub (hm S (sv hs)).1,(hm S (sv hs)).2.1,hh,rootV S hs⟩⟩)
+    g.root_mem g.right_ground (loc sv)
+    (fun S hs => (hm S (sv hs)).2.1) (by
+      intro S hs
+      obtain ⟨mem,ap,_⟩ := hm S (sv hs)
+      by_contra miss
+      exact (Finset.mem_filter.mp hs).2 (steps S (sub mem) ap miss))
+    (fun _ hs => Nat.lt_of_not_ge (Finset.mem_filter.mp hs).2)
+    (fun S hs => ⟨(actual_prepared_AP_member (Finset.mem_filter.mp (sv hs)).1).2.2.2.1,
+      (hm S (sv hs)).2.2.2.2.2⟩)
+  have part : (U.card:ℝ)+V.card=A.card := by
+    exact_mod_cast Finset.card_filter_add_card_filter_not (s:=A) (fun S => Step S≤m)
+  let adj := (129/200-z)*((c:ℝ)-L)*((N:ℝ)-R)-p*c*((N:ℝ)-R)+(c:ℝ)*(Harmonic (max c 70)-1-ExclusiveSquare.rebate z)+Width N L R+2+FocalExterior.extra m (Width N L R)
+  have hex : (A.card:ℝ) ≤
+      (129/200:ℝ)*L*((N:ℝ)-R)+Width N L R*Harmonic N+N-
+      (1:ℝ)*N-Harmonic N*Width N L R+adj := by
+    simp only [Nat.cast_zero,zero_mul,zero_div,add_zero] at u
+    dsimp only [Width,adj]
+    linarith only [u,v,part]
+  have mem := (mem_ground N (c:ℤ)).mp g.root_mem
+  have ok := PairedMiddle.broad (by omega : 1≤c) g.root_left.le small coef
+  have nn := Nat.cast_nonneg (α:=ℝ) N
+  have cu := Nat.cast_nonneg (α:=ℝ) c
+  have lu := Nat.cast_nonneg (α:=ℝ) L
+  have fee : Width1360Prepare.fee L c≤420 := by unfold Width1360Prepare.fee; split <;> norm_num
+  constructor
+  · intro matchZ posP
+    have raw := Width1360Prepare.raw ok g (by omega : 19≤N) hi (u:=0) (by rw [mul_zero]; exact Nat.cast_nonneg _) (by norm_num) (δ:=0) (.inl rfl) smallR hex
+    have harm := harmonic (show max c 70≤1120 by have := g.root_left; omega)
+    have hl := mul_le_mul_of_nonneg_right coef lu
+    have cost := mul_le_mul_of_nonneg_left harm cu
+    have lb := sub_nonneg.mpr (show (R:ℝ)≤N by exact_mod_cast g.right_ground)
+    have lc := sub_nonneg.mpr (show (c:ℝ)≤L by exact_mod_cast g.root_left.le)
+    have save : 0≤ExclusiveSquare.rebate z := by unfold ExclusiveSquare.rebate; split_ifs <;> norm_num
+    dsimp only [Recovery208.WidthProfile,GeometryCost,Width,adj] at raw ⊢
+    linarith only [raw,hl,cost,lu,cu,nn,fee,mul_nonneg cu save,mul_nonneg lu lc,
+      mul_nonneg (sub_nonneg.mpr matchZ) (mul_nonneg lc lb),mul_nonneg posP (mul_nonneg cu lb)]
+  intro lt lim slim
+  have room : 1024*(57/100:ℝ)≤((N-c+1:ℕ):ℝ) := by
+    have h : (590:ℝ)≤((N-c+1:ℕ):ℝ) := by exact_mod_cast (show 590≤N-c+1 by have := g.root_left; omega)
+    linarith only [h]
+  have raw := Width1360Prepare.raw ok g (by omega : 19≤N) hi room (by norm_num)
+    (δ:=Width1360Prepare.adjust N L c (24/7)) (.inr ⟨lt,.inl rfl⟩) smallR hex
+  have harm := medium (show max c 70≤810 by have := g.root_left; omega)
+  have hl := mul_le_mul_of_nonneg_right (medium lim) lu
+  have cost := mul_le_mul_of_nonneg_left harm cu
+  dsimp only [Width1360Square.Gate,Width1360Prepare.adjust,Recovery208.WidthProfile,GeometryCost,Width,adj] at raw ⊢
+  linarith only [raw,hl,cost,lu,cu,nn,fee]
+
+theorem profile {N c L R : ℕ} {F : Finset (Finset ℤ)} {P T : Finset ℤ}
+    (lo : 1360≤N) (hi : N<1420) (g : Start N c L R F P T) (lt : L<R) (unit : ∀ S∈F, IsAP S → (c:ℤ)∉S → Step S=1)
+    {k w u : ℝ} (room : 1024*u≤((N-c+1:ℕ):ℝ)) (cap : u≤1)
+    (coef : Harmonic L≤k) (ok : PairedMiddle.Budget c L w) :
+    ∀ {d : ℝ}, d=k ∨ (d=4 ∧ 900≤N-c) →
+      Gates N c L R k (w-u+d-k) (Omitted N c F).card 0 ∧
+      Gates N c L R k (w-u+d-k) (Omitted N c F).card 1 := by
+  intro d mode
+  let G := GenericRecovery291012.Readded N 12 F (c:ℤ)
+  have sub : G⊆F := Finset.sdiff_subset
+  have hG := ProfileCount67702.readded_legal g
+  have hs := GenericRecovery291012.actual_retained_subset_readded N 12 F (c:ℤ)
+  have sm := ReaddedShort67702.actual_small_twoend g.root_mem g.root_left g.left_right
+    g.right_ground hG (hs g.right_member) g.right_avoids g.right_lower
+    (hs g.left_member) g.left_avoids g.left_upper (by
+      intro S hS
+      obtain ⟨mem,_,sz⟩ := actual_small_AP_member hS
+      by_contra miss
+      have := Width1360Root.actual_omitter_size lo (by omega) g.legal g.near_card g.root (sub mem) miss
+      omega)
+  have smallR : ((SmallAP G).card:ℝ)≤2*(N:ℝ)+ (-(N:ℝ)/2-(L:ℝ)/2-Width N L R+c+1) := by
+    dsimp only [Width]
+    linarith only [sm]
+  have hm := fun S hS => actual_EX_endpoints hG g.root_left (hs g.right_member) g.right_lower
+    (ProfileCount67702.readded_outside g) (S:=S) hS
+  have legal : Legal (Ground N) (EX (PreparedAP G c L) R) :=
+    ⟨fun S hS => hG.1 S (hm S hS).1,fun S hS T hT => hG.2 S (hm S hS).1 T (hm T hT).1⟩
+  let A := EX (PreparedAP G c L) R
+  have through (S) (hS : S∈A) : (c:ℤ)∈S := by
+    obtain ⟨m,ap,_,big,_,_⟩ := hm S hS
+    by_contra miss
+    have one := unit S (sub m) ap miss
+    omega
+  have ends (S) (hS : S∈A) : Low S≠(c:ℤ) ∧ (R:ℤ)≤High S :=
+    ⟨(actual_prepared_AP_member (Finset.mem_filter.mp hS).1).2.2.2.1,(hm S hS).2.2.2.2.2⟩
+  have ex : (A.card:ℝ)≤(129/200:ℝ)*c*((N:ℝ)-R)+(c:ℝ)*(d-1) := by
+    rcases mode with rfl|⟨rfl,room'⟩
+    · have harm := (harmonic_mono g.root_left.le).trans coef
+      have cost := mul_le_mul_of_nonneg_left harm (Nat.cast_nonneg (α:=ℝ) c)
+      have ext := FibreExterior.total g.root_mem g.right_ground legal (fun S hS => (hm S hS).2.1)
+        through (fun S hS => (hm S hS).2.2.2.1) ends
+      dsimp only [A]
+      linarith only [ext,cost]
+    · have ext := MinimumExterior.total g.root_mem (g.root_left.trans_le g.left_right)
+        g.right_ground room' (by omega) legal (fun S hS => (hm S hS).2.1) through
+        (fun S hS => (hm S hS).2.2.2.1) ends
+      dsimp only [A]
+      linarith only [ext]
+  dsimp only [A] at ex
+  let adj := (129/200:ℝ)*((c:ℝ)-L)*((N:ℝ)-R)+(c:ℝ)*(d-1)
+  have hex : ((EX (PreparedAP G c L) R).card:ℝ) ≤
+      (129/200:ℝ)*L*((N:ℝ)-R)+Width N L R*Harmonic N+N-
+      (1:ℝ)*N-Harmonic N*Width N L R+adj := by
+    dsimp only [Width,adj]
+    linarith only [ex]
+  have raw := Width1360Prepare.raw ok g (by omega : 19≤N) hi room cap
+    (δ:=Width1360Prepare.adjust N L c (3/2+((L:ℝ)-c)/12)) (.inr ⟨lt,.inr rfl⟩) smallR hex
+  have wide := Width1360Prepare.raw ok g (by omega : 19≤N) hi room cap
+    (δ:=Width1360Prepare.adjust N L c (24/7)) (.inr ⟨lt,.inl rfl⟩) smallR hex
+  have hl := mul_le_mul_of_nonneg_right coef (Nat.cast_nonneg (α:=ℝ) L)
+  dsimp only [Gates,Width1360Prepare.adjust,ShortSupplyProfile20258.alpha,ShortSupplyProfile20258.kappa,
+    Recovery208.WidthProfile,GeometryCost,Width,adj] at raw wide ⊢
+  constructor <;> linarith only [raw,wide,hl,sq_nonneg ((L:ℝ)-c),show (c:ℝ)≤L by exact_mod_cast g.root_left.le,Nat.cast_nonneg (α:=ℝ) L,Nat.cast_nonneg (α:=ℝ) c,Nat.cast_nonneg (α:=ℝ) N]
+
+#print axioms early
+#print axioms profile
+end
+end JSP233.Width1360Profile
