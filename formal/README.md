@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1600`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1500`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1600 ≤ N ≤ 1699` and invokes the [previous result](Erdos272/Global/N1700/Global1700.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1600/Global1600.lean)
+The current proof covers `1500 ≤ N ≤ 1599` and invokes the [previous result](Erdos272/Global/N1600/Global1600.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1500/Global1500.lean)
+
+A short nonsingleton member meets every other member, even when the short member is itself an arithmetic progression. If every nonsingleton is longer than the chosen cutoff, fewer progressions can occur outside the step list. The two cases use the same parameters in each of 18 ranges of `m`. [Cut estimate](Erdos272/Certificates/N1500/MinimumUpper.lean) · [Bands](Erdos272/Certificates/N1500/MinimumBands.lean)
+
+With a common root, the first density bound forces each retained member to have size greater than `0.574N`. Counting triples that produce short cores then bounds the number of omitted members by `N`. A second pass raises the density to `0.596N` and lowers the omission bound to `187N/200`. A weighted divisor sum controls progressions crossing both endpoints in the final width estimate. [Density](Erdos272/Retention/N1500/MinimumDensity.lean) · [Divisor sum](Erdos272/Arithmetic/N1500/MinimumDivisor.lean) · [Width](Erdos272/Retention/N1500/MinimumSupply.lean)
+
+## The window from 1600 to 1699
+
+This proof covers `1600 ≤ N ≤ 1699` and invokes the [previous result](Erdos272/Global/N1700/Global1700.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1600/Global1600.lean)
 
 For a fixed first anchor, a second anchor at distance `g` has at most two possible positions. Only five distances can raise the pair estimate above its baseline. Charging their excess once per first anchor lowers the fifth-order coefficient to 278 at `m = 24`. [Divisor weights](Erdos272/Arithmetic/N1600/SpikeWeight.lean) · [Traces](Erdos272/Counting/N1600/SpikePair.lean) · [Sum over anchors](Erdos272/Counting/N1600/SpikeMass.lean)
 
@@ -343,7 +351,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1600.lean` to check the public statements, the exceptional distance charges and the cut bands, `Value 1600 = 1279600` and `Value 1699 = 1442876`.
+Run `lake env lean tests/N1500.lean` to check the public statements, the divisor sum and the cut bands, `Value 1500 = 1124625` and `Value 1599 = 1278001`.
+
+Run `lake env lean tests/N1600.lean` to check the previous range, the exceptional distance charges and the cut bands, `Value 1600 = 1279600` and `Value 1699 = 1442876`.
 
 Run `lake env lean tests/N1700.lean` to check the previous range, the two divisor error bounds and the endpoint cut bands, `Value 1700 = 1444575` and `Value 1799 = 1617751`.
 
