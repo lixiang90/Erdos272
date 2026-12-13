@@ -1,0 +1,161 @@
+module
+
+public import Erdos272.Counting.N3400.CoverSites
+
+@[expose] public section
+namespace JSP233.MarginWindow
+open StarCompletion APGeometry APCount41 APClasses88404 APClassFrame88404
+open scoped Classical BigOperators
+noncomputable section
+set_option autoImplicit false
+
+variable {n : ℕ} {F : Finset (Finset ℤ)} {S : Finset ℤ}
+
+open CoverWindow (cover segment zone)
+private theorem hit (h : S∈StepAP F 1) {x z : ℤ} (hx : x∈S) (hz : z∈S) : z∈cover F x :=
+  Finset.mem_biUnion.mpr ⟨S,Finset.mem_filter.mpr ⟨h,hx⟩,hz⟩
+
+private theorem side (K : Finset (Finset ℤ)) (f g : Finset ℤ → ℤ)
+    (inj : ∀ S∈K, ∀ T∈K, f S=f T → g S=g T → S=T)
+    (dis : Disjoint (K.image f) (K.image g))
+    (rect : ∀ x∈K.image f, K.image f⊆cover F x)
+    (edge : ∀ S∈K, g S∈cover F (f S)) :
+    (K.image f).card^2+K.card≤∑ x∈K.image f,(cover F x).card := by
+  have point (x) (hx : x∈K.image f) :
+      (K.image f).card+(K.filter fun S => f S=x).card≤(cover F x).card := by
+    let H := K.filter fun S => f S=x
+    have distinct : Set.InjOn g (H : Set (Finset ℤ)) := by
+      intro S hs T ht h
+      obtain ⟨s,e⟩ := Finset.mem_filter.mp hs
+      obtain ⟨t,z⟩ := Finset.mem_filter.mp ht
+      exact inj S s T t (e.trans z.symm) h
+    have smaller : H.image g⊆K.image g := Finset.image_mono g (Finset.filter_subset _ _)
+    have sub : H.image g⊆cover F x := by
+      intro y hy
+      obtain ⟨S,h,rfl⟩ := Finset.mem_image.mp hy
+      obtain ⟨m,rfl⟩ := Finset.mem_filter.mp h
+      exact edge S m
+    have cap := Finset.card_le_card (Finset.union_subset (rect x hx) sub)
+    rw [Finset.card_union_of_disjoint (dis.mono_right smaller),Finset.card_image_of_injOn distinct] at cap
+    exact cap
+  have sum := Finset.sum_le_sum point
+  have map : Set.MapsTo f K (K.image f) := fun _ h => Finset.mem_image_of_mem f h
+  rw [Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul,←Finset.card_eq_sum_card_fiberwise map,←sq] at sum
+  exact sum
+
+private theorem square (n a b k z y : ℕ) (hy : y≤100) (pairs : k≤a*b)
+    (h : 100*(a^2+b^2+2*k)+y*n*n≤z+y*n*(a+b)) :
+    (800-4*y)*k+y*n*n≤2*z := by
+  have sq (u v : ℕ) : 2*u*v≤u^2+v^2 := by
+    exact_mod_cast (show 2*(u:ℤ)*v≤(u:ℤ)^2+(v:ℤ)^2 by nlinarith only [sq_nonneg ((u:ℤ)-v)])
+  have cut : 4*y≤800 := by omega
+  have p : (800-4*y)+4*y=800 := by omega
+  have q : (200-y)+y=200 := by omega
+  have r : (400-4*y)+4*y=400 := by omega
+  nlinarith only [h,Nat.mul_le_mul_left y (sq n (a+b)),Nat.mul_le_mul_left (200-y) (sq a b),
+    Nat.mul_le_mul_left (400-4*y) pairs,congrArg (· * k) p,congrArg (· * (a*b)) r,
+    congrArg (· * k) r,congrArg (· * (a^2+b^2)) q,congrArg (· * (a*b)) q]
+
+/-- The unused sites still contribute a uniform floor, determined by
+the stride cap. The two endpoint images account for the remaining cost. -/
+theorem floor_area (law : Legal (Ground n) F) (y : ℕ) (hy : y≤100) :
+    (800-4*y)*(StepAP F 1).card+y*n*n≤
+      2*(∑ x∈Ground n,max (100*(zone F x).card) (y*n))+800*n := by
+  let f (x : ℤ) := max (100*(zone F x).card) (y*n)
+  have price (x : ℤ) : y*n≤f x := le_max_right ..
+  rcases (StepAP F 1).eq_empty_or_nonempty with empty|ne
+  · rw [empty,Finset.card_empty,mul_zero]
+    have b := Finset.sum_le_sum (s:=Ground n) (fun x _ => price x)
+    rw [Finset.sum_const,smul_eq_mul,ground_card] at b
+    change 0+y*n*n≤2*(∑ x∈Ground n,f x)+800*n
+    nlinarith only [b,Nat.zero_le n,Nat.zero_le (∑ x∈Ground n,f x)]
+  obtain ⟨c,_,root⟩ := common_root law ne
+  have ends (S) (hs : S∈StepAP F 1) : Low S≤c ∧ c≤High S :=
+    Finset.mem_Icc.mp (show c∈Finset.Icc (Low S) (High S) from segment hs ▸ root S hs)
+  have iden (S) (s : S∈StepAP F 1) (T) (t : T∈StepAP F 1) (l : Low S=Low T) (r : High S=High T) :
+      S=T := (segment s).trans ((congrArg₂ Finset.Icc l r).trans (segment t).symm)
+  let K := (StepAP F 1).filter fun S => c<High S
+  let E := (StepAP F 1).filter fun S => ¬c<High S
+  have sub : K⊆StepAP F 1 := Finset.filter_subset _ _
+  have lo (S) (hs : S∈StepAP F 1) := (low_spec ⟨c,root S hs⟩).1
+  have hi (S) (hs : S∈StepAP F 1) := (high_spec ⟨c,root S hs⟩).1
+  have lost : E.card≤n := by
+    have a : Set.MapsTo Low E (Ground n) := fun S hs =>
+      law.1 S (subset F 1 (Finset.mem_filter.mp hs).1) (lo S (Finset.mem_filter.mp hs).1)
+    have b : Set.InjOn Low (E : Set (Finset ℤ)) := by
+      intro S hs T ht e
+      obtain ⟨s,z⟩ := Finset.mem_filter.mp hs
+      obtain ⟨t,w⟩ := Finset.mem_filter.mp ht
+      exact iden S s T t e (by have := ends S s; have := ends T t; omega)
+    exact (Finset.card_le_card_of_injOn Low a b).trans_eq (ground_card n)
+  have dis : Disjoint (K.image Low) (K.image High) := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hy
+    obtain ⟨S,s,rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨T,t,e⟩ := Finset.mem_image.mp hy
+    have := (Finset.mem_filter.mp t).2
+    have := ends S (sub s)
+    omega
+  have links (S) (s : S∈K) (T) (t : T∈K) :
+      Low T∈cover F (Low S) ∧ High T∈cover F (High S) := by
+    have ss := sub s
+    have tt := sub t
+    have := ends S ss
+    have := ends T tt
+    constructor
+    · rcases le_total (Low S) (Low T) with e|e
+      · exact hit ss (lo S ss) (by rw [segment ss]; exact Finset.mem_Icc.mpr (by omega))
+      · exact hit tt (by rw [segment tt]; exact Finset.mem_Icc.mpr (by omega)) (lo T tt)
+    · rcases le_total (High S) (High T) with e|e
+      · exact hit tt (by rw [segment tt]; exact Finset.mem_Icc.mpr (by omega)) (hi T tt)
+      · exact hit ss (hi S ss) (by rw [segment ss]; exact Finset.mem_Icc.mpr (by omega))
+  have left := side (F:=F) K Low High (fun S s T t => iden S (sub s) T (sub t)) dis (by
+    intro x hx y hy
+    obtain ⟨S,s,rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨T,t,rfl⟩ := Finset.mem_image.mp hy
+    exact (links S s T t).1) (fun S s => hit (sub s) (lo S (sub s)) (hi S (sub s)))
+  have right := side (F:=F) K High Low (fun S s T t r l => iden S (sub s) T (sub t) l r) dis.symm (by
+    intro x hx y hy
+    obtain ⟨S,s,rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨T,t,rfl⟩ := Finset.mem_image.mp hy
+    exact (links S s T t).2) (fun S s => hit (sub s) (hi S (sub s)) (lo S (sub s)))
+  have inc : K.image Low∪K.image High⊆Ground n := by
+    apply Finset.union_subset
+    · intro x hx
+      obtain ⟨S,s,rfl⟩ := Finset.mem_image.mp hx
+      exact law.1 _ (subset F 1 (sub s)) (lo S (sub s))
+    · intro x hx
+      obtain ⟨S,s,rfl⟩ := Finset.mem_image.mp hx
+      exact law.1 _ (subset F 1 (sub s)) (hi S (sub s))
+  let J := K.image Low∪K.image High
+  have cap := Finset.sum_le_sum_of_subset_of_nonneg (f:=fun x => f x-y*n) inc (fun _ _ _ => Nat.zero_le _)
+  have shift (U : Finset ℤ) :
+      (∑ x∈U, (f x-y*n))+U.card*(y*n)=∑ x∈U,f x := by
+    rw [show U.card*(y*n)=∑ _x∈U,y*n by simp,←Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl (fun x _ => Nat.sub_add_cancel (price x))
+  have big := shift (Ground n)
+  rw [ground_card] at big
+  have small := shift J
+  have lower : 100*(∑ x∈J,(cover F x).card)≤∑ x∈J,f x := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum (fun x _ => (Nat.mul_le_mul_left 100
+      (Finset.card_le_card (Finset.subset_insert x (cover F x)))).trans (le_max_left ..))
+  dsimp only [J] at small lower
+  rw [Finset.sum_union dis] at lower
+  rw [Finset.card_union_of_disjoint dis] at small
+  have pairs : K.card≤(K.image Low).card*(K.image High).card := by
+    rw [←Finset.card_product]
+    exact Finset.card_le_card_of_injOn (fun S => (Low S,High S))
+      (fun _ h => Finset.mem_product.mpr ⟨Finset.mem_image_of_mem _ h,Finset.mem_image_of_mem _ h⟩)
+      (fun S s T t e => iden S (sub s) T (sub t) (Prod.mk.inj e).1 (Prod.mk.inj e).2)
+  have total : K.card+E.card=(StepAP F 1).card := Finset.card_filter_add_card_filter_not (s:=StepAP F 1) _
+  have b := square n _ _ _ (∑ x∈Ground n,f x) y hy pairs (by
+    nlinarith only [cap,small,big,lower,left,right])
+  rw [←total,Nat.mul_add]
+  have le := Nat.mul_le_mul (show 800-4*y≤800 by omega) lost
+  dsimp only [f] at b
+  omega
+
+#print axioms floor_area
+end
+end JSP233.MarginWindow
