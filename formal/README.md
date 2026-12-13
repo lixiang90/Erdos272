@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1160`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1120`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1160 ≤ N ≤ 1199` and invokes the [previous result](Erdos272/Global/N1200/Global1200.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1160/Global1160.lean)
+The current proof covers `1120 ≤ N ≤ 1159` and invokes the [previous result](Erdos272/Global/N1160/Global1160.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1120/Global1120.lean)
+
+At the first empty-kernel cut, keep track of the smallest member and the cutoff at which the short members cease to have a second common point. The two parameters bound the number of members and the remaining cost of short sets at the same time. This gives a sharper estimate for `18 ≤ m ≤ 25`. [Counting](Erdos272/Certificates/N1120/JointPrice.lean) · [Cut proof](Erdos272/Certificates/N1120/JointBands.lean) · [Case m = 21](Erdos272/Arithmetic/N1120/CoreJoint.lean)
+
+For a common root, halving both endpoints converts the sum over even step sizes into a divisor sum. Separating the case `L−c = 1` also improves the middle count. These bounds imply that each member missing the root has more than `0.605N` points. [Even steps](Erdos272/Retention/N1120/JointEven.lean) · [Middle count](Erdos272/Counting/N1120/JointMiddle.lean) · [Density](Erdos272/Retention/N1120/JointAxes.lean)
+
+## The window from 1160 to 1199
+
+This proof covers `1160 ≤ N ≤ 1199` and invokes the [previous result](Erdos272/Global/N1200/Global1200.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1160/Global1160.lean)
 
 For a common root, retaining the mixed term for step three pays for a boundary loss of `c(L−c)/12`. The resulting inequalities imply that each member missing the root has more than `0.603N` points. Four projections of one quadratic inequality give the bounds needed for recovery. [Summation](Erdos272/Counting/N1160/TwinMiddle.lean) · [Density](Erdos272/Retention/N1160/TwinAxes.lean) · [Projections](Erdos272/Retention/N1160/TwinSupply.lean)
 
@@ -407,7 +415,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1160.lean` to check the public statements, the cut bands, `Value 1160 = 672510` and `Value 1199 = 718501`.
+Run `lake env lean tests/N1120.lean` to check the public statements, the cut bands, `Value 1120 = 626920` and `Value 1159 = 671351`.
+
+Run `lake env lean tests/N1160.lean` to check the previous range, the cut bands, `Value 1160 = 672510` and `Value 1199 = 718501`.
 
 Run `lake env lean tests/N1200.lean` to check the previous range, the cut bands, `Value 1200 = 719700` and `Value 1263 = 797269`.
 
