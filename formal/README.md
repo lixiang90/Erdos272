@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 764`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 750`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `764 ≤ N ≤ 774` and invokes the [previous result](Erdos272/Global/N775/Global775.lean) for all larger grounds. [Current assembly](Erdos272/Global/N764/Global764.lean)
+The current proof covers `750 ≤ N ≤ 763` and invokes the [previous result](Erdos272/Global/N764/Global764.lean) for all larger grounds. [Current assembly](Erdos272/Global/N750/Global750.lean)
+
+Consider a progression of step `d` and an interval of width at least `(k+2)d`. If the progression has points on both sides, it contains at least `k+2` points inside the interval. A marked point limits that intersection to `k+1`, so the exterior points all lie on one side. A quadratic estimate covers the narrower intervals. [One-sided bound](Erdos272/Counting/N750/SpanZone.lean) · [Area estimate](Erdos272/Counting/N750/SpanArea.lean)
+
+For a common root, the proof bounds the numbers of progressions avoiding it in steps `7–11` and `5–6` using their minimum lengths. As the minimum size increases, the extra cost for steps `7–11` drops from `2028` to `106`. A sharper divisor estimate rules out a gap below `110`. [Progression counts](Erdos272/Counting/N750/SpanMoment.lean) · [Divisor estimate](Erdos272/Arithmetic/N750/SpanDivisor.lean) · [Density bounds](Erdos272/Retention/N750/SpanAxes.lean) · [Recovery](Erdos272/Retention/N750/SpanCommon.lean)
+
+## The window from 764 to 774
+
+This proof covers `764 ≤ N ≤ 774` and invokes the [previous result](Erdos272/Global/N775/Global775.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N764/Global764.lean)
 
 When the intervals all contain `c`, their sets of left and right endpoints can overlap only at `c`. Remove the smaller of the two groups of intervals that have `c` as an endpoint. This costs at most `⌊(n+1)/2⌋` intervals. If a member has an arithmetic core of length `t` and at least one additional point, the uniform triple bound also applies at `t+1`. [Endpoint estimate](Erdos272/Counting/N764/BalanceArea.lean) · [Triple bound](Erdos272/Certificates/N764/BalanceFloor.lean)
 
@@ -489,7 +497,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N764.lean` to check the public statements, the cut bands, `Value 764 = 291657` and `Value 774 = 299345`.
+Run `lake env lean tests/N750.lean` to check the public statements, the cut bands, `Value 750 = 281063` and `Value 763 = 290894`.
+
+Run `lake env lean tests/N764.lean` to check the previous range, the cut bands, `Value 764 = 291657` and `Value 774 = 299345`.
 
 Run `lake env lean tests/N775.lean` to check the previous range, the cut bands, `Value 775 = 300119` and `Value 799 = 319001`.
 

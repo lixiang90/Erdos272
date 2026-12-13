@@ -1,0 +1,49 @@
+module
+
+public import Erdos272.Certificates.N750.SpanBands
+
+@[expose] public section
+namespace JSP233.SpanWindow
+open RowWindow (Row)
+open RowWindow.Row
+open BalancePoint (splitCells)
+set_option maxRecDepth 32000
+set_option maxHeartbeats 5500000
+
+private def rows25to25 : List Row :=
+  [mark 24 4 12,mark 25 4 16,mark 26 3 9,mark 26 4 2,
+   mark 27 3 26,mark 28 3 8,mark 29 2 25,mark 29 3 4,
+   mark 30 2 16,mark 31 2 18,mark 32 2 16,mark 33 2 22,
+   mark 34 2 12,mark 35 1 34,mark 36 1 18,mark 37 1 22,
+   mark 38 1 16,mark 39 1 38,mark 40 1 12,mark 41 1 40,
+   mark 42 1 20,mark 43 1 22,mark 44 1 7,pin 225 5 26]
+private def layer25to25 : List Row :=
+  []
+private theorem part25to25 : Slice ChainPanel.latest 25 25 20 750 763 :=
+  slices ChainPanel.latest (h:=705) (ρ:=90) rows25to25 layer25to25 [15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]
+    24 20 [337,454,521,561] [25] [754,759,763]
+    (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+    (by apply splitCells 30 [15,16,17,18,19,20,21,22,23,24,25,26,27,28,29] [30,31,32,33,34,35,36,37,38,39,40,41,42,43,44] <;> decide +kernel) (by decide +kernel)
+    (by decide) (by decide +kernel)
+
+private def rows25to26 : List Row :=
+  [mark 25 5 13,mark 27 4 13,mark 29 3 16,mark 30 3 7,
+   mark 35 2 22,pin 225 5 22]
+private def layer25to26 : List Row :=
+  [mark 25 4 2,mark 26 4 12,mark 27 3 12,mark 27 4 1,
+   mark 28 3 8,mark 29 3 13,mark 31 2 27,mark 32 2 16,
+   mark 33 2 22,mark 34 2 12,mark 35 1 6,mark 35 2 6,
+   mark 36 1 18,mark 37 1 22,mark 38 1 16,mark 39 1 38,
+   mark 40 1 12,mark 41 1 40,mark 42 1 20,mark 43 1 22,
+   mark 44 1 22,mark 45 1 44,mark 46 1 16,mark 47 1 12]
+private theorem part25to26 : Slice ChainPanel.latest 25 26 24 750 763 :=
+  slices ChainPanel.latest (h:=780) (ρ:=82) rows25to26 layer25to26 [15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]
+    25 24 [96] [25] [763]
+    (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+    (by apply splitCells 31 [15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30] [31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47] <;> decide +kernel) (by decide +kernel)
+    (by decide) (by decide +kernel)
+
+theorem band25 : FiniteCuts19227.Band 25 25 750 763 :=
+  combine ChainPanel.latest (by decide) (by decide) (by decide) part25to25 part25to26
+
+end JSP233.SpanWindow
