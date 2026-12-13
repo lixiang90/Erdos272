@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge1700$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge1600$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge1700$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge1600$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 1700` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 1700` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 1700` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 1600` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 1600` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 1600` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 17,527 additional ground sizes. The latest proof adds the 100 integers from 1700 through 1799. Among large subfamilies whose cores share a point, choose one whose core union ends earliest. Removing the cores that contain this endpoint reduces the intersection count for every remaining member. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 17,627 additional ground sizes. The latest proof adds the 100 integers from 1600 through 1699. For each fixed anchor, at most two partners realize any given distance. Summing the excess charges for five exceptional distances sharpens the estimate for pairs of anchors. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 1700`.
+The remaining finite range is `1 ≤ N < 1600`.
 
 ## Dated formalization milestones
 
@@ -52,6 +52,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-13 | `N ≥ 1900` | Pairing opposite Möbius coefficients reduces the rounding error in even rows, and a second density estimate at step two makes every root-avoiding progression an interval, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 1800` | A shared core point in each short residue class reduces the count of exterior incidences. A step-five estimate and a sharper harmonic bound handle the common root, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 1700` | Minimizing the last point of a union of cores reduces the incidence bound. A divisibility estimate at the upper endpoint sharpens the common-root argument, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1600` | Averaging the charges for five exceptional distances improves the pair estimate. Truncating a sum of squares and bounding reciprocal divisor sums sharpens the common-root estimate, checked on Lean and mathlib 4.35.0 |
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
 | 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 | 2026-12-04 | `N ≥ 18979` | Rooted packing for short members and endpoint certificates for the first sparse cut, checked on Lean and mathlib 4.35.0 |
@@ -117,7 +118,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N1700/                  Earliest right endpoint of a union of cores and the current assembly
+    */N1600/                  Five exceptional distances between anchors and the current assembly
+    */N1700/                  Earliest right endpoint of a union of cores
     */N1800/                  Long cores in a residue class
     */N1900/                  Pairing divisors in an even row
     */N2000/                  Separate counts on the two sides of a mark

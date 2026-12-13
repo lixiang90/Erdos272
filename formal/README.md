@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1700`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1600`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1700 ≤ N ≤ 1799` and invokes the [previous result](Erdos272/Global/N1800/Global1800.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1700/Global1700.lean)
+The current proof covers `1600 ≤ N ≤ 1699` and invokes the [previous result](Erdos272/Global/N1700/Global1700.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1600/Global1600.lean)
+
+For a fixed first anchor, a second anchor at distance `g` has at most two possible positions. Only five distances can raise the pair estimate above its baseline. Charging their excess once per first anchor lowers the fifth-order coefficient to 278 at `m = 24`. [Divisor weights](Erdos272/Arithmetic/N1600/SpikeWeight.lean) · [Traces](Erdos272/Counting/N1600/SpikePair.lean) · [Sum over anchors](Erdos272/Counting/N1600/SpikeMass.lean)
+
+When the retained family has a common root, a progression of length at least four has step at most `⌊(N−1)/3⌋`. Deducting the tail of the sum of squares and bounding reciprocal divisor sums at the endpoint give the width needed for restoration. [Tail estimate](Erdos272/Retention/N1600/SpikeTail.lean) · [Divisor sum](Erdos272/Arithmetic/N1600/SpikeSigma.lean) · [Width](Erdos272/Retention/N1600/SpikeSupply.lean)
+
+## The window from 1700 to 1799
+
+This proof covers `1700 ≤ N ≤ 1799` and invokes the [previous result](Erdos272/Global/N1800/Global1800.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1700/Global1700.lean)
 
 Fix a step and choose a large subfamily whose cores share a point and whose union ends as early as possible. Remove the members whose cores contain that last point. Every remaining member meets the union, but a point of the union lies in few remaining cores. This lowers the charge for either a core endpoint or an exterior point of each member. [Choice of endpoint](Erdos272/Counting/N1700/FocalPivot.lean) · [Ordered pairs](Erdos272/Counting/N1700/FocalSparse.lean) · [Sum over steps](Erdos272/Counting/N1700/FocalMarks.lean)
 
@@ -335,7 +343,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1700.lean` to check the public statements, the two divisor error bounds and the endpoint cut bands, `Value 1700 = 1444575` and `Value 1799 = 1617751`.
+Run `lake env lean tests/N1600.lean` to check the public statements, the exceptional distance charges and the cut bands, `Value 1600 = 1279600` and `Value 1699 = 1442876`.
+
+Run `lake env lean tests/N1700.lean` to check the previous range, the two divisor error bounds and the endpoint cut bands, `Value 1700 = 1444575` and `Value 1799 = 1617751`.
 
 Run `lake env lean tests/N1800.lean` to check the previous range, the two divisor error bounds and the endpoint cut bands, `Value 1800 = 1619550` and `Value 1899 = 1802626`.
 
