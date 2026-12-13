@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1360`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1310`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1360 ≤ N ≤ 1419` and invokes the [previous result](Erdos272/Global/N1420/Global1420.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1360/Global1360.lean)
+The current proof covers `1310 ≤ N ≤ 1359` and invokes the [previous result](Erdos272/Global/N1360/Global1360.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1310/Global1310.lean)
+
+At the first cutoff `m`, all shorter non-progressions contain a point `c`. For `19 ≤ m ≤ 25` the proof chooses a second cutoff `v`. Before this cutoff, the short non-progressions share a second point and their number is at most `N`, unless the cutoff is already at its prescribed minimum. Removing `c` from the short transversals gives the coefficient `m + (v−1)²`. A secant line bounds the cost across the range of `v`. [Two-point bound](Erdos272/Counting/N1310/Dual1310Cross.lean) · [Interpolation](Erdos272/Certificates/N1310/Dual1310Flex.lean) · [Central cuts](Erdos272/Arithmetic/N1310/CoreDual1310.lean)
+
+When the retained non-progressions share a root `c`, the proof counts possible right endpoints in `[R,N]` by the multiples of the step in `[R−c,N−c]`. A single divisor sum for steps above 11 serves all six stages. Every member missing `c` then has size greater than `3N/5`. [Divisor estimate](Erdos272/Arithmetic/N1310/Dual1310Divisor.lean) · [Endpoint count](Erdos272/Retention/N1310/Dual1310Exterior.lean) · [Density bounds](Erdos272/Retention/N1310/Dual1310Axes.lean)
+
+## The window from 1360 to 1419
+
+This proof covers `1360 ≤ N ≤ 1419` and invokes the [previous result](Erdos272/Global/N1420/Global1420.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1360/Global1360.lean)
 
 For a selected step `d > 1` and upper endpoint `b` of a ground range, put `w = ⌊(b−1)/d⌋`. A cubic inequality bounds the cost of charging `w` to the triples covered by progressions of step `d`. The remaining positive part of `h−w` is paid only for progressions that meet the minimum length. At `m = 22` the proof uses `h = 1570` and splits the minimum size at 14 and 16. [Step estimate](Erdos272/Certificates/N1360/Width1360Price.lean) · [Central cuts](Erdos272/Arithmetic/N1360/CoreWidth1360.lean)
 
@@ -375,7 +383,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1360.lean` to check the public statements, the step estimate and the cut bands, `Value 1360 = 924460` and `Value 1419 = 1006426`.
+Run `lake env lean tests/N1310.lean` to check the public statements, the second cutoff, the cut bands, `Value 1310 = 857723` and `Value 1359 = 923101`.
+
+Run `lake env lean tests/N1360.lean` to check the previous range, the step estimate and the cut bands, `Value 1360 = 924460` and `Value 1419 = 1006426`.
 
 Run `lake env lean tests/N1420.lean` to check the previous range, the joint boundary count and the cut bands, `Value 1420 = 1007845` and `Value 1459 = 1063976`.
 

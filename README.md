@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge1360$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge1310$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge1360$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge1310$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 1360` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 1360` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 1360` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 1310` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 1310` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 1310` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 17,867 additional ground sizes. The latest proof adds the 60 integers from 1360 through 1419. For each selected step greater than one, the proof combines a triple count with a bound on the number of progressions of admissible length. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 17,917 additional ground sizes. The latest proof adds the 50 integers from 1310 through 1359. It uses a second cutoff for short non-progressions and counts available endpoints by differences of divisor sums. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 1360`.
+The remaining finite range is `1 ≤ N < 1310`.
 
 ## Dated formalization milestones
 
@@ -57,6 +57,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-13 | `N ≥ 1460` | Rectangle counts sharpen the progression bounds. A cubic inequality controls the cost of short cores, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 1420` | Joint boundary counts and two groups of length marks sharpen the upper bound, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 1360` | Step widths and a stronger triple count lower the threshold, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1310` | A second cutoff and divisor sums for endpoints lower the threshold, checked on Lean and mathlib 4.35.0 |
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
 | 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 | 2026-12-04 | `N ≥ 18979` | Rooted packing for short members and endpoint certificates for the first sparse cut, checked on Lean and mathlib 4.35.0 |
@@ -122,7 +123,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N1360/                  Step widths, triple counts and the current assembly
+    */N1310/                  Two cutoffs, endpoint counts and the current assembly
+    */N1360/                  Step widths and triple counts
     */N1420/                  Boundary counts, two length thresholds
     */N1460/                  Endpoint rectangles and a cubic bound
     */N1500/                  Short transversals and two density bounds
