@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1050`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1000`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1050 ≤ N ≤ 1094` and invokes the [previous result](Erdos272/Global/N1095/Global1095.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1050/Global1050.lean)
+The current proof covers `1000 ≤ N ≤ 1049` and invokes the [previous result](Erdos272/Global/N1050/Global1050.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1000/Global1000.lean)
+
+For a point `x` let `Z(x)` be the union of the unit-step progressions through `x`, together with `x` itself. At a point between two others, all intervals through at least one of them still meet the middle point. Otherwise two of the intervals would be disjoint. Thus the points with `|Z(x)|` above any fixed threshold form an interval. For a member with a long progression of step `d` and few other points, this interval can exclude those other points. Counting the remaining sites in the two end segments improves the bound at each step. [Interval lemma](Erdos272/Counting/N1000/VisibleZone.lean) · [Endpoint count](Erdos272/Counting/N1000/VisiblePivot.lean) · [Summation](Erdos272/Counting/N1000/VisibleCredit.lean) · [Combination](Erdos272/Certificates/N1000/VisibleBands.lean)
+
+When the retained crooked members have a common root `c`, the middle sum uses the first 18 spacings and the bound `d⌊a/d⌋ ≥ a−d+1`. The density argument shows that every member missing `c` has more than `0.606N` points in the remaining case. For the last count the left endpoint is strictly below `c`. If `L=c+1`, every progression through those two points has step one. Otherwise `c+2 ≤ L` gives a stronger quadratic bound. [Middle sum](Erdos272/Counting/N1000/VisibleMiddle.lean) · [Density](Erdos272/Retention/N1000/VisibleAxes.lean) · [Adjacent endpoints](Erdos272/Retention/N1000/VisibleBoundary.lean) · [Final inequalities](Erdos272/Retention/N1000/VisibleSupply.lean)
+
+## The window from 1050 to 1094
+
+This proof covers `1050 ≤ N ≤ 1094` and invokes the [previous result](Erdos272/Global/N1095/Global1095.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1050/Global1050.lean)
 
 For the first empty kernel at size `m`, consider the first size below `m` at which there are more than `N` crooked members of that size or smaller. They all contain the root. Two of them meet again off the root, which reduces the number of choices for a covering pair. If no such size exists, an intersection of size between `2` and `m-2` in the last layer gives a similar improvement. In the remaining case the last layer has at most `mN` members, so the estimate can start at `m+1`. [Layer dichotomy](Erdos272/Counting/N1050/CrowdedThreshold.lean) · [Combination](Erdos272/Certificates/N1050/CrowdedBands.lean) · [Case m = 20](Erdos272/Arithmetic/N1050/MiddleCrowded.lean)
 
@@ -431,7 +439,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1050.lean` to check the public statements, the cut bands, `Value 1050 = 550988` and `Value 1094 = 598145`.
+Run `lake env lean tests/N1000.lean` to check the public statements, the cut bands, `Value 1000 = 499750` and `Value 1049 = 549939`.
+
+Run `lake env lean tests/N1050.lean` to check the previous range, the cut bands, `Value 1050 = 550988` and `Value 1094 = 598145`.
 
 Run `lake env lean tests/N1095.lean` to check the previous range, the cut bands, `Value 1095 = 599239` and `Value 1119 = 625801`.
 

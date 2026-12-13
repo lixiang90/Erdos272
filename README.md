@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge1050$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge1000$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge1050$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge1000$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 1050` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 1050` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 1050` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 1000` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 1000` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 1000` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 18,177 additional ground sizes. The latest proof adds the 45 integers from 1050 through 1094. It bounds families of small members by the size of their intersections and sharpens the count of coprime pairs on short intervals. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 18,227 additional ground sizes. The latest proof adds the 50 integers from 1000 through 1049. Intersections of unit-step intervals restrict the possible positions of points outside a progression. For families with a common root after deletion, the proof also counts the two nearest endpoint cases separately. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 1050`.
+The remaining finite range is `1 ≤ N < 1000`.
 
 ## Dated formalization milestones
 
@@ -64,6 +64,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-13 | `N ≥ 1120` | Joint transversal counts and bounds for all even steps, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 1095` | Root incidence and integer triangle bounds, checked on Lean and mathlib 4.35.0 |
 | 2026-12-14 | `N ≥ 1050` | Intersection bounds and short-interval counts, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 1000` | Interval coverage and endpoint counts, checked on Lean and mathlib 4.35.0 |
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
 | 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 | 2026-12-04 | `N ≥ 18979` | Rooted packing for short members and endpoint certificates for the first sparse cut, checked on Lean and mathlib 4.35.0 |
@@ -129,7 +130,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N1050/                  Intersection bounds, short intervals and the current assembly
+    */N1000/                  Interval coverage, adjacent endpoints and the current assembly
+    */N1050/                  Intersection bounds and short intervals
     */N1095/                  Root incidence and integer triangle bounds
     */N1120/                  Joint cuts and even steps
     */N1160/                  Disjoint blocks and boundary estimates
