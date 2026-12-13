@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1500`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1460`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1500 ≤ N ≤ 1599` and invokes the [previous result](Erdos272/Global/N1600/Global1600.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1500/Global1500.lean)
+The current proof covers `1460 ≤ N ≤ 1499` and invokes the [previous result](Erdos272/Global/N1500/Global1500.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1460/Global1460.lean)
+
+For progressions through `c`, put `n = N−1`, `A = c−1` and `B = N−c`. A step `d` allows at most `AB/d² + n/d` endpoint pairs after removing the origin. If the step is inactive, one side of the rectangle has length at most one. Excluding active steps up to 60, the sum is at most `n²/242 + 10.77n − 7.49A + 60` under `100c < 54N`. The identity `D₁(a) = EndpointCount(a) + a + ⌊a/2⌋` also bounds the two divisor sums on opposite sides of the root. [Rectangles](Erdos272/Retention/N1460/RectangleTail.lean) · [Divisor sums](Erdos272/Retention/N1460/RectanglePrepare.lean)
+
+The cubic `x²(t−x)` exceeds or equals its chord on the required interval because their difference factors as `(x−l)(b−x)(x+l+b−t)`. This gives a uniform estimate for the short cores. The first cut with an empty kernel uses 20 ranges of `m` from 12 through 113 and a separate bound for larger cuts. [Cubic bound](Erdos272/Counting/N1460/RectangleKernel.lean) · [Cuts](Erdos272/Global/N1460/Global1460.lean)
+
+## The window from 1500 to 1599
+
+This proof covers `1500 ≤ N ≤ 1599` and invokes the [previous result](Erdos272/Global/N1600/Global1600.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1500/Global1500.lean)
 
 A short nonsingleton member meets every other member, even when the short member is itself an arithmetic progression. If every nonsingleton is longer than the chosen cutoff, fewer progressions can occur outside the step list. The two cases use the same parameters in each of 18 ranges of `m`. [Cut estimate](Erdos272/Certificates/N1500/MinimumUpper.lean) · [Bands](Erdos272/Certificates/N1500/MinimumBands.lean)
 
@@ -351,7 +359,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1500.lean` to check the public statements, the divisor sum and the cut bands, `Value 1500 = 1124625` and `Value 1599 = 1278001`.
+Run `lake env lean tests/N1460.lean` to check the public statements, the rectangle estimate and the cut bands, `Value 1460 = 1065435` and `Value 1499 = 1123126`.
+
+Run `lake env lean tests/N1500.lean` to check the previous range, the divisor sum and the cut bands, `Value 1500 = 1124625` and `Value 1599 = 1278001`.
 
 Run `lake env lean tests/N1600.lean` to check the previous range, the exceptional distance charges and the cut bands, `Value 1600 = 1279600` and `Value 1699 = 1442876`.
 
