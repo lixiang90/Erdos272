@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1200`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1160`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1200 ≤ N ≤ 1263` and invokes the [previous result](Erdos272/Global/N1264/Global1264.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1200/Global1200.lean)
+The current proof covers `1160 ≤ N ≤ 1199` and invokes the [previous result](Erdos272/Global/N1200/Global1200.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1160/Global1160.lean)
+
+For a common root, retaining the mixed term for step three pays for a boundary loss of `c(L−c)/12`. The resulting inequalities imply that each member missing the root has more than `0.603N` points. Four projections of one quadratic inequality give the bounds needed for recovery. [Summation](Erdos272/Counting/N1160/TwinMiddle.lean) · [Density](Erdos272/Retention/N1160/TwinAxes.lean) · [Projections](Erdos272/Retention/N1160/TwinSupply.lean)
+
+At the first empty-kernel cut, fix a step and a point outside the longest progression in each set. Trimming the left ends of the progressions makes them disjoint. Count them separately in each residue class to keep the integer rounding. When a set has just one exterior point, two disjoint blocks of progressions force that point to lie in the block its progression misses. [Packing](Erdos272/Counting/N1160/TwinLine.lean) · [Disjoint blocks](Erdos272/Counting/N1160/TwinBlocks.lean) · [Central cuts](Erdos272/Arithmetic/N1160/CoreTwin.lean)
+
+## The window from 1200 to 1263
+
+This proof covers `1200 ≤ N ≤ 1263` and invokes the [previous result](Erdos272/Global/N1264/Global1264.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1200/Global1200.lean)
 
 For a common root, sum the coprime counts for the first twelve steps before bounding the remaining steps. Completing each translated triangle gives a gain of `3L(L−c)/20` with a linear error of `3L−c+24`. The same estimate bounds the loss when a stepped set of lattice points is completed to a rectangle. [Triangle bound](Erdos272/Counting/N1200/DescentTriangle.lean) · [Summation](Erdos272/Counting/N1200/DescentMiddle.lean) · [Common root](Erdos272/Retention/N1200/DescentCommon.lean)
 
@@ -399,7 +407,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1200.lean` to check the public statements, the cut bands, `Value 1200 = 719700` and `Value 1263 = 797269`.
+Run `lake env lean tests/N1160.lean` to check the public statements, the cut bands, `Value 1160 = 672510` and `Value 1199 = 718501`.
+
+Run `lake env lean tests/N1200.lean` to check the previous range, the cut bands, `Value 1200 = 719700` and `Value 1263 = 797269`.
 
 Run `lake env lean tests/N1264.lean` to check the previous range, the cut bands, `Value 1264 = 798532` and `Value 1309 = 856414`.
 
