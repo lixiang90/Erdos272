@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1310`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1264`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1310 ≤ N ≤ 1359` and invokes the [previous result](Erdos272/Global/N1360/Global1360.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1310/Global1310.lean)
+The current proof covers `1264 ≤ N ≤ 1309` and invokes the [previous result](Erdos272/Global/N1310/Global1310.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1264/Global1264.lean)
+
+In the common-root case, reflecting coprime pairs across the diagonal turns a rectangle count into the difference of triangular counts. The translated triangle admits an upper bound from inclusion-exclusion at the primes 2, 3, 5, 7 and 11. The remaining triangles sum exactly when grouped by the greatest common divisor. This gives a linear error of `9c/5` in the central range. [Rectangle identity](Erdos272/Counting/N1264/SymmetricRectangle.lean) · [Divisor sum](Erdos272/Arithmetic/N1264/SymmetricMoment.lean) · [Resource bound](Erdos272/Counting/N1264/SymmetricMiddle.lean)
+
+At the first empty-kernel cut, assign each set to the first point it meets in an ordered transversal. The sets assigned to point `i` omit the preceding `i−1` points. For a transversal of size `s` this saves `s(s−1)/2` in the support bound. Large displacements can also occur in only one direction from a fixed point. [Support count](Erdos272/Counting/N1264/SymmetricPair.lean) · [Transversal bound](Erdos272/Counting/N1264/SymmetricCover.lean) · [Central cuts](Erdos272/Arithmetic/N1264/CoreSymmetric.lean)
+
+## The window from 1310 to 1359
+
+This proof covers `1310 ≤ N ≤ 1359` and invokes the [previous result](Erdos272/Global/N1360/Global1360.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1310/Global1310.lean)
 
 At the first cutoff `m`, all shorter non-progressions contain a point `c`. For `19 ≤ m ≤ 25` the proof chooses a second cutoff `v`. Before this cutoff, the short non-progressions share a second point and their number is at most `N`, unless the cutoff is already at its prescribed minimum. Removing `c` from the short transversals gives the coefficient `m + (v−1)²`. A secant line bounds the cost across the range of `v`. [Two-point bound](Erdos272/Counting/N1310/Dual1310Cross.lean) · [Interpolation](Erdos272/Certificates/N1310/Dual1310Flex.lean) · [Central cuts](Erdos272/Arithmetic/N1310/CoreDual1310.lean)
 
@@ -383,7 +391,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1310.lean` to check the public statements, the second cutoff, the cut bands, `Value 1310 = 857723` and `Value 1359 = 923101`.
+Run `lake env lean tests/N1264.lean` to check the public statements, the cut bands, `Value 1264 = 798532` and `Value 1309 = 856414`.
+
+Run `lake env lean tests/N1310.lean` to check the previous range, the second cutoff, the cut bands, `Value 1310 = 857723` and `Value 1359 = 923101`.
 
 Run `lake env lean tests/N1360.lean` to check the previous range, the step estimate and the cut bands, `Value 1360 = 924460` and `Value 1419 = 1006426`.
 
