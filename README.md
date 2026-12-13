@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge1264$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge1200$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge1264$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge1200$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 1264` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 1264` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 1264` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 1200` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 1200` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 1200` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 17,963 additional ground sizes. The latest proof adds the 46 integers from 1264 through 1309. It counts coprime pairs by reflection and assigns each set to its first point of contact with a transversal. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 18,027 additional ground sizes. The latest proof adds the 64 integers from 1200 through 1263. It bounds the number of coprime pairs in a translated triangle and accounts for the points just beyond a common pair of anchors. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 1264`.
+The remaining finite range is `1 ≤ N < 1200`.
 
 ## Dated formalization milestones
 
@@ -59,6 +59,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-13 | `N ≥ 1360` | Step widths and a stronger triple count lower the threshold, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 1310` | A second cutoff and divisor sums for endpoints lower the threshold, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 1264` | Symmetry of coprime pairs and a correction for skipped points, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1200` | A translated triangle bound, exterior points and residue class counts, checked on Lean and mathlib 4.35.0 |
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
 | 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 | 2026-12-04 | `N ≥ 18979` | Rooted packing for short members and endpoint certificates for the first sparse cut, checked on Lean and mathlib 4.35.0 |
@@ -124,7 +125,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N1264/                  Coprime counts, transversal bounds and the current assembly
+    */N1200/                  Translated triangles, exterior sites and the current assembly
+    */N1264/                  Coprime counts and transversal bounds
     */N1310/                  Two cutoffs and endpoint counts
     */N1360/                  Step widths and triple counts
     */N1420/                  Boundary counts, two length thresholds

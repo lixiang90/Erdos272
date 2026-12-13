@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1264`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1200`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1264 ≤ N ≤ 1309` and invokes the [previous result](Erdos272/Global/N1310/Global1310.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1264/Global1264.lean)
+The current proof covers `1200 ≤ N ≤ 1263` and invokes the [previous result](Erdos272/Global/N1264/Global1264.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1200/Global1200.lean)
+
+For a common root, sum the coprime counts for the first twelve steps before bounding the remaining steps. Completing each translated triangle gives a gain of `3L(L−c)/20` with a linear error of `3L−c+24`. The same estimate bounds the loss when a stepped set of lattice points is completed to a rectangle. [Triangle bound](Erdos272/Counting/N1200/DescentTriangle.lean) · [Summation](Erdos272/Counting/N1200/DescentMiddle.lean) · [Common root](Erdos272/Retention/N1200/DescentCommon.lean)
+
+At an empty-kernel cut, fix two anchors a distance `g` apart. For each even denominator `q` a change of step by a factor of two uses an exterior point at distance `2g/q` from one end. These points are distinct across denominators and lie outside the segment charged to the totients. In a short residue class all long progressions have a common point. Removing a largest such class gives a tighter bound for the remaining sets. [Exterior points](Erdos272/Counting/N1200/DescentExterior.lean) · [Residue classes](Erdos272/Counting/N1200/DescentPivot.lean) · [Central cuts](Erdos272/Arithmetic/N1200/CoreDescent.lean)
+
+## The window from 1264 to 1309
+
+This proof covers `1264 ≤ N ≤ 1309` and invokes the [previous result](Erdos272/Global/N1310/Global1310.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1264/Global1264.lean)
 
 In the common-root case, reflecting coprime pairs across the diagonal turns a rectangle count into the difference of triangular counts. The translated triangle admits an upper bound from inclusion-exclusion at the primes 2, 3, 5, 7 and 11. The remaining triangles sum exactly when grouped by the greatest common divisor. This gives a linear error of `9c/5` in the central range. [Rectangle identity](Erdos272/Counting/N1264/SymmetricRectangle.lean) · [Divisor sum](Erdos272/Arithmetic/N1264/SymmetricMoment.lean) · [Resource bound](Erdos272/Counting/N1264/SymmetricMiddle.lean)
 
@@ -391,7 +399,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1264.lean` to check the public statements, the cut bands, `Value 1264 = 798532` and `Value 1309 = 856414`.
+Run `lake env lean tests/N1200.lean` to check the public statements, the cut bands, `Value 1200 = 719700` and `Value 1263 = 797269`.
+
+Run `lake env lean tests/N1264.lean` to check the previous range, the cut bands, `Value 1264 = 798532` and `Value 1309 = 856414`.
 
 Run `lake env lean tests/N1310.lean` to check the previous range, the second cutoff, the cut bands, `Value 1310 = 857723` and `Value 1359 = 923101`.
 
