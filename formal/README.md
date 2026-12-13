@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1095`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1050`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1095 ≤ N ≤ 1119` and invokes the [previous result](Erdos272/Global/N1120/Global1120.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1095/Global1095.lean)
+The current proof covers `1050 ≤ N ≤ 1094` and invokes the [previous result](Erdos272/Global/N1095/Global1095.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1050/Global1050.lean)
+
+For the first empty kernel at size `m`, consider the first size below `m` at which there are more than `N` crooked members of that size or smaller. They all contain the root. Two of them meet again off the root, which reduces the number of choices for a covering pair. If no such size exists, an intersection of size between `2` and `m-2` in the last layer gives a similar improvement. In the remaining case the last layer has at most `mN` members, so the estimate can start at `m+1`. [Layer dichotomy](Erdos272/Counting/N1050/CrowdedThreshold.lean) · [Combination](Erdos272/Certificates/N1050/CrowdedBands.lean) · [Case m = 20](Erdos272/Arithmetic/N1050/MiddleCrowded.lean)
+
+When the retained crooked members have a common root, the proof counts multiples in each short interval using both endpoints. The resulting bounds for coprime pairs reduce the middle sum. In the final density estimate, every member missing the root has more than `0.607N` points. [Sieve](Erdos272/Counting/N1050/CrowdedSieve.lean) · [Triangle bound](Erdos272/Counting/N1050/CrowdedTriangle.lean) · [Summation](Erdos272/Arithmetic/N1050/CrowdedMoment.lean) · [Density](Erdos272/Retention/N1050/CrowdedAxes.lean)
+
+## The window from 1095 to 1119
+
+This proof covers `1095 ≤ N ≤ 1119` and invokes the [previous result](Erdos272/Global/N1120/Global1120.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1095/Global1095.lean)
 
 Let `V` be a smallest member with at least two points. When the root belongs to `V`, deleting it reduces the transversal available to members missing the root. Otherwise `V` itself bounds the number of members through the root. Use the lower endpoint of the size interval of `V` to bound how much the short members can cost. These estimates cover `19 ≤ m ≤ 22`. [Counting](Erdos272/Certificates/N1095/CrossPrice.lean) · [Cut proof](Erdos272/Certificates/N1095/CrossBands.lean) · [Case m = 21](Erdos272/Arithmetic/N1095/CoreCross.lean)
 
@@ -423,7 +431,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1095.lean` to check the public statements, the cut bands, `Value 1095 = 599239` and `Value 1119 = 625801`.
+Run `lake env lean tests/N1050.lean` to check the public statements, the cut bands, `Value 1050 = 550988` and `Value 1094 = 598145`.
+
+Run `lake env lean tests/N1095.lean` to check the previous range, the cut bands, `Value 1095 = 599239` and `Value 1119 = 625801`.
 
 Run `lake env lean tests/N1120.lean` to check the previous range, the cut bands, `Value 1120 = 626920` and `Value 1159 = 671351`.
 
