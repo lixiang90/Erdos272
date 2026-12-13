@@ -1,10 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 800`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 775`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `800 ≤ N ≤ 849` and invokes the [previous result](Erdos272/Global/N850/Global850.lean) for all larger grounds. [Current assembly](Erdos272/Global/N800/Global800.lean)
+The current proof covers `775 ≤ N ≤ 799` and invokes the [previous result](Erdos272/Global/N800/Global800.lean) for all larger grounds. [Current assembly](Erdos272/Global/N775/Global775.lean)
+
+At a fixed step `d`, an exceptional member consists of a maximum progression and one extra point. A midpoint argument places the extra point on the same residue class whenever the member has too few private triples. Pairwise intersection then puts the entire class on one lattice line. Group members by their extra point. At most one group has more than four members. To see this, remove progressions containing the other group's extra point, then use the earliest right endpoint in the two remaining groups. [Line bound](Erdos272/Counting/N775/OffsetLine.lean) · [Total count](Erdos272/Counting/N775/OffsetTotal.lean)
+
+The number of available sites decreases with the step size. The proof assigns weights in descending order, capping each prefix of `d` steps at `r d`. It combines the two sums before rounding. [Weights](Erdos272/Counting/N775/OffsetMarks.lean) · [Interval estimates](Erdos272/Certificates/N775/OffsetBands.lean)
+
+For a common root, set `x=c−1`. Each step up to 60 is either active or inactive. The inactive estimate reserves `(2(N−1)−8x/5)/d`, which covers `(8x−12x²/774)/d` by completing a square. For active steps the same amount can be taken out of the linear height cost. Counting it only once strengthens all the density bounds at the same time. [Shared cost](Erdos272/Counting/N775/OffsetBudget.lean) · [Inactive steps](Erdos272/Retention/N775/OffsetTail.lean) · [Recovery](Erdos272/Retention/N775/OffsetCommon.lean)
+
+## The window from 800 to 849
+
+This proof covers `800 ≤ N ≤ 849` and invokes the [previous result](Erdos272/Global/N850/Global850.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N800/Global800.lean)
 
 Consider a member whose trace from the root `c` to a point at or beyond `L` is a progression. In the case with no private witness at or beyond `L`, a private pair has the form `{c+d,z}` with `z<c` and `c−z` a proper multiple of `d`. Write `d=2^i h` with `h` odd. The pair `((c−z)/h,h)` identifies the member. Indeed, if two members shared a label, the smaller step would fill the other member's private pair. Splitting the count at quotient 31 gives at most `3.20c+15` labels for `c≤680`. [Trace argument](Erdos272/Counting/N800/TransferLeft.lean) · [Count](Erdos272/Arithmetic/N800/TransferHyperbola.lean) · [Recovery](Erdos272/Retention/N800/TransferCommon.lean)
 
@@ -471,7 +481,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N800.lean` to check the public statements, the cut bands, `Value 800 = 319800` and `Value 849 = 360189`.
+Run `lake env lean tests/N775.lean` to check the public statements, the cut bands, `Value 775 = 300119` and `Value 799 = 319001`.
+
+Run `lake env lean tests/N800.lean` to check the previous range, the cut bands, `Value 800 = 319800` and `Value 849 = 360189`.
 
 Run `lake env lean tests/N850.lean` to check the previous range, the cut bands, `Value 850 = 361038` and `Value 899 = 403876`.
 
