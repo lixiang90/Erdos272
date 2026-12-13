@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge775$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge764$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge775$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge764$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 775` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 775` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 775` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 764` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 764` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 764` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 18,452 additional ground sizes. The latest proof adds the 25 integers from 775 through 799. It counts exceptional progressions on each lattice line and accounts for the common cost of two mutually exclusive step classes. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 18,463 additional ground sizes. The latest proof adds the 11 integers from 764 through 774. It bounds the loss at a shared endpoint and keeps the width in the common-root estimate. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 775`.
+The remaining finite range is `1 ≤ N < 764`.
 
 ## Dated formalization milestones
 
@@ -70,6 +70,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-14 | `N ≥ 850` | Divisibility chains for missing steps and excluded lengths at an endpoint, checked on Lean and mathlib 4.35.0 |
 | 2026-12-14 | `N ≥ 800` | Private pairs on arithmetic traces and monotonicity in the step size, checked on Lean and mathlib 4.35.0 |
 | 2026-12-14 | `N ≥ 775` | Lattice lines and a shared allowance for each short step, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 764` | Shorter endpoint counts and a width-dependent error term, checked on Lean and mathlib 4.35.0 |
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
 | 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 | 2026-12-04 | `N ≥ 18979` | Rooted packing for short members and endpoint certificates for the first sparse cut, checked on Lean and mathlib 4.35.0 |
@@ -135,7 +136,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N775/                   Lattice lines, short steps and the current assembly
+    */N764/                   Interval endpoints, width and the current assembly
+    */N775/                   Lattice lines and short steps
     */N800/                   Private pairs and step weights
     */N850/                   Divisibility chains and endpoint lengths
     */N900/                   Reachable sites and residue classes

@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 775`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 764`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `775 ≤ N ≤ 799` and invokes the [previous result](Erdos272/Global/N800/Global800.lean) for all larger grounds. [Current assembly](Erdos272/Global/N775/Global775.lean)
+The current proof covers `764 ≤ N ≤ 774` and invokes the [previous result](Erdos272/Global/N775/Global775.lean) for all larger grounds. [Current assembly](Erdos272/Global/N764/Global764.lean)
+
+When the intervals all contain `c`, their sets of left and right endpoints can overlap only at `c`. Remove the smaller of the two groups of intervals that have `c` as an endpoint. This costs at most `⌊(n+1)/2⌋` intervals. If a member has an arithmetic core of length `t` and at least one additional point, the uniform triple bound also applies at `t+1`. [Endpoint estimate](Erdos272/Counting/N764/BalanceArea.lean) · [Triple bound](Erdos272/Certificates/N764/BalanceFloor.lean)
+
+When there is a common root, write the width as `L+b`, where `b=N−R`. The boundary error is affine in this width. If the two counting inequalities have weights `w` and `f`, the total contribution of the error is `(w+f)(α(L+b)+β)`. Keeping both variables until the final square is completed gives stronger bounds for all the intermediate densities. [Quadratic estimate](Erdos272/Arithmetic/N764/BalanceSquare.lean) · [Density steps](Erdos272/Retention/N764/BalanceAxes.lean) · [Recovery](Erdos272/Retention/N764/BalanceCommon.lean)
+
+## The window from 775 to 799
+
+This proof covers `775 ≤ N ≤ 799` and invokes the [previous result](Erdos272/Global/N800/Global800.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N775/Global775.lean)
 
 At a fixed step `d`, an exceptional member consists of a maximum progression and one extra point. A midpoint argument places the extra point on the same residue class whenever the member has too few private triples. Pairwise intersection then puts the entire class on one lattice line. Group members by their extra point. At most one group has more than four members. To see this, remove progressions containing the other group's extra point, then use the earliest right endpoint in the two remaining groups. [Line bound](Erdos272/Counting/N775/OffsetLine.lean) · [Total count](Erdos272/Counting/N775/OffsetTotal.lean)
 
@@ -481,7 +489,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N775.lean` to check the public statements, the cut bands, `Value 775 = 300119` and `Value 799 = 319001`.
+Run `lake env lean tests/N764.lean` to check the public statements, the cut bands, `Value 764 = 291657` and `Value 774 = 299345`.
+
+Run `lake env lean tests/N775.lean` to check the previous range, the cut bands, `Value 775 = 300119` and `Value 799 = 319001`.
 
 Run `lake env lean tests/N800.lean` to check the previous range, the cut bands, `Value 800 = 319800` and `Value 849 = 360189`.
 
