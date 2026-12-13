@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 950`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 900`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `950 ≤ N ≤ 999` and invokes the [previous result](Erdos272/Global/N1000/Global1000.lean) for all larger grounds. [Current assembly](Erdos272/Global/N950/Global950.lean)
+The current proof covers `900 ≤ N ≤ 949` and invokes the [previous result](Erdos272/Global/N950/Global950.lean) for all larger grounds. [Current assembly](Erdos272/Global/N900/Global900.lean)
+
+Fix two points shared by several sets. Where a progression through the points stops extending at a finer step, count only the available sites on that side. Summing both sides uses the entire exterior length once. This gives a smaller charge for the points outside a maximum progression. [Sites](Erdos272/Counting/N900/ReachSites.lean) · [Counting](Erdos272/Counting/N900/ReachMass.lean) · [Uniform bound](Erdos272/Arithmetic/N900/ReachUniform.lean) · [Cut bounds](Erdos272/Certificates/N900/ReachBands.lean)
+
+For a common point `c`, count pairs of divisors for which neither divides the other. For `d = 2` and `d = 3`, suppose some progression through `c` has step divisible by `d`. Every member of step `d` must then lie in the residue class of `c` modulo `d`. If no such rooted progression exists, remove all multiples of `d` from the exterior count of rooted progressions. The resulting size bounds force each progression missing `c` to be an interval of more than `0.572N` elements. [Divisor pairs](Erdos272/Counting/N900/ReachMoment.lean) · [Residues](Erdos272/Retention/N900/ReachHead.lean) · [Exterior](Erdos272/Retention/N900/ReachExterior.lean) · [Size bounds](Erdos272/Retention/N900/ReachAxes.lean) · [Recovery](Erdos272/Retention/N900/ReachCommon.lean)
+
+## The window from 950 to 999
+
+This proof covers `950 ≤ N ≤ 999` and invokes the [previous result](Erdos272/Global/N1000/Global1000.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N950/Global950.lean)
 
 Two progressions of the same step that meet outside an interval have nested intersections with it. Hence the overlap outside the interval and the sites lost inside it can be bounded jointly. The area estimate for the unit-step intervals also counts a guaranteed contribution at every unused endpoint site. These bounds give an improved charge for points outside a maximum progression. [Overlap](Erdos272/Counting/N950/MarginJoint.lean) · [Area](Erdos272/Counting/N950/MarginArea.lean) · [Summation](Erdos272/Counting/N950/MarginCredit.lean) · [Combination](Erdos272/Certificates/N950/MarginBands.lean)
 
@@ -447,7 +455,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N950.lean` to check the public statements, the cut bands, `Value 950 = 451013` and `Value 999 = 498751`.
+Run `lake env lean tests/N900.lean` to check the public statements, the cut bands, `Value 900 = 404775` and `Value 949 = 450064`.
+
+Run `lake env lean tests/N950.lean` to check the previous range, the cut bands, `Value 950 = 451013` and `Value 999 = 498751`.
 
 Run `lake env lean tests/N1000.lean` to check the previous range, the cut bands, `Value 1000 = 499750` and `Value 1049 = 549939`.
 
