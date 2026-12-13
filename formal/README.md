@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1120`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 1095`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `1120 ≤ N ≤ 1159` and invokes the [previous result](Erdos272/Global/N1160/Global1160.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1120/Global1120.lean)
+The current proof covers `1095 ≤ N ≤ 1119` and invokes the [previous result](Erdos272/Global/N1120/Global1120.lean) for all larger grounds. [Current assembly](Erdos272/Global/N1095/Global1095.lean)
+
+Let `V` be a smallest member with at least two points. When the root belongs to `V`, deleting it reduces the transversal available to members missing the root. Otherwise `V` itself bounds the number of members through the root. Use the lower endpoint of the size interval of `V` to bound how much the short members can cost. These estimates cover `19 ≤ m ≤ 22`. [Counting](Erdos272/Certificates/N1095/CrossPrice.lean) · [Cut proof](Erdos272/Certificates/N1095/CrossBands.lean) · [Case m = 21](Erdos272/Arithmetic/N1095/CoreCross.lean)
+
+For a common root, symmetry of the coprime rectangle reduces the middle count to a triangle. After completing the square, the remaining error is strictly less than one. Integrality gives a second bound on the contribution of each step. Summing the better bound at each step shows that every member missing the root has more than `0.606N` points. [Triangle bound](Erdos272/Counting/N1095/CrossTriangle.lean) · [Summation](Erdos272/Arithmetic/N1095/CrossMoment.lean) · [Density](Erdos272/Retention/N1095/CrossAxes.lean)
+
+## The window from 1120 to 1159
+
+This proof covers `1120 ≤ N ≤ 1159` and invokes the [previous result](Erdos272/Global/N1160/Global1160.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N1120/Global1120.lean)
 
 At the first empty-kernel cut, keep track of the smallest member and the cutoff at which the short members cease to have a second common point. The two parameters bound the number of members and the remaining cost of short sets at the same time. This gives a sharper estimate for `18 ≤ m ≤ 25`. [Counting](Erdos272/Certificates/N1120/JointPrice.lean) · [Cut proof](Erdos272/Certificates/N1120/JointBands.lean) · [Case m = 21](Erdos272/Arithmetic/N1120/CoreJoint.lean)
 
@@ -415,7 +423,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N1120.lean` to check the public statements, the cut bands, `Value 1120 = 626920` and `Value 1159 = 671351`.
+Run `lake env lean tests/N1095.lean` to check the public statements, the cut bands, `Value 1095 = 599239` and `Value 1119 = 625801`.
+
+Run `lake env lean tests/N1120.lean` to check the previous range, the cut bands, `Value 1120 = 626920` and `Value 1159 = 671351`.
 
 Run `lake env lean tests/N1160.lean` to check the previous range, the cut bands, `Value 1160 = 672510` and `Value 1199 = 718501`.
 
