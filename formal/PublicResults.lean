@@ -7,14 +7,14 @@ public import Mathlib.Data.Int.Basic
 public import Mathlib.Algebra.Divisibility.Basic
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Data.Nat.Choose.Basic
-public import Erdos272.Global.N1460.Global1460
+public import Erdos272.Global.N1420.Global1420
 
 @[expose] public section
 
 /-! # JSP-000233 / Erdos #272: the formalized large-N result
 
 All objects in the statements are defined below using only Lean/Mathlib.
-Proofs reuse the project modules. For every N >= 1460,
+Proofs reuse the project modules. For every N >= 1420,
 `exact_value` proves `Value N = N.choose 2 + 1 + (N - 1) / 4`.
 The universal upper bound and an attaining optimal family are also proved;
 the lower bound holds for every positive N.
@@ -62,19 +62,19 @@ theorem lower_bound (N : ℕ) (hN : 1≤N) : B N≤Value N :=
   ExtremalValue45.actual_lower_bound N hN
 
 theorem upper_bound {N : ℕ} {F : Finset (Finset ℤ)}
-    (hN : 1460≤N) (hF : Legal (Ground N) F) : F.card≤B N :=
-  RectangleWindow.upper_bound hN hF
+    (hN : 1420≤N) (hF : Legal (Ground N) F) : F.card≤B N :=
+  FusionWindow.upper_bound hN hF
 
-theorem exact_value (N : ℕ) (hN : 1460≤N) : Value N=B N :=
-  RectangleWindow.exact_value N hN
+theorem exact_value (N : ℕ) (hN : 1420≤N) : Value N=B N :=
+  FusionWindow.exact_value N hN
 
-theorem optimal_family (N : ℕ) (hN : 1460≤N) :
+theorem optimal_family (N : ℕ) (hN : 1420≤N) :
     ∃F:Finset (Finset ℤ),Legal (Ground N) F ∧ F.card=B N ∧
       ∀G:Finset (Finset ℤ),Legal (Ground N) G→G.card≤F.card :=
-  RectangleWindow.optimal_family N hN
+  FusionWindow.optimal_family N hN
 
 /-- The exact-value statement in the form used by the accompanying paper. -/
-theorem paper_exact_value (N : ℕ) (hN : 1460≤N) : Value N=B N :=
+theorem paper_exact_value (N : ℕ) (hN : 1420≤N) : Value N=B N :=
   exact_value N hN
 
 #check @lower_bound
