@@ -17,12 +17,12 @@
 \newcommand{\D}{\mathcal D}
 \newcommand{\A}{\mathcal A}
 \newcommand{\Hh}{\mathcal H}
-\newcommand{\repo}{\url{https://github.com/lixiang90/Erdos272/tree/dev}}
+\newcommand{\repo}{\url{https://github.com/lixiang90/Erdos272/tree/main}}
 \newcommand{\code}[1]{{\small\nolinkurl{#1}}}
 \setlength{\emergencystretch}{2em}
 \title{The exact maximum in Erd\H{o}s problem 272\protect\\for sufficiently large ground sets}
 \author{Li Xiang\thanks{Project and complete proof sources: \repo.}}
-\date{9 November 2026}
+\date{9 November 2026 \quad (revised 14 December 2026)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -31,19 +31,18 @@ $\{1,\ldots,N\}$ whose intersections of distinct members are nonempty
 arithmetic progressions. We give a computer-assisted proof that
 \[
  v(N)=\binom N2+1+\left\lfloor\frac{N-1}{4}\right\rfloor
- \qquad(N\ge 19227).
+ \qquad(N\ge 736).
 \]
-The lower bound is Szab\'o's construction. For the upper bound we delete
-large nonprogressions, obtain a common point for the remaining
-nonprogressions, and force all members avoiding that point to be long
-intervals. Their common interval then pays for the deleted members.
-We give the explicit numerical estimates and the precise interfaces of
-the formally proved counting lemmas. For the finite-window argument we
-combine a source from a longest AP with a totient source, use a zero-cost
-initial potential layer, and perform two symbolic recovery preparations.
-The accompanying Lean 4.35.0 development supplies the complete structural
-proofs and finite certificates and forms part of the proof. The remaining
-finite range below 19227 is open in this development.
+Szab\'o's construction gives the lower bound for every positive $N$.
+For the upper bound we separate large nonprogressions from the family.
+If the remaining nonprogressions share a point, we bound the members
+that avoid it and then restore the deleted members. Otherwise we use
+the first size at which the common intersection becomes empty.
+In the range $736\le N<750$, we strengthen the count of triples
+that belong to only one member by considering pairs of points outside
+a longest progression. The accompanying Lean 4.35.0 development supplies
+the structural proofs and finite certificates. The upper bound for the
+full range $1\le N<736$ remains to be proved.
 \end{abstract}
 
 \section{Statement and scope}
@@ -59,7 +58,7 @@ The members themselves need not be APs. Set
 The maximum exists because its domain is finite.
 
 \begin{theorem}\label{thm:main}
-For every integer $N\ge19227$, $v(N)=B(N)$. For every $N\ge1$,
+For every integer $N\ge736$, $v(N)=B(N)$. For every $N\ge1$,
 there is a legal family of size $B(N)$.
 \end{theorem}
 
@@ -75,10 +74,8 @@ has a common point.
 
 The theorem is \emph{computer-assisted}: the finite-set counting lemmas
 specified below have complete proofs in the companion Lean source, which
-forms an electronic supplement to this paper. The paper supplies their
-mathematical interfaces and the full numerical and logical assembly.
-It does not replace those source proofs by an assertion that a numerical
-search succeeded. Section~\ref{sec:verification} gives direct paths and
+forms an electronic supplement to this paper. The paper explains the mathematical interfaces, the numerical
+estimates in representative windows, and how the proofs fit together. Section~\ref{sec:verification} gives direct paths and
 reproduction commands.
 
 \section{The matching construction}
@@ -322,10 +319,11 @@ $|\F|=|\Hh|\le B(N)$, a contradiction.
 \end{proof}
 
 \section{The finite-window certificates}\label{sec:finite}
-The finite part of the argument uses deletion parameter 12. Its source
-and recovery lemmas apply to the same actual legal family throughout.
-We give the certificate interfaces and the choices at the lower end of
-the range $N\ge200000$. All their finite proof data are included in the source.
+For the finite part of the argument we delete the crooked members $S$
+with $12|S|>N$. The counting and recovery lemmas apply to the same legal
+family throughout. We first illustrate the method for the windows
+starting at $N=200000$, then describe the argument at the new lower
+endpoint. The Lean supplement contains the certificates for all windows.
 
 For a member $S$, let $s=|S|$, let $a$ be the largest cardinality of an AP
 contained in $S$, and put $e=s-a$. Let $\operatorname{Pool}(S)$ be the
@@ -416,23 +414,72 @@ their full fringe cost. The tightest leading coefficient has positive
 slack $1/240$. The exact original-family restoration is
 \code{Retention/N200000/Restore200000.lean}.
 
+\subsection*{The window from 736 to 749}
+The upper bound for $N\ge750$ is the theorem
+\code{SpanWindow.upper_bound} in \code{Global/N750/Global750.lean}.
+Assume now that $736\le N<750$ and that a legal family $\F$ has
+more than $B(N)$ members. Let
+\[
+ \mathcal C=\{S\in\F:S\text{ is crooked and }12|S|\le N\}.
+\]
+We distinguish two cases.
+
+\paragraph{A common point.}
+Suppose that some $c\in[N]$ belongs to every member of $\mathcal C$.
+The preparation in \code{Retention/N736/TwoMarksStart.lean} either
+gives the required upper bound directly or produces an oriented family
+with the same cardinality. In the latter case, the estimates in
+\code{Retention/N736/TwoMarksAxes.lean} give
+$1000|S|>577N$ for every member $S$ avoiding the oriented root.
+They also force every AP avoiding that root in the family to have
+step one. The resulting intervals provide the endpoint bounds used in
+\code{Retention/N736/TwoMarksCommon.lean}. Its theorem
+\code{TwoMarksWindow.common_upper} restores the deleted members
+and gives $|\F|\le B(N)$.
+
+\paragraph{No common point.}
+Let $m$ be the least size such that the members of $\mathcal C$ of
+size at most $m$ have empty intersection. By minimality, some point
+belongs to every member of $\mathcal C$ of size less than $m$ and is
+missed by a member of size exactly $m$. This gives the cut used in
+the finite certificates.
+
+Here is one estimate that strengthens the cut argument. Fix a longest
+AP $P$ in a member $S$ and write $a=|P|$ and $e=|S\setminus P|$.
+For $12\le a\le15$ the improved bound is
+\[
+ |\operatorname{Pool}(S)|\ \ge\ e\,u_a+2\binom e2,
+ \qquad (u_{12},u_{13},u_{14},u_{15})=(41,43,55,60).
+\]
+The first term counts triples with one point outside $P$. For each
+pair $x,y$ outside $P$, the divisibility and length estimates in
+\code{Core/N736/TwoMarksTriples.lean} give at least two points $z\in P$
+for which no AP contained in $S$ contains $x,y,z$. The triple determines
+its exterior pair, so the contributions of different pairs are disjoint.
+They are also disjoint from the first count. This is the argument of
+\code{TwoMarksSieve.source} in \code{Core/N736/TwoMarksSource.lean}.
+A second member containing such a triple would intersect $S$ in an AP
+containing it, a contradiction.
+
+The certificates cover $m\le8$, each $m$ from $9$ to $29$,
+the two ranges $30\le m\le39$ and $40\le m\le48$, and $m\ge49$.
+Each gives $|\F|\le B(N)$ for the original family.
+
 \begin{lemma}[Finite-window certificate]\label{lem:finite}
-If $19227\le N<2^{49}$ and $\F$ is legal, then $|\F|\le B(N)$.
+If $736\le N<2^{49}$ and $\F$ is legal, then $|\F|\le B(N)$.
 \end{lemma}
 \begin{proof}[Computer-assisted proof]
-The lower-end windows just described are assembled with the remaining
-source, common-root, and recovery windows in
-\code{Global/N19227/Global19227.lean}, declaration
-\code{actual_original_upper_bound}. Its only hypotheses are
-$19227\le N$ and legality of the original family. The arithmetic data
-and every required structural lemma are in its direct import closure.
-The files use the physical directory paths and are checked with the
-pinned Lean and mathlib versions as specified below.
+The theorem \code{TwoMarksWindow.upper_bound} in
+\code{Global/N736/Global736.lean} combines the two cases above for
+$736\le N<750$ and invokes \code{SpanWindow.upper_bound} for $N\ge750$.
+The only hypotheses are $736\le N$ and legality of the original family.
+The imported modules contain the counting arguments and the arithmetic
+certificates for the successive windows.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 For $N\ge2^{49}$ apply Proposition~\ref{prop:tail}. For
-$19227\le N<2^{49}$, Lemma~\ref{lem:finite} gives the upper bound,
+$736\le N<2^{49}$, Lemma~\ref{lem:finite} gives the upper bound,
 and Proposition~\ref{prop:lower} gives an attaining family. The same
 construction proves the assertion for every positive $N$.
 \end{proof}
@@ -452,7 +499,7 @@ Theorem~\ref{thm:main} is checked by
 \code{PublicResults.upper_bound} gives the universal original-family
 upper bound and \code{PublicResults.optimal_family} supplies an attaining
 family, all in namespace \code{JSP233}. Their numerical hypothesis is
-$19227\le N$. The construction entry
+$736\le N$. The construction entry
 \code{PublicResults.lower_bound} assumes only $1\le N$.
 
 The development is pinned to Lean 4.35.0 and mathlib's matching stable
@@ -462,8 +509,11 @@ checkout with the specified Lean toolchain, run
 cd formal
 lake exe cache get
 lake build
+lake env lean PublicResults.lean
+lake env lean tests/N736.lean
 \end{verbatim}
 The public entry prints the theorem types and their axiom dependencies.
+The last command also checks $v(736)=270664$ and $v(749)=280314$.
 The proofs use only \code{propext}, \code{Classical.choice}, and
 \code{Quot.sound}; finite certificates are checked by Lean's kernel.
 A full build can require substantial time and memory. With limited

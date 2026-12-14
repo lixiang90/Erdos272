@@ -33,7 +33,7 @@ The following table gives the individual results, their ranges, and the correspo
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 18,491 additional ground sizes. The latest proof adds the 14 integers from 736 through 749. It counts triples with two points outside a longest progression and sharpens the estimates on both sides of a common point. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf), its [LaTeX source](paper/erdos272.tex), and the [Lean proof](formal/PublicResults.lean) give the same exact value for every `N ≥ 736`. The proof for `736 ≤ N ≤ 749` counts triples with two points outside a longest progression and sharpens the estimates on both sides of a common point. The [formal proof guide](formal/README.md) explains how this range joins the proof for `N ≥ 750`.
 
 The remaining finite range is `1 ≤ N < 736`.
 
@@ -110,7 +110,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 Install [elan](https://github.com/leanprover/elan) and run the following commands.
 
 ```sh
-git clone --branch dev https://github.com/lixiang90/Erdos272.git
+git clone --branch main https://github.com/lixiang90/Erdos272.git
 cd Erdos272/formal
 lake exe cache get
 lake build
