@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge750$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge736$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge750$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge736$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 750` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 750` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 750` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 736` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 736` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 736` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 18,477 additional ground sizes. The latest proof adds the 14 integers from 750 through 763. It uses the spacing of progressions across an interval and counts long progressions separately. [Formal proof guide](formal/README.md)
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) present the computer-assisted result for `N ≥ 19227`. The dev branch covers 18,491 additional ground sizes. The latest proof adds the 14 integers from 736 through 749. It counts triples with two points outside a longest progression and sharpens the estimates on both sides of a common point. [Formal proof guide](formal/README.md)
 
-The remaining finite range is `1 ≤ N < 750`.
+The remaining finite range is `1 ≤ N < 736`.
 
 ## Dated formalization milestones
 
@@ -72,6 +72,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-14 | `N ≥ 775` | Lattice lines and a shared allowance for each short step, checked on Lean and mathlib 4.35.0 |
 | 2026-12-14 | `N ≥ 764` | Shorter endpoint counts and a width-dependent error term, checked on Lean and mathlib 4.35.0 |
 | 2026-12-14 | `N ≥ 750` | One-sided exterior counts and a length bound for the larger steps, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 736` | Triples with two exterior points and bounds on both sides of a common point, checked on Lean and mathlib 4.35.0 |
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
 | 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 | 2026-12-04 | `N ≥ 18979` | Rooted packing for short members and endpoint certificates for the first sparse cut, checked on Lean and mathlib 4.35.0 |
@@ -137,7 +138,8 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N750/                   Exterior counts, length bounds and the current assembly
+    */N736/                   Triples with two exterior points and the current assembly
+    */N750/                   Exterior counts and length bounds
     */N764/                   Interval endpoints and width
     */N775/                   Lattice lines and short steps
     */N800/                   Private pairs and step weights

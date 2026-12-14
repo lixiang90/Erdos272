@@ -1,10 +1,18 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 750`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `750 ≤ N ≤ 763` and invokes the [previous result](Erdos272/Global/N764/Global764.lean) for all larger grounds. [Current assembly](Erdos272/Global/N750/Global750.lean)
+The current proof covers `736 ≤ N ≤ 749` and invokes the [previous result](Erdos272/Global/N750/Global750.lean) for all larger grounds. [Current assembly](Erdos272/Global/N736/Global736.lean)
+
+Let `P` be a longest arithmetic progression in a member `S` and write `e` for the number of points of `S` outside `P`. When `12 ≤ |P| ≤ 15`, each pair of exterior points forms at least two triples with points of `P` that no progression in `S` contains. This adds `e(e−1)` triples to the count with one exterior point. The proof uses prime factors of the distance between the exterior points and a bound on the length of a progression through both of them. [Divisibility](Erdos272/Core/N736/TwoMarksFactors.lean) · [Length estimate](Erdos272/Core/N736/TwoMarksGeometry.lean) · [Triple count](Erdos272/Core/N736/TwoMarksSource.lean)
+
+For members sharing a point, the proof keeps the dependence on the lengths to its left and right in the harmonic sum. It also treats short gaps on the two sides separately before raising the minimum size of a member that avoids the point. [Harmonic estimate](Erdos272/Retention/N736/TwoMarksPrepare.lean) · [Divisor estimate](Erdos272/Arithmetic/N736/TwoMarksDivisor.lean) · [Density bounds](Erdos272/Retention/N736/TwoMarksAxes.lean) · [Recovery](Erdos272/Retention/N736/TwoMarksCommon.lean)
+
+## The window from 750 to 763
+
+This proof covers `750 ≤ N ≤ 763` and invokes the [previous result](Erdos272/Global/N764/Global764.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N750/Global750.lean)
 
 Consider a progression of step `d` and an interval of width at least `(k+2)d`. If the progression has points on both sides, it contains at least `k+2` points inside the interval. A marked point limits that intersection to `k+1`, so the exterior points all lie on one side. A quadratic estimate covers the narrower intervals. [One-sided bound](Erdos272/Counting/N750/SpanZone.lean) · [Area estimate](Erdos272/Counting/N750/SpanArea.lean)
 
@@ -497,7 +505,9 @@ lake env python check_public.py --memory 4096
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
 
-Run `lake env lean tests/N750.lean` to check the public statements, the cut bands, `Value 750 = 281063` and `Value 763 = 290894`.
+Run `lake env lean tests/N736.lean` to check the public statements, the cut bands, `Value 736 = 270664` and `Value 749 = 280314`.
+
+Run `lake env lean tests/N750.lean` to check the previous range, the cut bands, `Value 750 = 281063` and `Value 763 = 290894`.
 
 Run `lake env lean tests/N764.lean` to check the previous range, the cut bands, `Value 764 = 291657` and `Value 774 = 299345`.
 
