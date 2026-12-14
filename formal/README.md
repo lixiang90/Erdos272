@@ -1,10 +1,28 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family, and exact-value statement in the form used by the paper hold for every `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family and the equivalent statement `paper_exact_value` hold for every `N ≥ 712`. The accompanying paper covers `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
 ## The final assembly and the first finite window
 
-The current proof covers `736 ≤ N ≤ 749` and invokes the [previous result](Erdos272/Global/N750/Global750.lean) for all larger grounds. [Current assembly](Erdos272/Global/N736/Global736.lean)
+[Global712.lean](Erdos272/Global/N712/Global712.lean) handles `712 ≤ N ≤ 723` and invokes the [proof from 724 onward](Erdos272/Global/N724/Global724.lean) for larger grounds. The proof separates two cases according to whether the retained members that are not progressions share a point.
+
+**Counting triples at the first empty intersection.** Fix a longest progression `P` in a member `S`. A triple that lies in no progression contained in `S` cannot belong to a second member. Otherwise the intersection would be such a progression. When an exterior point lies on the same lattice as `P`, the missing site just beyond the endpoint rules out many triples. [Missing site](Erdos272/Core/N712/GapCoreNear.lean) · [Pair count](Erdos272/Core/N712/GapCoreCount.lean)
+
+For example, suppose `P` has length 13 and `S` has four exterior points. The target is 50 triples per exterior point, each with two points of `P`. Only at distance six steps from an endpoint can the estimate drop to 49. In that case a point four steps from the same endpoint is present and accounts for at least 53. This gives at least `53 + 3 × 49 = 200` triples even if all three other estimates fall short. The six pairs of exterior points add at least 12 more, raising the previous bound from 184 to 212. [Compensation](Erdos272/Core/N712/GapCoreRate.lean) · [Combined bound](Erdos272/Core/N712/GapCoreFloor.lean) · [Cut at 17](Erdos272/Arithmetic/N712/EdgeGapCore.lean)
+
+**Recovering the family at a common point.** Keeping the full correction `60 − (5/2)(L − c)` in the endpoint inequality gives `N − c ≥ 350`. Counting long progressions that avoid the common point together with omitted members allows an earlier reduction in the maximum step. Twelve successive estimates show that each member avoiding the common point has size greater than `0.579N`. [Endpoint inequality](Erdos272/Retention/N712/GapCoreProfile.lean) · [Step sums](Erdos272/Counting/N712/GapCoreMoment.lean) · [Density estimates](Erdos272/Retention/N712/GapCoreAxes.lean) · [Recovery](Erdos272/Retention/N712/GapCoreCommon.lean)
+
+## The window from 724 to 735
+
+[Global724.lean](Erdos272/Global/N724/Global724.lean) handles `724 ≤ N ≤ 735` and invokes the [proof from 736 onward](Erdos272/Global/N736/Global736.lean) for larger grounds.
+
+For members containing two fixed points at distance `g`, the total space beyond the two endpoints is at most `734 − g`. Parity of a greatest common divisor distinguishes the exterior sites charged to steps of two or three times a divisor of `g`. Only six distances need a surcharge. Assigning each member to the first point it meets in a transversal of size at most `u` gives the bound `u(N + 41) + 374` for the sum of defects truncated at five. [Distinct sites](Erdos272/Counting/N724/FlankDisjoint.lean) · [Six distances](Erdos272/Counting/N724/FlankUniform.lean) · [Transversal estimate](Erdos272/Counting/N724/FlankTariff.lean)
+
+In the common-point case, the proof keeps both endpoint lengths in the estimate for short progressions. It also bounds the intersection of all members that avoid the common point by the size of the smallest such member. Combining these two savings yields a lower bound of `0.578N` for the size of each such member. [Short progressions](Erdos272/Counting/N724/FlankObstruction.lean) · [Quadratic estimate](Erdos272/Arithmetic/N724/FlankSquare.lean) · [Recovery](Erdos272/Retention/N724/FlankCommon.lean)
+
+## The window from 736 to 749
+
+This proof covers `736 ≤ N ≤ 749` and invokes the [previous result](Erdos272/Global/N750/Global750.lean) for all larger grounds. [Assembly for this range](Erdos272/Global/N736/Global736.lean)
 
 Let `P` be a longest arithmetic progression in a member `S` and write `e` for the number of points of `S` outside `P`. When `12 ≤ |P| ≤ 15`, each pair of exterior points forms at least two triples with points of `P` that no progression in `S` contains. This adds `e(e−1)` triples to the count with one exterior point. The proof uses prime factors of the distance between the exterior points and a bound on the length of a progression through both of them. [Divisibility](Erdos272/Core/N736/TwoMarksFactors.lean) · [Length estimate](Erdos272/Core/N736/TwoMarksGeometry.lean) · [Triple count](Erdos272/Core/N736/TwoMarksSource.lean)
 
@@ -504,6 +522,10 @@ lake env python check_public.py --memory 4096
 ```
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
+
+Run `lake env lean tests/N712.lean` to check the public statements, the triple count of 212, the cut bounds and the exact values at 712, 713, 723 and 724.
+
+Run `lake env lean tests/N724.lean` to check the preceding range, including `Value 724 = 261907` and `Value 735 = 269929`.
 
 Run `lake env lean tests/N736.lean` to check the public statements, the cut bands, `Value 736 = 270664` and `Value 749 = 280314`.
 

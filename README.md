@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge736$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge712$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge736$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge712$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 736` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 736` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 736` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 712` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 712` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 712` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf), its [LaTeX source](paper/erdos272.tex), and the [Lean proof](formal/PublicResults.lean) give the same exact value for every `N ≥ 736`. The proof for `736 ≤ N ≤ 749` counts triples with two points outside a longest progression and sharpens the estimates on both sides of a common point. The [formal proof guide](formal/README.md) explains how this range joins the proof for `N ≥ 750`.
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) prove the result for `N ≥ 736`. The Lean proof on `dev` also covers the 24 integers from 712 through 735. It counts exterior sites on both sides of two fixed points and uses a missing site next to a longest progression to bound the number of triples unique to a member. The [formal proof guide](formal/README.md) explains both extensions.
 
-The remaining finite range is `1 ≤ N < 736`.
+The remaining finite range is `1 ≤ N < 712`.
 
 ## Dated formalization milestones
 
@@ -73,6 +73,8 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-14 | `N ≥ 764` | Shorter endpoint counts and a width-dependent error term, checked on Lean and mathlib 4.35.0 |
 | 2026-12-14 | `N ≥ 750` | One-sided exterior counts and a length bound for the larger steps, checked on Lean and mathlib 4.35.0 |
 | 2026-12-14 | `N ≥ 736` | Triples with two exterior points and bounds on both sides of a common point, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 724` | Distinct exterior sites for two fixed points and a sharper estimate for short progressions, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 712` | Triple counts from missing lattice sites and an endpoint correction at a common point, checked on Lean and mathlib 4.35.0 |
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
 | 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 | 2026-12-04 | `N ≥ 18979` | Rooted packing for short members and endpoint certificates for the first sparse cut, checked on Lean and mathlib 4.35.0 |
@@ -110,7 +112,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 Install [elan](https://github.com/leanprover/elan) and run the following commands.
 
 ```sh
-git clone --branch main https://github.com/lixiang90/Erdos272.git
+git clone --branch dev https://github.com/lixiang90/Erdos272.git
 cd Erdos272/formal
 lake exe cache get
 lake build
@@ -138,7 +140,9 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N736/                   Triples with two exterior points and the current assembly
+    */N712/                   Missing lattice sites, triple counts and the current assembly
+    */N724/                   Exterior sites on both sides of two fixed points
+    */N736/                   Triples with two exterior points
     */N750/                   Exterior counts and length bounds
     */N764/                   Interval endpoints and width
     */N775/                   Lattice lines and short steps
