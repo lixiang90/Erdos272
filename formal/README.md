@@ -1,8 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family and the equivalent statement `paper_exact_value` hold for every `N ≥ 704`. The accompanying paper covers `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family and the equivalent statement `paper_exact_value` hold for every `N ≥ 699`. The accompanying paper covers `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
-## The final assembly and the window from 704 to 706
+## The final assembly and the window from 699 to 703
+
+[Global699.lean](Erdos272/Global/N699/Global699.lean) handles the five integers from 699 to 703. It uses [Global704.lean](Erdos272/Global/N704/Global704.lean) for all larger grounds.
+
+**Completing an interval class.** For a fixed step, rescale the progressions to intervals on a grid of width at most `w`. They have a common point `c`. Suppose their lengths exceed `k`. If one interval contains `[c−k,c+k]`, add every interval through `c` of length 2 through `k` for the purpose of estimating the class. Each length `j` gives `j` new intervals. Every triple they cover already lies in the original interval, so their addition leaves the triple shadow unchanged.
+
+If there is no such interval, each covered pair of endpoints straddling `c` has at least one endpoint at distance less than `k` from it. Counting these pairs and the intervals with one endpoint at `c` gives a bound of `kw` on the size of the class. See [CenterFill.lean](Erdos272/Geometry/N699/CenterFill.lean), [CenterFrame.lean](Erdos272/Geometry/N699/CenterFrame.lean) and [CenterCubic.lean](Erdos272/Arithmetic/N699/CenterCubic.lean).
+
+**Counting earlier hits.** [CenterBands.lean](Erdos272/Certificates/N699/CenterBands.lean) keeps the full degree bound. Charging a member to its first hit on a transversal of size `u` allows at most `N−i−2` members at position `i`, starting at zero. Summing gives `uN−u(u+3)/2`.
+
+At `N=699, m=17, t=14, v=15` with the smallest member containing the root, the interval estimate saves `90 × (540+349+232+139+99) = 122310`. The degree correction saves `170 × 709 = 120530`. Together they turn a deficit of 238359 into a margin of 4481.
+
+## The window from 704 to 706
 
 [Global704.lean](Erdos272/Global/N704/Global704.lean) treats 704, 705 and 706 and invokes [Global707.lean](Erdos272/Global/N707/Global707.lean) for larger grounds.
 
@@ -562,6 +574,8 @@ lake env python check_public.py --memory 4096
 ```
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
+
+Run `lake env lean tests/N699.lean` to check both savings and the exact values 244126, 244825, 245526, 246227, 246929 and 247632 at 699 through 704.
 
 Run `lake env lean tests/N704.lean` to check the public statements, the two charges at 706 and the exact values 247632, 248337, 249042 and 249748 at 704 through 707.
 
