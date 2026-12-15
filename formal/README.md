@@ -1,8 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family and the equivalent statement `paper_exact_value` hold for every `N ≥ 712`. The accompanying paper covers `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family and the equivalent statement `paper_exact_value` hold for every `N ≥ 710`. The accompanying paper covers `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
-## The final assembly and the first finite window
+## The final assembly and the window from 710 to 711
+
+[Global710.lean](Erdos272/Global/N710/Global710.lean) handles 710 and 711 together. From 712 onward it applies [Global712.lean](Erdos272/Global/N712/Global712.lean).
+
+**Counting exterior points.** For a member `S`, let `e(S)` be its size minus the length of a longest arithmetic progression in it. Suppose each member of a subfamily contains `x` and meets a set of `p` other points. For `N ≤ 720`, [ShortTariff.lean](Erdos272/Counting/N710/ShortTariff.lean) bounds the sum of `min(5, e(S))` by `p(N+41)+318`.
+
+For two fixed points at distance `g`, the lengths outside them sum to at most `719−g`. Let `q` divide `g` and put `h = g/q`. At step `2h`, when `q/2` is prime, every index coprime to `q/2` identifies an exterior site by its gcd with the gap. The remaining indices are multiples of that prime. Given reached prefix lengths `a` and `b`, their count is at most `⌊a/(q/2)⌋ + ⌊b/(q/2)⌋ ≤ ⌊(a+b)/(q/2)⌋`. [ShortRates.lean](Erdos272/Counting/N710/ShortRates.lean) proves the prefix estimate.
+
+[ShortPeaks.lean](Erdos272/Counting/N710/ShortPeaks.lean) uses the earlier bound away from five specified gaps. The positive excesses above 59 at gaps 60, 120, 168, 180 and 240 are bounded by 25, 36, 1, 15 and 14 respectively. They sum to 91. Each gap occurs at most twice from `x`. Assigning a member to the first of the `p` points it meets excludes the preceding points and saves `p(p−1)/2` in total. Since `16p − p(p−1)/2 ≤ 136`, the constant becomes `136 + 2·91 = 318`.
+
+**Recovering the family at a common point.** The [linear bound on triples](Erdos272/Retention/N710/ShortAvoiders.lean) is `56s−2666` for members of size `s ≥ 61` that are not arithmetic progressions. At weight 520 it bounds the number of omitted members by `8N`. The [endpoint estimate](Erdos272/Retention/N710/ShortAxes.lean) then gives `N−c ≥ 350` even for `N = 710`. Twelve steps increase the lower bound for the size of each member avoiding `c` from `0.085N` to `0.579N`.
+
+## The window from 712 to 723
 
 [Global712.lean](Erdos272/Global/N712/Global712.lean) handles `712 ≤ N ≤ 723` and invokes the [proof from 724 onward](Erdos272/Global/N724/Global724.lean) for larger grounds. The proof separates two cases according to whether the retained members that are not progressions share a point.
 
@@ -522,6 +534,8 @@ lake env python check_public.py --memory 4096
 ```
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
+
+Run `lake env lean tests/N710.lean` to check the public statements, the exterior estimates and the exact values 251873, 252583 and 253294 at 710, 711 and 712.
 
 Run `lake env lean tests/N712.lean` to check the public statements, the triple count of 212, the cut bounds and the exact values at 712, 713, 723 and 724.
 
