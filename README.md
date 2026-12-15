@@ -14,28 +14,28 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge707$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge704$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge707$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge704$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 707` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 707` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 707` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 704` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 704` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 704` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) prove the result for `N ≥ 736`. The Lean proof on `dev` also covers the 29 integers from 707 through 735. The latest step counts the points excluded before two successive intersections and uses a common interval to control the omitted members. See the [formal proof guide](formal/README.md) for the estimates.
+The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) prove the result for `N ≥ 736`. The Lean proof on `dev` also covers the 32 integers from 704 through 735. The latest step uses one short member twice and bounds the number of triples through a common point. See the [formal proof guide](formal/README.md) for the estimates.
 
-The remaining finite range is `1 ≤ N < 707`.
+The remaining finite range is `1 ≤ N < 704`.
 
 ## Dated formalization milestones
 
@@ -77,6 +77,7 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-14 | `N ≥ 712` | Triple counts from missing lattice sites and an endpoint correction at a common point, checked on Lean and mathlib 4.35.0 |
 | 2026-12-15 | `N ≥ 710` | Prime multiples in exterior prefixes and a linear bound on triples in omitted members, checked on Lean and mathlib 4.35.0 |
 | 2026-12-15 | `N ≥ 707` | Two successive first intersections and an earlier common interval estimate, checked on Lean and mathlib 4.35.0 |
+| 2026-12-15 | `N ≥ 704` | A shorter transversal for both classes and a bound on triples through a common point, checked on Lean and mathlib 4.35.0 |
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
 | 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 | 2026-12-04 | `N ≥ 18979` | Rooted packing for short members and endpoint certificates for the first sparse cut, checked on Lean and mathlib 4.35.0 |
@@ -144,7 +145,8 @@ formal/
     Global/                   Assembly of the universal upper bounds
     */N712/                   Missing lattice sites and triple counts
     */N710/                   Exterior prefixes
-    */N707/                   Two successive intersections and the current assembly
+    */N707/                   Two successive intersections
+    */N704/                   Triples through a common point and the current assembly
     */N724/                   Exterior sites on both sides of two fixed points
     */N736/                   Triples with two exterior points
     */N750/                   Exterior counts and length bounds

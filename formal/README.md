@@ -1,8 +1,20 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family and the equivalent statement `paper_exact_value` hold for every `N ≥ 707`. The accompanying paper covers `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family and the equivalent statement `paper_exact_value` hold for every `N ≥ 704`. The accompanying paper covers `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
-## The final assembly and the window from 707 to 709
+## The final assembly and the window from 704 to 706
+
+[Global704.lean](Erdos272/Global/N704/Global704.lean) treats 704, 705 and 706 and invokes [Global707.lean](Erdos272/Global/N707/Global707.lean) for larger grounds.
+
+**A shorter transversal.** Let a member `V` miss a point `c` and have size at most `v−1`. In the crossing case, for every point of `V` there is a member through `c` of size at most `v` missing that point. After removing `c`, each such member still meets `V`. [OutsideHit.lean](Erdos272/Counting/N704/OutsideHit.lean) uses `V` to bound the members through `c`, then uses the proper overlap for the members missing `c`. The combined multiplier is at most `(v−1)²+1`. At `N=706, m=18, t=16, v=17` this lowers the charge from 199171 to 197633 when the smallest member misses `c`.
+
+**Triples through a point.** Suppose more than `N` members of size at most `b` miss `c` and are not arithmetic progressions. At most one point belongs to all these members, by the two-point capacity bound. Fix one such member `T`. Each triple through `c` meets `T` at some `x`. Apart from the possible common point, choose another such member missing `x`. It must contain the last point of the triple. [OutsideTriples.lean](Erdos272/Counting/N704/OutsideTriples.lean) therefore gives at most `N+b²` triples through `c`.
+
+[OutsideAvoiders.lean](Erdos272/Retention/N704/OutsideAvoiders.lean) uses this estimate with `b=s+2`, where `s` is the minimum size among the omitted members. If too few members have size at most `s+2` and more than `8N` are omitted, at least `7N` members each supply an extra 112 intrinsic triples. Both cases yield the required bound of `8N` on the number omitted.
+
+**Finite sum.** [OutsideTailBound.lean](Erdos272/Counting/N704/OutsideTailBound.lean) evaluates the terms from 2 to 8 exactly and uses an integral estimate up to the actual ground size. This bounds the sum of inverse squares from 2 through `N` by 0.6437 for `8 ≤ N ≤ 706`.
+
+## The window from 707 to 709
 
 [Global707.lean](Erdos272/Global/N707/Global707.lean) proves the bound on these three grounds and applies [Global710.lean](Erdos272/Global/N710/Global710.lean) for every larger one.
 
@@ -550,6 +562,8 @@ lake env python check_public.py --memory 4096
 ```
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
+
+Run `lake env lean tests/N704.lean` to check the public statements, the two charges at 706 and the exact values 247632, 248337, 249042 and 249748 at 704 through 707.
 
 Run `lake env lean tests/N707.lean` to check the public statements, both intersection estimates and the exact values 249748, 250455, 251164 and 251873 at 707 through 710.
 
