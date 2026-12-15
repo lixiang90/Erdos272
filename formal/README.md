@@ -1,8 +1,24 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family and the equivalent statement `paper_exact_value` hold for every `N ≥ 710`. The accompanying paper covers `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family and the equivalent statement `paper_exact_value` hold for every `N ≥ 707`. The accompanying paper covers `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
 
-## The final assembly and the window from 710 to 711
+## The final assembly and the window from 707 to 709
+
+[Global707.lean](Erdos272/Global/N707/Global707.lean) proves the bound on these three grounds and applies [Global710.lean](Erdos272/Global/N710/Global710.lean) for every larger one.
+
+**Two successive first intersections.** Order a transversal of size `p` and assign each member to the first point `x` it meets. Suppose the members assigned to `x` also meet a second transversal of at most `u` points that omits `x`. They already avoid the set `X` of points preceding `x`. Remove `X` from the second transversal before assigning the second intersection. The two sets of excluded points are now disjoint.
+
+Write `e(S)` for the size of a member minus the length of its longest arithmetic progression. For `N ≤ 720`, [PrefixMass.lean](Erdos272/Counting/N707/PrefixMass.lean) bounds the sum of `min(5, e(S))` in the group of `x` by `u(N+41−|X|)+318`. Adding over the first transversal gives
+
+    p·(u·(N+41)+318) − u·p(p−1)/2.
+
+[PrefixCost.lean](Erdos272/Counting/N707/PrefixCost.lean) derives the corresponding bounds when the transversals overlap or a common point must first be removed. [PrefixBands.lean](Erdos272/Certificates/N707/PrefixBands.lean) uses this deduction in the three cases `(16,17)`, `(17,17)` and `(18,18)`.
+
+**A common point in the retained family.** Each member containing the common point that is not an arithmetic progression accounts for at least one intrinsic triple. [PrefixAvoiders.lean](Erdos272/Retention/N707/PrefixAvoiders.lean) uses this extra term to lower the coefficient on these members from 520 to 519. [PrefixEnd.lean](Erdos272/Retention/N707/PrefixEnd.lean) needs only 340 positions to the right of the common point.
+
+Once every omitted member has size above `0.57N`, every two meet in a progression of size at least `0.14N`. Set `k = ⌈0.543N⌉`. [PrefixKernel.lean](Erdos272/Counting/N707/PrefixKernel.lean) shows that each omitted member with longest progression shorter than `k` accounts for at least `N²` private triples. There are at most `N/6` of these members. The others share a central interval and number at most `2N−2k`. Their combined bound of `1.09N` suffices for [PrefixAxes.lean](Erdos272/Retention/N707/PrefixAxes.lean) to reach density `0.579`.
+
+## The window from 710 to 711
 
 [Global710.lean](Erdos272/Global/N710/Global710.lean) handles 710 and 711 together. From 712 onward it applies [Global712.lean](Erdos272/Global/N712/Global712.lean).
 
@@ -534,6 +550,8 @@ lake env python check_public.py --memory 4096
 ```
 
 The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
+
+Run `lake env lean tests/N707.lean` to check the public statements, both intersection estimates and the exact values 249748, 250455, 251164 and 251873 at 707 through 710.
 
 Run `lake env lean tests/N710.lean` to check the public statements, the exterior estimates and the exact values 251873, 252583 and 253294 at 710, 711 and 712.
 
