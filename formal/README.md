@@ -1,8 +1,48 @@
 # Reading the formal proof
 
-Start with [PublicResults.lean](PublicResults.lean). It contains all six definitions of the original extremal problem and five public results. The upper bound, exact value, optimal family and the equivalent statement `paper_exact_value` hold for every `N ≥ 699`. The accompanying paper covers `N ≥ 736`. The construction holds for every positive `N`. The problem is about intersections of distinct members, and `IsAP` requires a nonempty set.
+Start with [PublicResults.lean](PublicResults.lean). It defines the ground set, nonempty arithmetic progressions, legal families, the proposed bound, all legal families and their maximum size. Only the intersections of **distinct** members must be progressions. The four results `upper_bound`, `exact_value`, `optimal_family` and `paper_exact_value` assume `290 ≤ N`. The construction `lower_bound` holds for every positive `N`.
 
-## The final assembly and the window from 699 to 703
+## The extension to 290
+
+[Global290.lean](Erdos272/Global/N290/Global290.lean) proves `JSP233.GradeWindow.upper_bound` for the original family. Section 6 of the [paper](../paper/erdos272.pdf) follows this argument. The proof assumes neither a common point nor any smaller instance of the conjecture. The public definitions are definitionally equal to the internal ones.
+
+| Ground sizes | Main proof | What to check |
+|---|---|---|
+| 290–293 | [GradeZoneRun.upper](Erdos272/Graded/N290/GradeZoneBand.lean) | Use the same intervals in the triple and exterior-point estimates. |
+| 294–317 | [GradeSquareRun.upper](Erdos272/Graded/N294/GradeSquareBand.lean) | Combine the [reduction through 317](Erdos272/Graded/N310/GradePeakBand.lean) with an endpoint count through 309. |
+| 318–338 | [GradeTwinRun.upper](Erdos272/Graded/N318/GradeTwinBand.lean) | Mix truncations at three and five exterior points, then treat cuts 12 and 13. |
+| 339–364 | [GradeCentreRun.upper](Erdos272/Graded/N339/GradeCentreBand.lean) | Use congruences inside a long interval to bound successive hits. |
+| 365–399 | [GradeWindow.below](Erdos272/Global/N290/Global290.lean) | Test the prefix through size 30. Without a common point only cuts 9 through 20 remain. |
+| 400–698 | [GradeWindow.common_upper](Erdos272/Graded/N400/GradeCommon.lean) and [GradeWindow.no_common_upper](Erdos272/Global/N290/Global290.lean) | Test the prefix through size `⌊N/12⌋`. Either raise the minimum size of an avoiding member or bound the first empty intersection. |
+| 699 and above | [CenterWindow.upper_bound](Erdos272/Global/N699/Global699.lean) | Apply the earlier proof, described below. |
+
+### How the common-point argument works
+
+Call a member *crooked* if it is not a progression. Test whether the crooked members of size at most `b` share a point `c`. Below 400 the [prefix sizes](Erdos272/Graded/N365/GradeBelowTable.lean) are 24, 26, 27 and 30 on the ranges 290–293, 294–309, 310–338 and 339–399 respectively. The point need only be common to this prefix.
+
+Suppose a legal family exceeds the proposed bound. [GradeDense](Erdos272/Graded/N400/GradeDense.lean) forces a member avoiding each point and having size strictly below `0.58N` on 290–399 or `0.56N` on 400–698. The argument at a common point works in the other direction. A member of size `s` avoiding `c` bounds the number of crooked members through `c` by `s(N−2)−s(s−1)/2`. Short progressions through `c` must also meet that member. [GradeBelow.budget](Erdos272/Graded/N365/GradeBelowShadow.lean) keeps the private triples from the crooked members when removing the short progressions. This yields the initial length bound even when the avoiding member is a progression.
+
+After reflecting the ground if needed, the endpoint estimates increase the lower bound on the size of **all** avoiding members. The four iterations are [290–338](Erdos272/Graded/N318/GradeChartRun.lean), [339–364](Erdos272/Graded/N339/GradeRingRun.lean), [365–399](Erdos272/Graded/N365/GradeBelowRun.lean) and [400–698](Erdos272/Graded/N400/GradeRun.lean). For example, on 400–698 the successive strict bounds, in thousandths of `N`, are 84, 116, 160, 239, 325, 410, 466, 528 and 560.
+
+### How to trace the first empty intersection
+
+If the test fails, take the first size `m` at which the crooked prefix has empty intersection. Every point is missed by a member of size at most `m`. Such a member meets every member of the family. Its points can be ordered to count each set by the first point it hits.
+
+* On 400–698, [GradeRange.interval](Erdos272/Graded/N400/GradeNarrow.lean) gives `7 ≤ m ≤ 23`. It also forces more than `N+1` crooked members of one size between `m` and 23 to miss the common point of the preceding prefix. [GradeWindow.middle_excluded](Erdos272/Global/N290/Global290.lean) eliminates all these cuts.
+* On 290–399, [GradeBelow.alternatives](Erdos272/Graded/N365/GradeBelowBranch.lean) gives 2,365 candidate pairs `(N,m)`. [GradeBelow.window](Erdos272/Graded/N365/GradeBelowWindow.lean) reduces this to 1,585. The conversion to a sparse cut requires `12m ≤ N` and is made only when that inequality holds.
+* On 290–364, [GradeReach.reduce](Erdos272/Graded/N339/GradeReachBand.lean) and [GradeArcs.reduce](Erdos272/Graded/N339/GradeArcsBand.lean) leave `N ≤ 353` and `m ≤ 15`. [GradeGapsBand.reduce](Erdos272/Graded/N339/GradeGapsBand.lean) leaves just 17 pairs with `N ≥ 339`. For these, [consecutive hits on a residue class](Erdos272/Graded/N339/GradeLatticeGap.lean) restrict the available sites in a central interval.
+* On 290–338, [GradeTernRun.reduce](Erdos272/Graded/N318/GradeThirdBand.lean) uses the defect of a member, its size minus the length of a longest progression in it. Two successive transversals bound the sum of these defects truncated at [three](Erdos272/Graded/N318/GradeThirdPayment.lean) or, through 317, [four](Erdos272/Graded/N310/GradeFourthPayment.lean). On 318–338 the remaining cuts are 12 and 13.
+* On 290–317, [GradeQuadRun.reduce](Erdos272/Graded/N310/GradePeakBand.lean) leaves the 100 pairs with `N ≤ 309` and `10 ≤ m ≤ 14`. [GradeSquareRun.reduce](Erdos272/Graded/N294/GradeSquareBand.lean) leaves only the 16 pairs with `N ≤ 293` and `10 ≤ m ≤ 13`. [GradeZoneRun.middle](Erdos272/Graded/N290/GradeZoneBand.lean) excludes all 16.
+
+### Why interval completion helps twice
+
+Take the step-one members of length at least two. They are pairwise intersecting intervals, so they have a common point `a`, possibly different from `c`. If their number is large enough, [GradeSquare.spread](Erdos272/Graded/N294/GradeSquareSpan.lean) finds two intervals containing `[a−t,a+t]` whose union misses at most `r` points. The [consecutive-pair bound](Erdos272/Graded/N294/GradeSquarePair.lean) and the [missing intervals](Erdos272/Graded/N294/GradeSquareHoles.lean) control how many intervals inside that segment are already present.
+
+Adjoin the missing nonsingleton subintervals through `a` to the **interval family alone**. Each lies in an old interval. Consequently the [triple shadow](Erdos272/Graded/N294/GradeSquareFill.lean) stays the same, and so does the [union of intervals through each point](Erdos272/Graded/N290/GradeZoneFill.lean). An added interval could miss a crooked member. The [exterior-point count](Erdos272/Graded/N290/GradeZoneLedger.lean) therefore keeps the original members and uses the auxiliary family only to estimate these unions. [GradeZone.scaled](Erdos272/Graded/N290/GradeZoneRows.lean) keeps the original coefficients for the single-point terms.
+
+For the [terminal case at cut 12](Erdos272/Graded/N290/GradeZoneEnd12.lean) with `N = 291`, the coefficient falls from 151 to 79. At weight 368 the deduction for 444 intervals rises from 96,348 to 128,316. The [rounding allowance](Erdos272/Graded/N290/GradeZoneCredit.lean) rises from 4 to 5. [N290.lean](tests/N290.lean) checks these numbers, the prefix counts, the last cut reduction and the public theorem at the endpoints.
+
+## The window from 699 to 703
 
 [Global699.lean](Erdos272/Global/N699/Global699.lean) handles the five integers from 699 to 703. It uses [Global704.lean](Erdos272/Global/N704/Global704.lean) for all larger grounds.
 
@@ -563,6 +603,7 @@ From this directory, run the following commands.
 ```sh
 lake exe cache get
 lake build
+lake env lean tests/N290.lean
 ```
 
 Use the committed Lean toolchain and Lake manifest. Finite certificates are discharged by ordinary Lean proof terms. `PublicResults.lean` prints the five public theorem types and their axiom dependencies, which use only `propext`, `Classical.choice`, and `Quot.sound`.
@@ -573,7 +614,9 @@ For a serial build with a Lean memory setting of 4096 MiB per invocation, run th
 lake env python check_public.py --memory 4096
 ```
 
-The script follows the public file's imports in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
+The script follows ordinary imports and `import all` in dependency order and runs one single-threaded Lean process at a time. It caches project objects by source and dependency fingerprints in `.lake/checked-public`. A full build includes several thousand project modules and can take substantial time.
+
+Run `lake env lean tests/N290.lean` after `lake build` to check the theorem on the public model, the 291 example in Section 6.5, and 17 values from `Value 290 = 41978` through `Value 699 = 244126`.
 
 Run `lake env lean tests/N699.lean` to check both savings and the exact values 244126, 244825, 245526, 246227, 246929 and 247632 at 699 through 704.
 

@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / ".lake" / "checked-public"
-IMPORT = re.compile(r"^[ \t]*(?:(?:public|private|meta)[ \t]+)*import[ \t]+(Erdos272\.[\w.]+)", re.M)
+IMPORT = re.compile(r"^[ \t]*(?:(?:public|private|meta)[ \t]+)*import[ \t]+(?:all[ \t]+)?(Erdos272\.[\w.]+)", re.M)
 ARTIFACT_SUFFIXES = (".ir", ".ir.sig", ".olean.private", ".olean.server", ".olean")
 
 

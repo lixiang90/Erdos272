@@ -4,8 +4,7 @@
 \usepackage[margin=28mm]{geometry}
 \usepackage{microtype,booktabs,array}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\usepackage{xurl}
-\hypersetup{pdftitle={The exact maximum in Erdos problem 272 for sufficiently large ground sets},
+\hypersetup{pdftitle={The exact maximum in Erdos problem 272 on at least 290 points},
  pdfauthor={Li Xiang},pdfsubject={Computer-assisted partial solution of Erdos problem 272}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -20,29 +19,29 @@
 \newcommand{\repo}{\url{https://github.com/lixiang90/Erdos272/tree/main}}
 \newcommand{\code}[1]{{\small\nolinkurl{#1}}}
 \setlength{\emergencystretch}{2em}
-\title{The exact maximum in Erd\H{o}s problem 272\protect\\for sufficiently large ground sets}
+\title{The exact maximum in Erd\H{o}s problem 272\protect\\on at least 290 points}
 \author{Li Xiang\thanks{Project and complete proof sources: \repo.}}
-\date{9 November 2026 \quad (revised 14 December 2026)}
+\date{9 November 2026 \quad (revised 31 December 2026)}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $v(N)$ be the maximum cardinality of a family of distinct subsets of
-$\{1,\ldots,N\}$ whose intersections of distinct members are nonempty
-arithmetic progressions. We give a computer-assisted proof that
+Let $v(N)$ be the largest size of a family of subsets of
+$\{1,\ldots,N\}$ in which the intersection of any two distinct
+members is a nonempty arithmetic progression. We prove that
 \[
  v(N)=\binom N2+1+\left\lfloor\frac{N-1}{4}\right\rfloor
- \qquad(N\ge 736).
+ \qquad(N\ge 290).
 \]
 Szab\'o's construction gives the lower bound for every positive $N$.
-For the upper bound we separate large nonprogressions from the family.
-If the remaining nonprogressions share a point, we bound the members
-that avoid it and then restore the deleted members. Otherwise we use
-the first size at which the common intersection becomes empty.
-In the range $736\le N<750$, we strengthen the count of triples
-that belong to only one member by considering pairs of points outside
-a longest progression. The accompanying Lean 4.35.0 development supplies
-the structural proofs and finite certificates. The upper bound for the
-full range $1\le N<736$ remains to be proved.
+For the upper bound we test whether the short members that are not
+progressions share a point. If they do, we successively improve a lower
+bound on the size of every member avoiding that point. Otherwise the
+first empty intersection supplies transversals for a weighted count.
+At the lower endpoint we enlarge an auxiliary family of intervals.
+This preserves both the triples covered and the union of the intervals
+through each point, improving two estimates at once.
+The proof is computer-assisted. The accompanying Lean 4.35.0 development
+verifies the result on the original finite ground set.
 \end{abstract}
 
 \section{Statement and scope}
@@ -58,25 +57,26 @@ The members themselves need not be APs. Set
 The maximum exists because its domain is finite.
 
 \begin{theorem}\label{thm:main}
-For every integer $N\ge736$, $v(N)=B(N)$. For every $N\ge1$,
+For every integer $N\ge290$, $v(N)=B(N)$. For every $N\ge1$,
 there is a legal family of size $B(N)$.
 \end{theorem}
 
 This is a partial answer to Erd\H{o}s problem 272 and the corresponding
-Justin Sun Prize problem JSP-000233. Szab\'o established the leading term
+Justin Sun Prize problem JSP-000233~\cite{Prize}. Szab\'o established the leading term
 and the construction giving $B(N)$~\cite{Szabo}. Yang formulated the exact
 formula and proved the common-point bound using private pairs and a
 staircase inequality~\cite{Yang}. Our formal development also follows the
 non-common-point structural route of Kohlmeyer and Kruer~\cite{KK}.
-We do not claim priority for those constructions or methods. We prove
-existence of an optimal common-point family, not that every optimal family
-has a common point.
+Our result establishes the existence of an optimal family with a
+common point. Whether all optimal families have a common point is a
+separate question.
 
-The theorem is \emph{computer-assisted}: the finite-set counting lemmas
-specified below have complete proofs in the companion Lean source, which
-forms an electronic supplement to this paper. The paper explains the mathematical interfaces, the numerical
-estimates in representative windows, and how the proofs fit together. Section~\ref{sec:verification} gives direct paths and
-reproduction commands.
+The proof is computer-assisted. The companion Lean source forms an
+electronic supplement with proofs of the finite-set counting lemmas
+and arithmetic certificates. Sections~\ref{sec:structural}--\ref{sec:finite}
+describe the bound from 736 onwards. Section~\ref{sec:extension} proves
+the extension to 290. Section~\ref{sec:verification} gives commands for
+checking the result.
 
 \section{The matching construction}
 Let $c=\lceil N/2\rceil$ and $k=\lfloor(N-1)/4\rfloor$. Start with every
@@ -319,11 +319,10 @@ $|\F|=|\Hh|\le B(N)$, a contradiction.
 \end{proof}
 
 \section{The finite-window certificates}\label{sec:finite}
-For the finite part of the argument we delete the crooked members $S$
+For $736\le N<2^{49}$ we delete the crooked members $S$
 with $12|S|>N$. The counting and recovery lemmas apply to the same legal
 family throughout. We first illustrate the method for the windows
-starting at $N=200000$, then describe the argument at the new lower
-endpoint. The Lean supplement contains the certificates for all windows.
+starting at $N=200000$, then describe the window starting at 736. The Lean supplement contains the certificates for all windows.
 
 For a member $S$, let $s=|S|$, let $a$ be the largest cardinality of an AP
 contained in $S$, and put $e=s-a$. Let $\operatorname{Pool}(S)$ be the
@@ -469,73 +468,518 @@ Each gives $|\F|\le B(N)$ for the original family.
 If $736\le N<2^{49}$ and $\F$ is legal, then $|\F|\le B(N)$.
 \end{lemma}
 \begin{proof}[Computer-assisted proof]
-The theorem \code{TwoMarksWindow.upper_bound} in
-\code{Global/N736/Global736.lean} combines the two cases above for
-$736\le N<750$ and invokes \code{SpanWindow.upper_bound} for $N\ge750$.
-The only hypotheses are $736\le N$ and legality of the original family.
-The imported modules contain the counting arguments and the arithmetic
-certificates for the successive windows.
+The two cases above give the bound for $736\le N<750$.
+For larger $N$ it follows from \code{SpanWindow.upper_bound}.
+The file \code{Global/N736/Global736.lean} combines the results in
+\code{TwoMarksWindow.upper_bound}. The only hypotheses are
+$736\le N$ and legality of the original family.
+\end{proof}
+
+\section{Extending the bound to 290 points}\label{sec:extension}
+
+We now extend Lemma~\ref{lem:finite} to smaller ground sets. The intervals in the
+first column below are disjoint. Each entry proves the upper bound for
+the original family, including any members temporarily removed in a
+counting argument. The paths omit the extension \code{.lean}. Those beginning with
+\code{N} are relative to \code{formal/Erdos272/Graded/}.
+
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+$N$ & Main estimate & Source\\
+\midrule
+$699$--$735$ & Successive refinements of the AP count & \code{Global/N699/Global699}\\
+$400$--$698$ & Density and bounds on the first cut & \code{Global/N290/Global290}\\
+$365$--$399$ & A shorter common-point test & \code{Global/N290/Global290}\\
+$339$--$364$ & Gaps between consecutive hits & \code{N339/GradeCentreBand}\\
+$318$--$338$ & Defects truncated at three and five & \code{N318/GradeTwinBand}\\
+$294$--$317$ & Four-point truncation and intervals & \code{N294/GradeSquareBand}\\
+$290$--$293$ & Two uses of the same intervals & \code{N290/GradeZoneBand}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The transition through 699}
+For $699\le N\le735$ the prefix of crooked members still ends at
+$\lfloor N/12\rfloor$. As in the window starting at 736, write
+$e(S)=|S|-a(S)$, where $a(S)$ is the length of a longest AP in $S$.
+A set meeting every member of a subfamily is a \emph{transversal} for
+that subfamily. For members through a fixed point $x$ meeting a
+transversal of $u$ other points, the bound on the sum of $\min(5,e(S))$
+is $u(N+41)+374$ in the window $724$--$735$. The argument for
+$712$--$723$ also counts missing sites next to a longest AP.
+In the window $710$--$711$, a sharper analysis of the distances from
+$x$ reduces the constant 374 to 318.
+
+Here are three further improvements. At $707$--$709$, order a first
+transversal of size $p$. In the group first met at position $i$, starting
+at zero, the earlier $i$ points can be removed from the second
+transversal. The resulting bound for the group is $u(N+41-i)+318$.
+Thus the total has a saving of $u\binom p2$. At $704$--$706$, a short
+member avoiding the root serves as a transversal for the sets through
+the root. Intersecting it with a second transversal shortens the part to
+be counted outside their overlap.
+
+Finally, at $699$--$703$, rescale an AP class of one fixed step to a
+family of intervals with common point $c$. Suppose all their lengths
+exceed $k$ and one interval contains $[c-k,c+k]$. For the interval
+count one may adjoin all intervals of lengths $2,\ldots,k$ through $c$.
+This adds $\binom{k+1}{2}-1$ intervals and no new triple. If there is no
+such long interval, each interval has an endpoint within distance
+$k-1$ of $c$, giving a direct endpoint bound. The successive assembly files in \code{Global/}, from
+\code{N724/Global724.lean} through \code{N699/Global699.lean}, combine the cut estimates with the corresponding common-point
+arguments and invoke the preceding bound above their own window.
+
+\subsection{Which members have to share a point?}\label{sec:prefix}
+
+For $290\le N\le698$ suppose that $|\F|>B(N)$. Put
+\[
+ \mathcal C_b=\{S\in\F:S\text{ is crooked and }|S|\le b\}.
+\]
+For $N\ge400$ take $b=\lfloor N/12\rfloor$. Below 400 we choose $b$
+from the table. This freedom is useful, for example at $N=294$, where
+$b=26$ exceeds $\lfloor N/12\rfloor=24$.
+
+\begin{center}
+\begin{tabular}{@{}rcccr@{}}
+\toprule
+$N$ & $b$ & $d$ & $h$ & Lower bound on $|T|$\\
+\midrule
+$290$--$293$ & 24 & 5 & 174 & 19\\
+$294$--$309$ & 26 & 5 & 202 & 24\\
+$310$--$338$ & 27 & 5 & 214 & 25 (24 at 337)\\
+$339$--$353$ & 30 & 4 & 276 & 31\\
+$354$--$386$ & 30 & 4 & 276 & 32\\
+$387$--$399$ & 30 & 4 & 276 & 33 (32 at 397)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The common-point case.}
+Suppose $c\in[N]$ belongs to every member of $\mathcal C_b$.
+For $290\le N\le399$ the last column applies to \emph{every}
+member $T$ missing $c$, including APs.
+The short-member estimate in \code{N365/GradeBelowBranch.lean}
+forces every member of size at most eight to contain $c$.
+Consequently an AP of length $i\le d$ contains $c$ and a point of $T$.
+Specifying that point and the two positions in the progression
+determines the AP, so their total number is at most
+$|T|\sum_{i=1}^d\binom i2=|T|\binom{d+1}3$.
+
+Write $s=|T|$. The crooked members through $c$ number at most
+\[
+ D_N(s)=\sum_{i=0}^{s-1}(N-i-2)
+       =s(N-2)-\binom s2 .
+\]
+Indeed, at the first point of $T$ met by a member, the two-point bound
+applies on the ground set with the earlier points removed.
+Each such member supplies at least one private triple. Every crooked
+member avoiding $c$ has length at least $b+1$ and supplies at least
+$h$ private triples by the uniform pool estimate.
+The pools of private triples are pairwise disjoint and avoid the
+triples covered by AP members. Remove just the short APs in the shadow estimate.
+Write $G(N,d,h)$ for \verb|CenterFill.grid N d h 0| divided by
+$6\,000\,000$. The counterexample would require
+\begin{equation}\label{eq:short290}
+ hB(N)<G(N,d,h)+(h-1)D_N(s)+hs\binom{d+1}3 .
+\end{equation}
+Here the grid function is the sum of the AP class bounds and the
+residual triple and large-step allowances in
+\code{Certificates/N699/CenterGrid.lean}. The coefficient $h-1$ keeps
+the private triple even for the shortest crooked members.
+For $s$ one less than the last column, the reverse weak inequality
+holds by \code{GradeBelow.paid}. Monotonicity in this range excludes
+every smaller $s$ as well. The derivation of \eqref{eq:short290} is
+\code{GradeBelow.budget} in \code{N365/GradeBelowShadow.lean}.
+
+\paragraph{Raising the lower bound.}
+The density estimate in \code{N400/GradeDense.lean} implies that a
+counterexample has, for \emph{each} $c$, an avoiding member of size
+less than $0.58N$ below 400, or less than $0.56N$ from 400 through 698.
+To contradict it, reflect the ground if necessary and use the endpoint
+restrictions from the APs missing $c$. Given a lower bound on the
+size of all avoiding members, one can discard many possible steps.
+For step $d$ the grid has at most $q+1$ sites, $q=\lfloor(N-1)/d\rfloor$.
+Pairwise intersection puts the APs of that step in one residue class
+and gives a common site. At most $\min(i,q+2-i)$ intervals of
+length $1\le i\le q+1$ contain it. The sum above the current length threshold bounds
+the contribution of the larger steps. The remaining allowance bounds
+crooked avoiders by their private triples. Counting the APs through
+$c$ with the endpoint restrictions then improves the length threshold.
+
+For example, on $290$--$338$ the successive strict bounds
+$1000|T|>\alpha N$ for all $T$ missing the oriented root have
+\[
+\begin{split}
+ \alpha={}&83,92,97,104,111,119,129,141,153,\\
+          &172,202,243,297,358,404,464,525,580 .
+\end{split}
+\]
+The 38 sets of coefficients in \code{N318/GradeChartRun.lean}
+control the endpoint counts throughout these steps. Two further
+calculations reach 580. The first covers $339$--$364$ in
+\code{N339/GradeRingRun.lean}, the second $365$--$399$ in
+\code{N365/GradeBelowRun.lean}. For $400\le N\le698$ the preparation
+in \code{N400/GradeCommon.lean} leads to the shorter sequence
+$84,116,160,239,325,410,466,528,560$ in \code{N400/GradeRun.lean}.
+In every range the last bound contradicts the density estimate.
+
+\subsection{The first empty intersection}
+
+Suppose instead that $\mathcal C_b$ has no common point. Let $m$ be
+the first index at which the intersection is empty. Some $c$ lies in
+every member of $\mathcal C_{m-1}$ and some $T\in\mathcal C_m$ misses
+$c$, necessarily with $|T|=m$. More generally, for every $x\in[N]$
+there is a member $Q_x$ of $\mathcal C_m$ missing $x$. Both $T$ and
+each $Q_x$ are transversals for $\F$, since distinct members intersect
+and these sets are nonempty.
+
+For $400\le N\le698$, \code{GradeWindow.cut_small} and
+\code{GradeRange.interval} force $7\le m\le23$. In particular, for
+some $r$ with $m\le r\le23$, more than $N+1$ crooked members of
+cardinality $r$ miss $c$. The layer estimates leading to this
+conclusion keep the full bound $D_N(m)$ on crooked members through
+$c$. If each of the early layers missing $c$ had at most $N+1$
+members, their total shortfall from the chosen triple count would fit
+within the allowance for those layers. The AP and private triple
+bounds would then give $|\F|\le B(N)$. The details are in
+\code{N400/GradeLayers.lean} and \code{N400/GradeNarrow.lean}.
+The proof of \code{GradeWindow.middle_excluded} first eliminates
+$21\le m\le23$, then treats 7 and 8 separately. The estimates for
+$9\le m\le20$ also apply, with additional subdivisions, down to 365.
+
+For $290\le N\le399$, \code{GradeBelow.alternatives} gives
+$m\ge6,8,9$ according as $N<310$, $310\le N<370$, or $N\ge370$.
+The upper limit is $b$ from Section~\ref{sec:prefix}.
+There are 2365 pairs $(N,m)$ in these initial ranges. The theorem
+\code{GradeBelow.window} restricts them to the 1585 pairs described
+by \code{Remains} in \code{N365/GradeBelowWindow.lean}. For instance,
+when $365\le N\le399$ it leaves exactly $9\le m\le20$.
+The restriction $12m\le N$ is imposed only when passing to the earlier
+sparse-cut estimates.
+
+\paragraph{A gap on a residue class.}
+Below 365, \code{GradeReach.reduce} forces $m\le16$.
+The next reduction, \code{GradeArcs.reduce}, forces $N\le353$ and
+$m\le15$. For $N\ge339$ the theorem \code{GradeGapsBand.reduce}
+then leaves only $m=12$ at $339\le N\le347$ and $m=13$ at
+$339\le N\le346$. A congruence sharpens the estimate at these cuts.
+
+Write $I$ for the number of interval members of length at least two.
+If $5r\le2(N+1)$ and $4I+4r^2>(N+1)^2$, one such member contains
+$[r+1,N-r]$. Otherwise the rectangle of possible endpoints through
+a common point would be missing the corner corresponding to this
+central interval. The precise bound, including the case of a common
+point near an endpoint, is \code{GradeCorner.full}.
+
+Fix $d\ge1$ and points $x<y$ in this central interval with $y-x=dg$.
+Consider members containing $x,y$ but no intermediate point of
+$x+d\mathbb Z$. For $g>1$ each such member differs from the covering
+interval. Its intersection with that interval is an AP of some step
+$e$. Consecutiveness on the residue class gives
+$\operatorname{lcm}(d,e)=dg$, since a smaller common multiple would
+supply an intermediate point. Hence $g\mid e$. Inside $[r+1,N-r]$
+only the points congruent to $x$ modulo $g$ can occur. This restriction
+is trivial for $g=1$. In the fixed-pair bound for the five-point
+truncation one can therefore replace $N+45$ by
+\[
+ 2r+45+\left\lceil\frac{N-2r}{g}\right\rceil .
+\]
+The proof is in \code{N339/GradeLatticeGap.lean}. Summing over the
+possible gaps and combining with the other estimates rules out the
+17 pairs in \code{N339/GradeCentreBand.lean}.
+
+\paragraph{Two successive transversals.}
+For $\A\subseteq\F$ define the truncated defect
+\[
+ Z_i(\A)=\sum_{S\in\A}\min\{i,e(S)\}.
+\]
+Let $P\subseteq[N]$ be a transversal for $\A$ of size $p$. Suppose that for each
+$x\in P$ there is a transversal in $[N]$ of size at most $q$ avoiding $x$.
+The cut supplies such transversals with $q=m$.
+The two truncations give the following bounds.
+\begin{align}
+ Z_3(\A)&\le p\bigl(q(N+2)+96\bigr)-q\binom p2
+    &&(N\le338),\label{eq:z3}\\
+ Z_4(\A)&\le p\bigl(q(N+7)+116\bigr)-q\binom p2
+    &&(N\le317).\label{eq:z4}
+\end{align}
+Here is the summation for \eqref{eq:z4}. For a family through two
+points $x,y$ avoiding a set $D$, the fixed-pair estimate
+\code{GradeFourth.pair_mass} gives $N+18-|D|$ plus a correction
+depending on $|x-y|$. The corrections at distances $30,60,210,270,315$
+are respectively $3,10,8,8,8$ and all others are zero. For fixed $x$,
+each of the last three distances occurs at most once, so the total
+correction is at most $2(3+10)+3\cdot8=50$.
+
+Order $P$ and assign a member to the first $x$ it meets. Suppose $i$
+points of $P$ precede $x$. Remove these points from the second
+transversal and order its remaining $v\le q$ points. At position $j$,
+starting at zero, the two lists of skipped points are disjoint and have
+total size $i+j$. Applying the fixed-pair estimate and summing gives
+\[
+ v(N+18-i)-\binom v2+50\le q(N+7-i)+116 ,
+\]
+since $11v-\binom v2\le66$. Summing over $i$ proves \eqref{eq:z4}.
+The proof of \eqref{eq:z3} uses $N+13$ in place of $N+18$ and a
+total correction at most 30. The pair estimates and the summations
+are in \code{N310/GradeFourthPayment.lean} and
+\code{N318/GradeThirdPayment.lean}.
+
+\paragraph{Combining the bounds.}
+For $318\le N\le338$, using $Z_3$ together with $Z_5$ in the estimates
+for the short prefix leaves only $m=12,13$ after
+\code{GradeTernRun.reduce}. For example, at $N=319$, $m=11$, one
+case has $Z_3\le31462$ and $Z_5\le33368$. Replacing the bound for
+$122Z_5$ by the bound for $70Z_3+52Z_5$ saves
+$70(33368-31462)=133420$ in this part of the estimate.
+The two remaining cuts are treated in \code{N318/GradeTwinBand.lean}.
+
+For $290\le N\le317$ take nonnegative integer weights $u,v$ with
+$u+v>0$ and put
+\[
+ Y=\left\lceil\frac{uZ_3(\F)+vZ_4(\F)}{u+v}\right\rceil.
+\]
+This rounds only once. Since $Y\le Z_4(\F)$, we can use $Y$ in the
+endpoint estimate below. The two reductions
+\code{GradeQuadRun.reduce} and \code{GradeSquareRun.reduce} give
+successively
+\[
+ \begin{array}{rl}
+ 290\le N\le309,\quad 10\le m\le14 & (100\text{ pairs}),\\
+ 290\le N\le293,\quad 10\le m\le13 & (16\text{ pairs}).
+ \end{array}
+\]
+We describe the interval argument for the second reduction and its
+sharpening for the last sixteen pairs.
+
+\subsection{Completing a square of endpoints}\label{sec:square}
+
+Let $\mathcal I$ be the interval members of length at least two and
+put $I=|\mathcal I|$. When $I>0$, these intervals have a common point
+$a$ by pairwise intersection. This point can differ from the point
+$c$ of the cut. Choose nonnegative integers $t,r$ with $2t+r\le N$
+such that
+\begin{equation}\label{eq:spread}
+ 4t(N+1-t)+(N+1-2t-r)^2<4I .
+\end{equation}
+
+\begin{lemma}\label{lem:spread}
+There are $U,V\in\mathcal I$ containing $H=[a-t,a+t]$ with
+$|U\cup V|\ge N-r$.
+\end{lemma}
+\begin{proof}
+An interval through $a$ has $a$ possible left endpoints and
+$N+1-a$ possible right endpoints. At most $t(N+1-t)$ endpoint
+pairs fail to cover $H$. Indeed, if both dimensions are at least $t$,
+subtract $(a-t)(N+1-a-t)$ from their product. Otherwise the whole
+product is at most $t(N+1-t)$. Thus at least one interval covers $H$.
+Among those covering $H$ choose $U$ with least left endpoint and $V$
+with greatest right endpoint. Their endpoint rectangle has side lengths
+whose sum is $|U\cup V|+1-2t$. Its area is at most one quarter of the
+square of this sum. Inequality~\eqref{eq:spread} gives the claim.
+\end{proof}
+
+Let $A$ count the members of $\mathcal I$ contained in $H$. If $A>0$,
+let $K$ be their common intersection and $j=|K|$. A member of $\F$
+missing $K$ must meet the two intervals defining its endpoints, so it
+has consecutive points $x< a< y$ in $H$, one strictly on each side
+of $K$. The interval $[x+1,y-1]$ contains $K$ and cannot be a member,
+since it misses the member with consecutive points $x,y$. Write $M$ for the number of distinct pairs
+$(x,y)$ so obtained. Their missing intervals give distinct cells in
+the endpoint rectangle for intervals in $H$ containing $K$, including
+a possible singleton cell. Its side lengths sum to $2t+3-j$. Thus
+\begin{equation}\label{eq:holes}
+ 4(A+M)\le (2t+3-j)^2 .
+\end{equation}
+
+Fix one such pair $(x,y)$. For a member $S$ with these consecutive
+points, every intersection with another member containing both points
+is an AP of step $y-x$. The union of these intersections is an AP in
+$S$, since they all contain $x,y$. It contains $S\cap(U\cup V)$.
+The points of $S$ outside this AP are private among the members assigned
+to $(x,y)$, and lie outside $U\cup V$. Hence the sum of the defects in
+the group is at most $r$. Applying \eqref{eq:z4} with $P=K$ and
+$q=m$ to the members meeting $K$ gives
+\begin{equation}\label{eq:pair290}
+ Y+m\binom j2\le jf+rM,\qquad f=m(N+7)+116 .
+\end{equation}
+The sources in \code{Graded/N294/} are \code{GradeSquareSpan},
+\code{GradeSquareHoles}, \code{GradeSquarePair} and \code{GradeSquareBound}.
+
+Suppose $r\ge 2m>0$ and $Y\le z$. Put $Q=2t+2$ and choose an integer
+$1\le b\le Q$. Combining \eqref{eq:holes} and \eqref{eq:pair290} yields
+\begin{align*}
+ 4rA+4Y &\le C,\\
+ C&=\max\{r(Q-b)^2+4z,\ W(1),\ W(b)\},\\
+ W(j)&=r(Q+1-j)^2+4jf-2mj(j-1).
+\end{align*}
+For $j>b$ use just the rectangle bound and $Y\le z$. For $j\le b$,
+eliminate $M$ and use convexity of $W$, whose leading coefficient
+is $r-2m$. If $A=0$, the first term suffices. This is the endpoint
+calculation in \code{N400/GradeSecant.lean}.
+
+\subsection{Using the same intervals in two counts}\label{sec:reuse}
+
+For a family of intervals $\mathcal J$, let $\partial_3\mathcal J$ be
+the set of triples contained in at least one of them. Define
+\[
+ W_x(\mathcal J)=\{x\}\cup\bigcup_{\substack{D\in\mathcal J\\ x\in D}}D .
+\]
+
+\begin{lemma}[Interval completion]\label{lem:complete}
+Under the hypotheses of Lemma~\ref{lem:spread}, there is a legal family
+of intervals $\mathcal V\supseteq\mathcal I$ such that
+\begin{align*}
+ |\mathcal V|-I&=(t+1)^2-1-A,\\
+ \partial_3\mathcal V&=\partial_3\mathcal I,\qquad
+ W_x(\mathcal V)=W_x(\mathcal I)\quad(x\in[N]).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Adjoin every nonsingleton interval $[l,s]$ with
+$a-t\le l\le a\le s\le a+t$. There are $(t+1)^2-1$ choices,
+of which exactly $A$ already occur. All the intervals contain $a$,
+so their pairwise intersections are nonempty intervals. Each new
+interval is contained in $U\in\mathcal I$. Every triple in it was
+therefore covered by $U$. Likewise if it contains $x$, all its points
+already belong to $W_x(\mathcal I)$ via $U$.
+\end{proof}
+
+A new interval may miss a crooked member of $\F$. For this reason
+$\mathcal V$ is used only as an auxiliary family. The triple count
+uses the first equality of sets in Lemma~\ref{lem:complete}. For the
+second use, choose longest APs inside the \emph{original} members and
+mark exterior points. The bounds for several exterior points use a
+weighted sum of the sizes $|W_x|$. The step that bounds this sum from
+below by a linear function of the interval count requires only legality
+of the interval family. Thus one can apply it to $\mathcal V$ while
+keeping all the original incidences. The estimates for a single exterior
+point also use intersections with the original members, so we leave
+those estimates unchanged. See \code{GradeZoneFill}, \code{GradeZoneLedger}
+and \code{GradeZoneRows} in \code{Graded/N290/}.
+
+Suppose $J$ added intervals remain available after deducting the
+allowance for short intervals already used in the AP estimate.
+In the shadow estimate each one saves $h-p$, where $h$ is the target
+weight and $p$ is the coefficient for step one. Write $g/100$ for
+the additional coefficient from the estimates for several exterior
+points and set $p'=\max(0,p-\lfloor g/100\rfloor)$. We may deduct
+$(h-p')J$ because
+\[
+ 100(h-p')J\le100(h-p)J+gJ.
+\]
+The two estimates use the same $J$.
+For example, if there is no previous allowance to deduct, put
+\[
+ D=\max\left(0,\left\lfloor (t+1)^2-1-
+                     \frac{C-4z}{4r}\right\rfloor\right).
+\]
+The bound $4rA+4Y\le C$ gives $rD\le rJ+z-Y$ for
+$J=(t+1)^2-1-A$. Hence for $\lambda=h-p'\ge0$,
+\begin{equation}\label{eq:credit}
+ \lambda D\le \lambda J+
+     \left\lceil\lambda/r\right\rceil(z-Y).
+\end{equation}
+The certificate reserves the indicated weight from the bound on $Y$.
+This controls the loss when the actual $Y$ is smaller than $z$.
+The general version is \code{GradeZone.earned} in
+\code{N290/GradeZoneCredit.lean}.
+
+\paragraph{A numerical check at $N=291$.}
+Consider the terminal estimate for $m=12$ in
+\code{N290/GradeZoneEnd12.lean} with $16586<I\le16968$.
+The third pair of bounds in \code{GradeQuad.prices} gives
+$Z_3\le33476$ and $Z_4\le33559$. With $(u,v)=(56,33)$ we obtain
+$z=\lceil(56\cdot33476+33\cdot33559)/89\rceil=33507$.
+Here $h=368$, $t=58$ and $r=67$. The left side of \eqref{eq:spread}
+is $66169$. With $Q=118$, $f=3692$ and $b=9$ the three terms in the
+maximum defining $C$ are $930055,947676,941884$.
+Thus $C=947676$ and $D=444$.
+The second use of the intervals lowers $p=151$ to $p'=79$.
+The deduction increases from $217\cdot444=96348$ to
+$289\cdot444=128316$. At the same time the coefficient reserved in
+\eqref{eq:credit} increases from 4 to 5, within the available weight 89.
+
+\begin{lemma}[Lower finite range]\label{lem:lowerwindow}
+For $290\le N<736$ every legal family on $[N]$ has size at most $B(N)$.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+The six successive bounds down to 699 and the two alternatives in
+Section~\ref{sec:prefix} cover all the ranges in the table at the
+start of Section~\ref{sec:extension}. For the last four ground sizes,
+\code{GradeSquareRun.reduce} restricts the first empty intersection
+to $10\le m\le13$. The theorem \code{GradeZoneRun.middle} in
+\code{Graded/N290/GradeZoneBand.lean} applies the completed interval
+estimates to the remaining prefix and terminal cases for these four
+values of $m$. Its hypotheses include the original legality condition
+and the cut obtained from the proposed counterexample. The theorem
+\code{GradeZoneRun.upper} supplies this cut or invokes the common-point
+proof. The assembly \code{GradeWindow.upper_bound} in
+\code{Global/N290/Global290.lean} has only the hypotheses $290\le N$
+and legality of $\F$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-For $N\ge2^{49}$ apply Proposition~\ref{prop:tail}. For
-$736\le N<2^{49}$, Lemma~\ref{lem:finite} gives the upper bound,
-and Proposition~\ref{prop:lower} gives an attaining family. The same
-construction proves the assertion for every positive $N$.
+Proposition~\ref{prop:tail} gives the upper bound for $N\ge2^{49}$.
+Lemma~\ref{lem:finite} gives it for $736\le N<2^{49}$ and
+Lemma~\ref{lem:lowerwindow} for $290\le N<736$.
+Proposition~\ref{prop:lower} supplies an attaining family in every
+one of these ranges and the lower bound for every positive $N$.
 \end{proof}
 
 \section{Formal verification}\label{sec:verification}
-The repository is \repo. The public entry is
-\code{formal/PublicResults.lean}. It defines the ground set, AP predicate,
-legality, $B(N)$, the finite set of legal families, and its extremal value
-directly in that file using Lean and mathlib types. The proofs apply to
-these definitions by definitional equality with the internal finite-set
-model. In particular there is no additional common-point hypothesis in
-the public upper bound.
+The public entry
+\href{https://github.com/lixiang90/Erdos272/blob/main/formal/PublicResults.lean}{\code{formal/PublicResults.lean}}
+defines the ground set, the AP predicate, legality, $B(N)$, the finite set
+of legal families and its extremal value using Lean and mathlib. These definitions
+are definitionally equal to the internal finite-set model. The public
+upper bound has no common-point hypothesis.
 
-Theorem~\ref{thm:main} is checked by
-\code{PublicResults.exact_value} and
-\code{PublicResults.paper_exact_value};
-\code{PublicResults.upper_bound} gives the universal original-family
-upper bound and \code{PublicResults.optimal_family} supplies an attaining
-family, all in namespace \code{JSP233}. Their numerical hypothesis is
-$736\le N$. The construction entry
-\code{PublicResults.lower_bound} assumes only $1\le N$.
+In namespace \code{JSP233.PublicResults}, the theorems \code{exact_value}
+and \code{paper_exact_value} give the equality in Theorem~\ref{thm:main}.
+The theorem \code{upper_bound} bounds each legal family and
+\code{optimal_family} gives an attaining family. All four results
+assume $290\le N$. The construction \code{lower_bound} assumes only
+$1\le N$.
 
-The development is pinned to Lean 4.35.0 and mathlib's matching stable
-release. The lock file records the exact dependency revisions. From a
-checkout with the specified Lean toolchain, run
+The development uses Lean 4.35.0 and mathlib v4.35.0. The lock file
+records the dependency revisions. From the repository root, run
 \begin{verbatim}
 cd formal
 lake exe cache get
 lake build
 lake env lean PublicResults.lean
-lake env lean tests/N736.lean
+lake env lean tests/N290.lean
 \end{verbatim}
 The public entry prints the theorem types and their axiom dependencies.
-The last command also checks $v(736)=270664$ and $v(749)=280314$.
-The proofs use only \code{propext}, \code{Classical.choice}, and
-\code{Quot.sound}; finite certificates are checked by Lean's kernel.
-A full build can require substantial time and memory. With limited
-resources, compile the project modules sequentially in dependency order,
-reuse compiled dependencies, and choose process, thread, memory, and CPU
-limits suited to the available hardware.
-
-The directory groups separate foundational set geometry, private-pair
-counting, retention and restoration, arithmetic certificates, and global
-assembly. A proof covering the entire remaining finite range is still
-missing.
+Only \code{propext}, \code{Classical.choice} and \code{Quot.sound} occur.
+The last command checks the public statements, the numerical example
+in Section~\ref{sec:reuse} and values at the boundaries, including
+\[
+ v(290)=41978,\quad v(291)=42268,\quad
+ v(292)=42559,\quad v(293)=42852.
+\]
+For a low-memory check of the main theorem, fetch the mathlib cache
+and run the following command in \code{formal/}.
+\begin{verbatim}
+lake env python check_public.py
+\end{verbatim}
+This checks the project dependencies one at a time and prints the
+public axiom checks. The proof makes no assumption about the values
+for $1\le N<290$.
 
 \paragraph{Acknowledgements and collaboration.}
 The project builds on the work cited below and was developed with
 AI-assisted research, programming, and review. Formal checking and
-independent review serve different purposes: the former checks the
-proof terms, and the latter checks their interpretation as the stated
-mathematical problem. Contributions that close the remaining finite gap
+independent review serve different purposes. Lean checks the proof terms.
+Reviewers can check that the definitions and statements capture the
+original mathematical problem. Contributions that close the remaining finite gap
 are welcome. Please credit the earlier results and all new contributions,
 and coordinate a joint application for the Justin Sun Prize.
 
 \begin{thebibliography}{9}
+\raggedright
 \bibitem{Szabo}
 T.~Szab\'o, Intersection properties of subsets of integers,
 \emph{European Journal of Combinatorics} \textbf{20} (1999), 429--444.
@@ -552,8 +996,8 @@ J.~Kohlmeyer and L.~Kruer, \emph{A linear error bound for Erd\H{o}s problem 272}
 manuscript and companion Lean development, fixed source commit
 \nolinkurl{a624e9de77e0bd8868e7103f8b379f9dbd86b607} in
 \href{https://github.com/JENW1N/complete-math-solutions/blob/a624e9de77e0bd8868e7103f8b379f9dbd86b607/proofs/Erdos272.lean}{JENW1N/complete-math-solutions (fixed Lean source)}.
-The source informed the structural route; the present theorems are checked
-in the accompanying finite-integer-set model.
+The present proof uses this structural approach in the accompanying
+finite-integer-set model.
 
 \bibitem{Prize}
 The Justin Sun Prize, Awards and problem list,

@@ -14,28 +14,30 @@ The problem is [Erdős #272](https://www.erdosproblems.com/272), also listed as 
 
 ## Results in this repository
 
-**Theorem.** Let $N\ge699$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
+**Theorem.** Let $N\ge290$ be an integer. Among all families $\mathcal F$ of distinct subsets of $[N]=\{1,\ldots,N\}$ such that $A\cap B$ is a nonempty arithmetic progression for every pair of distinct members $A,B\in\mathcal F$, the maximum possible cardinality is
 
 $$
 \max |\mathcal F|=\binom{N}{2}+1+\left\lfloor\frac{N-1}{4}\right\rfloor.
 $$
 
-Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge699$ a family attaining equality exists.
+Singletons and two-element sets count as arithmetic progressions. Every such family satisfies this upper bound, and for every $N\ge290$ a family attaining equality exists.
 
 The following table gives the individual results, their ranges, and the corresponding Lean declarations.
 
 | Result | Scope | Entry |
 |---|---|---|
 | Szabó's matching construction | Every `N ≥ 1` | `lower_bound` |
-| Exact value in the form used by the paper | Every `N ≥ 699` | `paper_exact_value` |
-| Formal upper bound and exact value | Every `N ≥ 699` | `upper_bound`, `exact_value` |
-| Existence of an attaining optimal family | Every `N ≥ 699` | `optimal_family` |
+| Exact value in the form used by the paper | Every `N ≥ 290` | `paper_exact_value` |
+| Formal upper bound and exact value | Every `N ≥ 290` | `upper_bound`, `exact_value` |
+| Existence of an attaining optimal family | Every `N ≥ 290` | `optimal_family` |
 
 All five public theorems are in [formal/PublicResults.lean](formal/PublicResults.lean), in namespace `JSP233.PublicResults`. The six problem definitions are written directly in that file. Their correspondence with the internal model is checked by Lean through definitional equality.
 
-The [English paper (PDF)](paper/erdos272.pdf) and its [LaTeX source](paper/erdos272.tex) prove the result for `N ≥ 736`. The Lean proof on `dev` also covers the 37 integers from 699 through 735. It counts the short intervals that can be added to each progression class without introducing any new triples. See the [formal proof guide](formal/README.md) for the estimates.
+The [paper](paper/erdos272.pdf), its [LaTeX source](paper/erdos272.tex) and the [Lean proof](formal/Erdos272/Global/N290/Global290.lean) cover the same range. Section 6 explains the extension from 736 to 290. The [formal proof guide](formal/README.md#the-extension-to-290) links each interval of ground sizes to its proof.
 
-The remaining finite range is `1 ≤ N < 699`.
+At the lower endpoint the proof completes an auxiliary family of intervals through a common point. Every added interval lies inside an existing one. This preserves both the covered triples and the union of the intervals through each point. The two counts together settle the last 16 pairs of ground size and cut size.
+
+The upper bound here makes no assumption about `1 ≤ N < 290`. For smaller cases, [issue #2](https://github.com/lixiang90/Erdos272/issues/2) reports a search at 13, and a [follow-up](https://github.com/lixiang90/Erdos272/issues/2#issuecomment-7649347326) reports values at 14 and 15. Those computations are separate from the Lean proof in this repository.
 
 ## Dated formalization milestones
 
@@ -49,36 +51,6 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-11-08 | `N ≥ 243614` | Research development, Lean 4.32.2 |
 | 2026-11-08 | `N ≥ 233811` | Research development, Lean 4.32.2 |
 | 2026-11-09 | `N ≥ 200000` | Mixed-source proof and public migration to Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1900` | Pairing opposite Möbius coefficients reduces the rounding error in even rows, and a second density estimate at step two makes every root-avoiding progression an interval, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1800` | A shared core point in each short residue class reduces the count of exterior incidences. A step-five estimate and a sharper harmonic bound handle the common root, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1700` | Minimizing the last point of a union of cores reduces the incidence bound. A divisibility estimate at the upper endpoint sharpens the common-root argument, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1600` | Averaging the charges for five exceptional distances improves the pair estimate. Truncating a sum of squares and bounding reciprocal divisor sums sharpens the common-root estimate, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1500` | Short transversals sharpen the cut bounds. Two successive density estimates reduce the number of omitted members in the common-root case, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1460` | Rectangle counts sharpen the progression bounds. A cubic inequality controls the cost of short cores, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1420` | Joint boundary counts and two groups of length marks sharpen the upper bound, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1360` | Step widths and a stronger triple count lower the threshold, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1310` | A second cutoff and divisor sums for endpoints lower the threshold, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1264` | Symmetry of coprime pairs and a correction for skipped points, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1200` | A translated triangle bound, exterior points and residue class counts, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1160` | Disjoint blocks of progressions and a sharper boundary estimate, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1120` | Joint transversal counts and bounds for all even steps, checked on Lean and mathlib 4.35.0 |
-| 2026-12-13 | `N ≥ 1095` | Root incidence and integer triangle bounds, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 1050` | Intersection bounds and short-interval counts, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 1000` | Interval coverage and endpoint counts, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 950` | Overlap of progression cores and interval endpoint bounds, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 900` | Available sites beyond fixed points and residue classes modulo 2 and 3, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 850` | Divisibility chains for missing steps and excluded lengths at an endpoint, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 800` | Private pairs on arithmetic traces and monotonicity in the step size, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 775` | Lattice lines and a shared allowance for each short step, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 764` | Shorter endpoint counts and a width-dependent error term, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 750` | One-sided exterior counts and a length bound for the larger steps, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 736` | Triples with two exterior points and bounds on both sides of a common point, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 724` | Distinct exterior sites for two fixed points and a sharper estimate for short progressions, checked on Lean and mathlib 4.35.0 |
-| 2026-12-14 | `N ≥ 712` | Triple counts from missing lattice sites and an endpoint correction at a common point, checked on Lean and mathlib 4.35.0 |
-| 2026-12-15 | `N ≥ 710` | Prime multiples in exterior prefixes and a linear bound on triples in omitted members, checked on Lean and mathlib 4.35.0 |
-| 2026-12-15 | `N ≥ 707` | Two successive first intersections and an earlier common interval estimate, checked on Lean and mathlib 4.35.0 |
-| 2026-12-15 | `N ≥ 704` | A shorter transversal for both classes and a bound on triples through a common point, checked on Lean and mathlib 4.35.0 |
-| 2026-12-15 | `N ≥ 699` | Short intervals within an existing triple shadow and a sharper degree bound, checked on Lean and mathlib 4.35.0 |
 | 2026-11-25 | `N ≥ 19227` | First-cut certificates and common-root recovery checked on Lean 4.35.0 |
 | 2026-12-04 | `N ≥ 19016` | Compressed affine window certificates and a shared recovery proof, checked on Lean and mathlib 4.35.0 |
 | 2026-12-04 | `N ≥ 18979` | Rooted packing for short members and endpoint certificates for the first sparse cut, checked on Lean and mathlib 4.35.0 |
@@ -110,16 +82,48 @@ The dates below use UTC+8 and record completed formal checks of the original pro
 | 2026-12-13 | `N ≥ 2300` | Clipping the windows reduces the short matching check to 14 possible right endpoints and eliminates the longest extent by completing a square, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 2100` | Exclusive events at the same divisor improve the cut bound, and a monotone sum of row errors sharpens the common-root estimate, checked on Lean and mathlib 4.35.0 |
 | 2026-12-13 | `N ≥ 2000` | A one-step injection on each side of a mark sharpens the coverage estimate, and vanishing Möbius terms sharpen the common-root estimate, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1900` | Pairing opposite Möbius coefficients reduces the rounding error in even rows, and a second density estimate at step two makes every root-avoiding progression an interval, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1800` | A shared core point in each short residue class reduces the count of exterior incidences. A step-five estimate and a sharper harmonic bound handle the common root, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1700` | Minimizing the last point of a union of cores reduces the incidence bound. A divisibility estimate at the upper endpoint sharpens the common-root argument, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1600` | Averaging the charges for five exceptional distances improves the pair estimate. Truncating a sum of squares and bounding reciprocal divisor sums sharpens the common-root estimate, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1500` | Short transversals sharpen the cut bounds. Two successive density estimates reduce the number of omitted members in the common-root case, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1460` | Rectangle counts sharpen the progression bounds. A cubic inequality controls the cost of short cores, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1420` | Joint boundary counts and two groups of length marks sharpen the upper bound, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1360` | Step widths and a stronger triple count lower the threshold, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1310` | A second cutoff and divisor sums for endpoints lower the threshold, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1264` | Symmetry of coprime pairs and a correction for skipped points, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1200` | A translated triangle bound, exterior points and residue class counts, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1160` | Disjoint blocks of progressions and a sharper boundary estimate, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1120` | Joint transversal counts and bounds for all even steps, checked on Lean and mathlib 4.35.0 |
+| 2026-12-13 | `N ≥ 1095` | Root incidence and integer triangle bounds, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 1050` | Intersection bounds and short-interval counts, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 1000` | Interval coverage and endpoint counts, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 950` | Overlap of progression cores and interval endpoint bounds, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 900` | Available sites beyond fixed points and residue classes modulo 2 and 3, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 850` | Divisibility chains for missing steps and excluded lengths at an endpoint, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 800` | Private pairs on arithmetic traces and monotonicity in the step size, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 775` | Lattice lines and a shared allowance for each short step, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 764` | Shorter endpoint counts and a width-dependent error term, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 750` | One-sided exterior counts and a length bound for the larger steps, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 736` | Triples with two exterior points and bounds on both sides of a common point, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 724` | Distinct exterior sites for two fixed points and a sharper estimate for short progressions, checked on Lean and mathlib 4.35.0 |
+| 2026-12-14 | `N ≥ 712` | Triple counts from missing lattice sites and an endpoint correction at a common point, checked on Lean and mathlib 4.35.0 |
+| 2026-12-15 | `N ≥ 710` | Prime multiples in exterior prefixes and a linear bound on triples in omitted members, checked on Lean and mathlib 4.35.0 |
+| 2026-12-15 | `N ≥ 707` | Two successive first intersections and an earlier common interval estimate, checked on Lean and mathlib 4.35.0 |
+| 2026-12-15 | `N ≥ 704` | A shorter transversal for both classes and a bound on triples through a common point, checked on Lean and mathlib 4.35.0 |
+| 2026-12-15 | `N ≥ 699` | Short intervals within an existing triple shadow and a sharper degree bound, checked on Lean and mathlib 4.35.0 |
+| 2026-12-31 | `N ≥ 290` | Short crooked prefixes, weighted counts of exterior points and two uses of interval completion, checked on Lean and mathlib 4.35.0 |
 
 ## Check the proofs
 
 Install [elan](https://github.com/leanprover/elan) and run the following commands.
 
 ```sh
-git clone --branch dev https://github.com/lixiang90/Erdos272.git
+git clone https://github.com/lixiang90/Erdos272.git
 cd Erdos272/formal
 lake exe cache get
 lake build
+lake env lean tests/N290.lean
 ```
 
 The project uses **Lean 4.35.0** and **mathlib v4.35.0**. Exact dependency commits are pinned in [formal/lake-manifest.json](formal/lake-manifest.json).
@@ -144,11 +148,16 @@ formal/
     Resources/, Arithmetic/   Joint counts and exact arithmetic certificates
     Certificates/             Finite proof data
     Global/                   Assembly of the universal upper bounds
-    */N712/                   Missing lattice sites and triple counts
-    */N710/                   Exterior prefixes
-    */N707/                   Two successive intersections
+    Global/N290/              Assembly for all N ≥ 290
+    Graded/N290/, N294/       Interval completion and the terminal cuts
+    Graded/N310/, N318/       Truncated defect estimates
+    Graded/N339/, N365/       Congruences and shorter prefixes
+    Graded/N400/              Density, cuts and weighted counts
+    */N699/                   Short intervals and first-hit counts
     */N704/                   Triples through a common point
-    */N699/                   Interval completion and the current assembly
+    */N707/                   Two successive intersections
+    */N710/                   Exterior prefixes
+    */N712/                   Missing lattice sites and triple counts
     */N724/                   Exterior sites on both sides of two fixed points
     */N736/                   Triples with two exterior points
     */N750/                   Exterior counts and length bounds
